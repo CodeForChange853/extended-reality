@@ -21,6 +21,8 @@ const PATHS = {
     'M5 11h5l2-3h8l2 3h5v15H5zM16 22a4.500 4.500 0 1 0 0-9 4.500 4.500 0 0 0 0 9z',
   alert: 'M16 5 29 27H3zM16 13v7M16 23.500v.500',
   power: 'M16 4v11M10 8a11 11 0 1 0 12 0',
+  lock: 'M8 14h16v13H8zM11 14v-4a5 5 0 0 1 10 0v4M16 19v3',
+  logout: 'M13 5H7v22h6M21 10l6 6-6 6M27 16H13',
 }
 
 export default function Icon({ name, className = 'size-6', strokeWidth = 2.2 }) {

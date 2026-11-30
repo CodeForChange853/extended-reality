@@ -1,15 +1,4 @@
-/**
- * Illustrated desktop motherboard on a 800x600 (4:3) artboard.
- * MOTHERBOARD_POINTS gives each part's centre as a percentage of that artboard.
- */
-export const MOTHERBOARD_POINTS = {
-  cpu: { x: 38.75, y: 30 },
-  ram: { x: 61.5, y: 31.7 },
-  atxPower: { x: 74.4, y: 34.2 },
-  sata: { x: 73.8, y: 62.5 },
-  cmos: { x: 47.5, y: 65 },
-  resetPin: { x: 69.4, y: 79.2 },
-}
+/** Illustrated desktop motherboard on a 800x600 (4:3) artboard. Part positions: data/equipment.js */
 
 const range = (count) => Array.from({ length: count }, (_, i) => i)
 

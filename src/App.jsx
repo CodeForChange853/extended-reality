@@ -1,21 +1,39 @@
 import { Navigate, Route, Routes } from 'react-router-dom'
 import Layout from './components/Layout.jsx'
+import RequireRole from './components/RequireRole.jsx'
+import RequireUser from './components/RequireUser.jsx'
 import Loader from './components/ui/Loader.jsx'
 import { NAV_ITEMS } from './nav.js'
 import Home from './pages/Home.jsx'
+import Login from './pages/Login.jsx'
 import Placeholder from './pages/Placeholder.jsx'
+
+const PAGES = { '/': Home }
 
 export default function App() {
   return (
     <>
       <Loader />
       <Routes>
-        <Route element={<Layout />}>
-          <Route index element={<Home />} />
-          {NAV_ITEMS.filter((item) => item.path !== '/').map((item) => (
-            <Route key={item.path} path={item.path} element={<Placeholder {...item} />} />
-          ))}
-          <Route path="*" element={<Navigate to="/" replace />} />
+        <Route path="/login" element={<Login />} />
+        <Route element={<RequireUser />}>
+          <Route element={<Layout />}>
+            {NAV_ITEMS.map((item) => {
+              const Page = PAGES[item.path] ?? Placeholder
+              return (
+                <Route
+                  key={item.path}
+                  path={item.path}
+                  element={
+                    <RequireRole path={item.path}>
+                      <Page {...item} />
+                    </RequireRole>
+                  }
+                />
+              )
+            })}
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Route>
         </Route>
       </Routes>
     </>

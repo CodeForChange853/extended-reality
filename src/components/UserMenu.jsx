@@ -1,0 +1,61 @@
+import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
+import { signOut } from '../lib/auth.js'
+import { resetData } from '../lib/store.js'
+import { ROLES } from '../nav.js'
+import Icon from './ui/Icon.jsx'
+
+const ICON_BUTTON =
+  'grid size-10 shrink-0 place-items-center rounded-[10px] border-[1.5px] transition-colors'
+
+export default function UserMenu({ user }) {
+  const navigate = useNavigate()
+  const [confirming, setConfirming] = useState(false)
+
+  const handleSignOut = () => {
+    signOut()
+    navigate('/login', { replace: true })
+  }
+
+  const handleReset = () => {
+    if (!confirming) return setConfirming(true)
+    resetData()
+    setConfirming(false)
+  }
+
+  return (
+    <div className="surface flex h-[72px] shrink-0 items-center gap-2 px-3">
+      <div className="mr-1 min-w-0">
+        <p className="truncate font-cond text-[15px] leading-tight font-bold tracking-wide text-navy uppercase">
+          {user.name}
+        </p>
+        <p className="text-[13px] leading-tight text-accent-deep">{ROLES[user.role]}</p>
+      </div>
+      {user.role === 'admin' && (
+        <button
+          type="button"
+          onClick={handleReset}
+          onBlur={() => setConfirming(false)}
+          title="Reset demo data"
+          className={`${ICON_BUTTON} ${
+            confirming
+              ? '!w-auto border-danger bg-danger px-3 font-cond text-sm font-semibold text-white uppercase'
+              : 'border-line text-navy-2 hover:border-line-strong'
+          }`}
+        >
+          {confirming ? 'Confirm reset' : <Icon name="reset" className="size-5" />}
+          {!confirming && <span className="sr-only">Reset demo data</span>}
+        </button>
+      )}
+      <button
+        type="button"
+        onClick={handleSignOut}
+        title="Sign out"
+        className={`${ICON_BUTTON} border-line text-navy-2 hover:border-line-strong`}
+      >
+        <Icon name="logout" className="size-5" />
+        <span className="sr-only">Sign out</span>
+      </button>
+    </div>
+  )
+}

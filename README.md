@@ -12,6 +12,18 @@ npm install
 npm run dev
 ```
 
+## Demo accounts
+
+Use the one-click buttons on the sign-in page, or sign in with
+`technician@fieldassist.demo`, `supervisor@fieldassist.demo` or `admin@fieldassist.demo`
+and the password `demo1234`.
+
+## Build and test
+
+```bash
+npm test
+```
+
 Build and preview the production version:
 
 ```bash

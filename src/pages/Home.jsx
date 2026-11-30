@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react'
-import { useOutletContext } from 'react-router-dom'
-import Motherboard, { MOTHERBOARD_POINTS } from '../components/svg/Motherboard.jsx'
+import { useState } from 'react'
+import { useNavigate, useOutletContext } from 'react-router-dom'
+import EquipmentArt from '../components/svg/EquipmentArt.jsx'
 import Button from '../components/ui/Button.jsx'
 import CalloutLayer from '../components/ui/CalloutLayer.jsx'
 import Card from '../components/ui/Card.jsx'
@@ -8,93 +8,106 @@ import CardCarousel from '../components/ui/CardCarousel.jsx'
 import Stage from '../components/ui/Stage.jsx'
 import Tabs from '../components/ui/Tabs.jsx'
 import Toolbar from '../components/ui/Toolbar.jsx'
+import { calloutsFor } from '../data/equipment.js'
+import { useStatus } from '../hooks/useStatus.js'
+import { useData } from '../lib/store.js'
 
-// Preview content for approving the look. Phase 1 replaces it with seeded data.
-const PARTS = [
-  {
-    id: 'cpu',
-    title: 'Processor',
-    icon: 'box',
-    text: 'Check cooler and fan.',
-    color: '#2c5f9e',
-    anchor: MOTHERBOARD_POINTS.cpu,
-    box: { x: -6, y: 8, w: 25 },
-  },
-  {
-    id: 'atxPower',
-    title: '24-pin power',
-    icon: 'power',
-    text: 'Seat until it clicks.',
-    color: '#f86b1d',
-    anchor: MOTHERBOARD_POINTS.atxPower,
-    box: { x: 81, y: 10, w: 25 },
-  },
-  {
-    id: 'cmos',
-    title: 'CMOS battery',
-    icon: 'clipboard',
-    text: 'Keeps BIOS settings.',
-    color: '#27a689',
-    anchor: MOTHERBOARD_POINTS.cmos,
-    box: { x: -6, y: 72, w: 25 },
-  },
-  {
-    id: 'resetPin',
-    title: 'Reset pins',
-    icon: 'reset',
-    text: 'Front panel header.',
-    color: '#cf4532',
-    anchor: MOTHERBOARD_POINTS.resetPin,
-    box: { x: 81, y: 80, w: 25 },
-  },
-]
+const ASSET_STATUS = {
+  operational: 'Operational',
+  'needs-repair': 'Needs repair',
+  'under-repair': 'Under repair',
+}
 
-const STEPS = [
-  'Power off the unit and unplug the cord.',
-  'Open the side panel and ground yourself.',
-  'Reseat the 24-pin power connector.',
-  'Check the front panel reset pins.',
-  'Close the panel and test the boot.',
-]
+const VR_CARD = { id: 'vr', title: 'VR practice', subtitle: 'PC tower workbench', icon: 'goggles' }
 
-const GUIDES = [
-  { id: 'pc', title: 'PC will not boot', subtitle: 'OptiPlex desktop', icon: 'power', done: true },
-  { id: 'router', title: 'Router reset', subtitle: 'Cisco router', icon: 'ar' },
-  { id: 'projector', title: 'Dim projector', subtitle: 'Epson projector', icon: 'alert' },
-  { id: 'vr', title: 'VR practice', subtitle: 'PC tower workbench', icon: 'goggles' },
-]
-
-export default function Home() {
-  const { setStatus } = useOutletContext()
-  const [partId, setPartId] = useState('atxPower')
-  const [guideId, setGuideId] = useState('pc')
-  const [step, setStep] = useState(0)
-  const [labels, setLabels] = useState(true)
-
-  useEffect(() => {
-    setStatus({ label: 'Job progress', value: step, total: STEPS.length })
-  }, [step, setStatus])
-
-  const stepList = (
-    <ol className="space-y-2">
-      {STEPS.map((text, index) => (
-        <li key={text} className="flex gap-3">
-          <span
-            className={`grid size-6 shrink-0 place-items-center rounded-full font-mono text-xs ${
-              index < step
-                ? 'bg-success text-white'
-                : index === step
-                  ? 'bg-accent text-white'
-                  : 'bg-bg-deep text-muted'
-            }`}
+function StepList({ steps, current, onSelect }) {
+  return (
+    <ol className="space-y-1">
+      {steps.map((step, index) => (
+        <li key={step.id}>
+          <button
+            type="button"
+            onClick={() => onSelect(index)}
+            aria-current={index === current ? 'step' : undefined}
+            className="flex w-full gap-3 rounded-lg py-1 text-left hover:bg-bg-deep/60"
           >
-            {index + 1}
-          </span>
-          <span className={index === step ? 'font-semibold text-navy' : ''}>{text}</span>
+            <span
+              className={`grid size-6 shrink-0 place-items-center rounded-full font-mono text-xs ${
+                index < current
+                  ? 'bg-success text-white'
+                  : index === current
+                    ? 'bg-accent text-white'
+                    : 'bg-bg-deep text-muted'
+              }`}
+            >
+              {index + 1}
+            </span>
+            <span className={index === current ? 'font-semibold text-navy' : ''}>{step.title}</span>
+          </button>
         </li>
       ))}
     </ol>
   )
+}
+
+function Details({ rows }) {
+  return (
+    <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2">
+      {rows.map(([term, value]) => (
+        <div key={term} className="contents">
+          <dt className="font-semibold text-navy">{term}</dt>
+          <dd>{value}</dd>
+        </div>
+      ))}
+    </dl>
+  )
+}
+
+export default function Home() {
+  const { user } = useOutletContext()
+  const { manuals, assets, jobLogs } = useData()
+  const navigate = useNavigate()
+  const [selection, setSelection] = useState({ manualId: manuals[0]?.id, step: 0 })
+  const [labels, setLabels] = useState(true)
+
+  const manual = manuals.find((item) => item.id === selection.manualId) ?? manuals[0]
+  const asset = assets.find((item) => item.id === manual?.assetId)
+  const steps = manual?.steps ?? []
+  const stepIndex = Math.min(selection.step, steps.length)
+  const step = steps[stepIndex]
+
+  useStatus('Job progress', stepIndex, steps.length)
+
+  if (!manual || !asset) {
+    return (
+      <Card title="No repair guides" className="h-full">
+        <p>An administrator needs to add equipment and a manual.</p>
+      </Card>
+    )
+  }
+
+  const goToStep = (index) => setSelection({ manualId: manual.id, step: index })
+
+  const selectPart = (partId) => {
+    const index = steps.findIndex((item) => item.partId === partId)
+    if (index >= 0) goToStep(index)
+  }
+
+  const cards = [
+    ...manuals.map((item) => ({
+      id: item.id,
+      title: item.title,
+      subtitle: assets.find((entry) => entry.id === item.assetId)?.name ?? 'Unassigned',
+      icon: item.icon,
+      done: jobLogs.some((log) => log.userId === user.id && log.manualId === item.id),
+    })),
+    VR_CARD,
+  ]
+
+  const selectCard = (id) => {
+    if (id === VR_CARD.id) navigate('/vr-training')
+    else setSelection({ manualId: id, step: 0 })
+  }
 
   return (
     <div className="grid gap-3 lg:h-full lg:grid-cols-[minmax(0,1fr)_360px] xl:grid-cols-[minmax(0,1fr)_420px]">
@@ -103,7 +116,7 @@ export default function Home() {
           className="flex-1"
           toolbar={
             <Toolbar
-              hint="Select a label to inspect a part"
+              hint="Select a label to jump to its step"
               actions={[
                 {
                   id: 'labels',
@@ -112,20 +125,21 @@ export default function Home() {
                   pressed: labels,
                   onClick: () => setLabels((value) => !value),
                 },
-                {
-                  id: 'reset',
-                  label: 'Restart steps',
-                  icon: 'reset',
-                  onClick: () => setStep(0),
-                },
+                { id: 'reset', label: 'Restart steps', icon: 'reset', onClick: () => goToStep(0) },
               ]}
             />
           }
         >
-          <Motherboard className="size-full" />
-          {labels && <CalloutLayer items={PARTS} activeId={partId} onSelect={setPartId} />}
+          <EquipmentArt visual={asset.visual} className="size-full" />
+          {labels && (
+            <CalloutLayer
+              items={calloutsFor(asset.visual)}
+              activeId={step?.partId}
+              onSelect={selectPart}
+            />
+          )}
         </Stage>
-        <CardCarousel title="Repair guides" items={GUIDES} activeId={guideId} onSelect={setGuideId} />
+        <CardCarousel title="Repair guides" items={cards} activeId={manual.id} onSelect={selectCard} />
       </div>
 
       <div className="flex min-h-0 flex-col gap-3">
@@ -133,29 +147,37 @@ export default function Home() {
           label="Job information"
           className="flex-1"
           tabs={[
-            { id: 'steps', label: 'Steps', content: stepList },
+            {
+              id: 'steps',
+              label: 'Steps',
+              content: <StepList steps={steps} current={stepIndex} onSelect={goToStep} />,
+            },
             {
               id: 'manual',
               label: 'Manual',
               content: (
-                <p>
-                  Quick reference for the selected equipment: safety notes, required tools and the
-                  full procedure will appear here.
-                </p>
+                <div className="space-y-3">
+                  <p>{manual.summary}</p>
+                  <p className="rounded-lg bg-danger-soft p-3 text-navy">
+                    <strong>Safety: </strong>
+                    {manual.safety}
+                  </p>
+                  <Details rows={[['Tools', manual.tools.join(', ')]]} />
+                </div>
               ),
             },
             {
               id: 'asset',
               label: 'Asset',
               content: (
-                <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2">
-                  <dt className="font-semibold text-navy">Asset tag</dt>
-                  <dd className="font-mono">ICT-PC-014</dd>
-                  <dt className="font-semibold text-navy">Location</dt>
-                  <dd>Computer Laboratory 2</dd>
-                  <dt className="font-semibold text-navy">Status</dt>
-                  <dd>Needs repair</dd>
-                </dl>
+                <Details
+                  rows={[
+                    ['Name', asset.name],
+                    ['Asset tag', asset.tag],
+                    ['Location', asset.location],
+                    ['Status', ASSET_STATUS[asset.status] ?? asset.status],
+                  ]}
+                />
               ),
             },
           ]}
@@ -164,21 +186,21 @@ export default function Home() {
           title="Current step"
           actions={
             <span className="font-mono text-sm">
-              {Math.min(step + 1, STEPS.length)}/{STEPS.length}
+              {Math.min(stepIndex + 1, steps.length)}/{steps.length}
             </span>
           }
         >
-          <p className="min-h-12 text-navy">{STEPS[step] ?? 'All steps complete. Log the job.'}</p>
+          <p className="min-h-18 text-navy">{step?.instruction ?? 'All steps reviewed.'}</p>
           <div className="mt-3 flex gap-2">
-            <Button variant="ghost" disabled={step === 0} onClick={() => setStep(step - 1)}>
+            <Button variant="ghost" disabled={stepIndex === 0} onClick={() => goToStep(stepIndex - 1)}>
               Back
             </Button>
             <Button
               className="flex-1"
-              disabled={step === STEPS.length}
-              onClick={() => setStep(step + 1)}
+              disabled={stepIndex >= steps.length}
+              onClick={() => goToStep(stepIndex + 1)}
             >
-              {step === STEPS.length - 1 ? 'Finish' : 'Next step'}
+              {stepIndex === steps.length - 1 ? 'Finish' : 'Next step'}
             </Button>
           </div>
         </Card>

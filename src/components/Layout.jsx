@@ -1,14 +1,16 @@
 import { useState } from 'react'
-import { NavLink, Outlet } from 'react-router-dom'
-import { NAV_ITEMS } from '../nav.js'
+import { NavLink, Outlet, useOutletContext } from 'react-router-dom'
+import { navFor } from '../nav.js'
 import StatusCard from './StatusCard.jsx'
 import Scenery, { SkyScenery } from './svg/Scenery.jsx'
 import Icon from './ui/Icon.jsx'
 import Logo from './ui/Logo.jsx'
+import UserMenu from './UserMenu.jsx'
 
-const DEFAULT_STATUS = { label: 'Job progress', value: 0, total: 5 }
+export const DEFAULT_STATUS = { label: 'Job progress', value: 0, total: 0 }
 
 export default function Layout() {
+  const { user } = useOutletContext()
   // Pages report their own progress to the header through the outlet context
   const [status, setStatus] = useState(DEFAULT_STATUS)
 
@@ -16,22 +18,25 @@ export default function Layout() {
     <div className="flex min-h-dvh flex-col lg:h-dvh">
       <Scenery />
 
-      <header className="flex items-center justify-between gap-4 px-4 pt-3 pb-2 print:hidden">
+      <header className="flex flex-wrap items-center justify-between gap-3 px-4 pt-3 pb-2 md:flex-nowrap print:hidden">
         <div className="flex items-center gap-4">
           <Logo />
           <div>
             <h1 className="text-3xl leading-none sm:text-4xl">
               XR <span className="text-accent">FieldAssist</span>
             </h1>
-            <p className="mt-1 font-cond text-xs font-medium tracking-[0.3em] text-muted uppercase sm:text-sm">
+            <p className="mt-1 hidden font-cond text-xs font-medium tracking-[0.3em] text-muted uppercase sm:block sm:text-sm">
               Guide · Repair · Train · Report
             </p>
           </div>
         </div>
-        <SkyScenery className="hidden h-16 min-w-0 flex-1 xl:block" />
-        {/* Same width as the pages' right column, so the two line up */}
-        <div className="hidden w-[360px] shrink-0 md:block xl:w-[420px]">
-          <StatusCard {...status} />
+        <SkyScenery className="hidden h-16 min-w-0 flex-1 2xl:block" />
+        <div className="flex items-center gap-3 md:ml-auto">
+          <UserMenu user={user} />
+          {/* Same width as the pages' right column, so the two line up */}
+          <div className="hidden w-[360px] shrink-0 lg:block xl:w-[420px]">
+            <StatusCard {...status} />
+          </div>
         </div>
       </header>
 
@@ -41,7 +46,7 @@ export default function Layout() {
           className="order-last shrink-0 border-line-soft bg-bg max-lg:sticky max-lg:bottom-0 max-lg:z-10 max-lg:border-t-[1.5px] lg:order-first lg:w-[100px] lg:overflow-y-auto lg:border-r-[1.5px] print:hidden"
         >
           <ul className="flex gap-1 overflow-x-auto p-2 lg:flex-col">
-            {NAV_ITEMS.map((item) => (
+            {navFor(user.role).map((item) => (
               <li key={item.path} className="shrink-0">
                 <NavLink
                   to={item.path}
@@ -63,7 +68,7 @@ export default function Layout() {
         </nav>
 
         <main className="min-h-0 min-w-0 flex-1 p-3 lg:overflow-auto lg:px-4 lg:pt-1">
-          <Outlet context={{ setStatus }} />
+          <Outlet context={{ user, setStatus }} />
         </main>
       </div>
     </div>
