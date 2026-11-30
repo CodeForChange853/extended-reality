@@ -86,9 +86,9 @@ export default function Reports() {
 
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4 print:grid-cols-4">
         <StatTile label="Jobs" value={figures.count} detail="Matching the filters" />
-        <StatTile label="Task accuracy" value={formatPercent(figures.accuracy)} />
-        <StatTile label="Avg. time" value={formatDuration(figures.avgDurationSec)} />
-        <StatTile label="First-visit fix" value={formatPercent(figures.fixRate)} />
+        <StatTile label="Task accuracy" value={formatPercent(figures.accuracy)} detail="Steps without a mistake" />
+        <StatTile label="Avg. time" value={formatDuration(figures.avgDurationSec)} detail="Per job" />
+        <StatTile label="First-visit fix" value={formatPercent(figures.fixRate)} detail="No return trip" />
       </div>
 
       <Card title="Job history">

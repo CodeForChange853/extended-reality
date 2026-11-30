@@ -1,11 +1,29 @@
 # XR FieldAssist
 
-AR/VR field support prototype for facilities and ICT field workers: repair guides, remote
-expert support, VR training, job logging and an admin dashboard.
+AR/VR field support prototype for facilities and ICT field workers.
 
 The prototype is frontend only. Data stays in the browser.
 
+## Features
+
+| Page | What it does | Technician | Supervisor | Admin |
+|---|---|:-:|:-:|:-:|
+| Home | Rotatable 3D equipment with part labels and repair steps | yes | yes | yes |
+| Manuals | Searchable repair manuals | yes | yes | yes |
+| AR Guide | Step-by-step overlay on the camera or a 3D sample | yes | yes | yes |
+| Expert Call | Simulated supervisor call with on-screen markers and drawing | yes | yes | no |
+| VR Lab | Scored practice on a 3D PC, with split-screen and WebXR entry | yes | yes | yes |
+| Task Log | Job timer, photo with privacy consent, job history | own jobs | all jobs | all jobs |
+| Dashboard | Task accuracy, completion time, first-visit fix rate | no | yes | yes |
+| Reports | Filters, CSV export, printing, usage counts | no | yes | yes |
+| Assets | Equipment and manual editing, backup and restore | no | no | yes |
+
+The app also keeps working on weak Wi-Fi: after the first visit, the built version is
+cached for offline use.
+
 ## Run it
+
+Requires Node 22.12 or newer.
 
 ```bash
 npm install
@@ -18,17 +36,46 @@ Use the one-click buttons on the sign-in page, or sign in with
 `technician@fieldassist.demo`, `supervisor@fieldassist.demo` or `admin@fieldassist.demo`
 and the password `demo1234`.
 
-## Build and test
+An administrator can restore the starting data with the reset button beside their name.
+
+## Test, build and preview
 
 ```bash
 npm test
-```
-
-Build and preview the production version:
-
-```bash
 npm run build
 npm run preview
 ```
 
-Requires Node 22.12 or newer.
+Offline caching works only in the built version (`npm run preview` or a deployment),
+not in `npm run dev`.
+
+## Deploy to Vercel
+
+Import the repository at [vercel.com/new](https://vercel.com/new) and keep the detected
+Vite settings. [vercel.json](vercel.json) sends every path to the app, so refreshing a
+page such as `/reports` works.
+
+## VR headsets
+
+**Enter VR** turns on when the browser reports headset support. This needs an HTTPS
+address (or `localhost`) and a WebXR browser, such as the one in a Meta Quest. Without a
+headset, **Split-screen VR** previews the two-eye view on screen.
+
+Headset use has not been tested on physical hardware.
+
+## Prototype limits
+
+- The AR overlay is lined up by hand. It does not recognize or track equipment.
+- The expert call is simulated. No video or audio is sent.
+- Sign-in and roles run in the browser. They show access control but do not secure data.
+- Records and backups stay in one browser. There is no server or shared database.
+
+## Project layout
+
+| Folder | Contents |
+|---|---|
+| `src/pages` | One component per page |
+| `src/components` | Shared interface parts; `three` holds the 3D scenes |
+| `src/data` | Starting data, equipment parts, call presets, training steps |
+| `src/lib` | Storage, sign-in, job records, figures, CSV, backup, offline status |
+| `src/hooks` | Camera, status card, VR support |

@@ -14,7 +14,7 @@ export default function CardCarousel({ title, items, activeId, onSelect }) {
               type="button"
               onClick={() => onSelect(item.id)}
               aria-pressed={active}
-              className={`surface relative flex h-[76px] w-56 shrink-0 items-center gap-3 px-3 text-left transition hover:-translate-y-0.5 hover:shadow-lift ${
+              className={`surface relative flex h-[76px] max-w-60 min-w-44 flex-1 items-center gap-2.5 px-2.5 text-left transition hover:-translate-y-0.5 hover:shadow-lift ${
                 active ? '!border-2 !border-accent' : 'hover:border-line-strong'
               }`}
             >

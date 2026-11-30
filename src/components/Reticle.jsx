@@ -2,6 +2,8 @@ import { useImperativeHandle, useRef } from 'react'
 import Icon from './ui/Icon.jsx'
 
 const MARGIN = 44
+// Closer than this to the top edge, the arrow above the target would be cut off
+const ARROW_REACH = 108
 
 const clamp = (value, max) => Math.min(Math.max(value, MARGIN), Math.max(MARGIN, max - MARGIN))
 
@@ -15,6 +17,7 @@ export default function Reticle({ ref, partId, title, color }) {
   const target = useRef(null)
   const edge = useRef(null)
   const note = useRef(null)
+  const arrow = useRef(null)
 
   useImperativeHandle(ref, () => ({
     update(points, size) {
@@ -30,6 +33,7 @@ export default function Reticle({ ref, partId, title, color }) {
       root.current.style.transform = `translate(${x}px, ${y}px)`
       target.current.style.display = offScreen ? 'none' : ''
       edge.current.style.display = offScreen ? '' : 'none'
+      arrow.current.style.display = y < ARROW_REACH ? 'none' : ''
       // The arrow glyph points right at 0 degrees
       edge.current.style.rotate = `${Math.atan2(point.y - y, point.x - x)}rad`
       target.current.dataset.facing = String(point.facing)
@@ -69,7 +73,7 @@ export default function Reticle({ ref, partId, title, color }) {
           />
           <circle r="5" fill="currentColor" stroke="#fffbf6" strokeWidth="2.5" />
         </svg>
-        <svg viewBox="0 0 32 40" className="absolute -top-28 -left-4 h-10 w-8 animate-bounce drop-shadow-[0_0_3px_#fffbf6]">
+        <svg ref={arrow} viewBox="0 0 32 40" className="absolute -top-28 -left-4 h-10 w-8 animate-bounce drop-shadow-[0_0_3px_#fffbf6]">
           <path d="M11 2h10v18h9L16 38 2 20h9z" fill="currentColor" stroke="#fffbf6" strokeWidth="2.5" strokeLinejoin="round" />
         </svg>
       </div>

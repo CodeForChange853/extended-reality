@@ -137,21 +137,24 @@ function JobForm({ userId, job, onError, onSaved }) {
         </div>
       )}
 
-      <label className="flex gap-2 rounded-xl border-[1.5px] border-line p-3 text-sm text-navy">
-        <input type="checkbox" required checked={form.consent} onChange={(e) => set('consent', e.target.checked)} className="mt-0.5 size-4 shrink-0 accent-accent" />
-        <span>
-          <strong>Privacy consent for photos.</strong> I confirm that people shown in any photo agreed
-          to it, and that no personal or confidential information is visible.
-        </span>
-      </label>
+      {/* Stays at the foot of the card, so consent and submit are never scrolled away */}
+      <div className="sticky -bottom-4 -mb-4 space-y-2 border-t border-line-soft bg-card py-3">
+        <label className="flex gap-2 rounded-xl border-[1.5px] border-line p-2.5 text-[13px] leading-snug text-navy">
+          <input type="checkbox" required checked={form.consent} onChange={(e) => set('consent', e.target.checked)} className="mt-0.5 size-4 shrink-0 accent-accent" />
+          <span>
+            <strong>Privacy consent for photos.</strong> I confirm that people shown in any photo
+            agreed to it, and that no personal or confidential information is visible.
+          </span>
+        </label>
 
-      <div className="flex gap-2">
-        <ConfirmButton confirmLabel="Discard job?" onConfirm={() => onError(() => updateData((data) => cancelJob(data, userId)))}>
-          Discard
-        </ConfirmButton>
-        <Button type="submit" className="flex-1" disabled={!form.consent || processing}>
-          Submit job log
-        </Button>
+        <div className="flex gap-2">
+          <ConfirmButton confirmLabel="Discard job?" onConfirm={() => onError(() => updateData((data) => cancelJob(data, userId)))}>
+            Discard
+          </ConfirmButton>
+          <Button type="submit" className="flex-1" disabled={!form.consent || processing}>
+            Submit job log
+          </Button>
+        </div>
       </div>
     </form>
   )
