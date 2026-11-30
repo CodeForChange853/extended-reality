@@ -26,7 +26,7 @@ export default function UserMenu({ user }) {
   return (
     <div className="surface flex h-[72px] shrink-0 items-center gap-2 px-3">
       <div className="mr-1 min-w-0">
-        <p className="truncate font-cond text-[15px] leading-tight font-bold tracking-wide text-navy uppercase">
+        <p className="truncate font-cond text-[15px] leading-tight font-bold tracking-wide text-strong uppercase">
           {user.name}
         </p>
         <p className="text-[13px] leading-tight text-accent-deep">{ROLES[user.role]}</p>
@@ -39,8 +39,8 @@ export default function UserMenu({ user }) {
           title="Reset demo data"
           className={`${ICON_BUTTON} ${
             confirming
-              ? '!w-auto border-danger bg-danger px-3 font-cond text-sm font-semibold text-white uppercase'
-              : 'border-line text-navy-2 hover:border-line-strong'
+              ? '!w-auto border-danger bg-danger px-3 font-cond text-sm font-semibold text-bg uppercase'
+              : 'border-line text-strong-2 hover:border-line-strong'
           }`}
         >
           {confirming ? 'Confirm reset' : <Icon name="reset" className="size-5" />}
@@ -51,7 +51,7 @@ export default function UserMenu({ user }) {
         type="button"
         onClick={handleSignOut}
         title="Sign out"
-        className={`${ICON_BUTTON} border-line text-navy-2 hover:border-line-strong`}
+        className={`${ICON_BUTTON} border-line text-strong-2 hover:border-line-strong`}
       >
         <Icon name="logout" className="size-5" />
         <span className="sr-only">Sign out</span>

@@ -3,7 +3,7 @@ import { cacheSupported, setSimulatedOffline, useConnection } from '../lib/offli
 function describe({ offline, simulated, cacheReady }) {
   if (offline && cacheReady) {
     return {
-      tone: 'bg-accent-soft text-[#8a3606]',
+      tone: 'bg-accent-soft text-accent-ink',
       dot: 'bg-accent',
       title: simulated ? 'Offline (simulated)' : 'Offline',
       text: 'Guides are running from the cache.',
@@ -11,7 +11,7 @@ function describe({ offline, simulated, cacheReady }) {
   }
   if (offline) {
     return {
-      tone: 'bg-danger-soft text-[#8f2f22]',
+      tone: 'bg-danger-soft text-danger-ink',
       dot: 'bg-danger',
       title: simulated ? 'Offline (simulated)' : 'Offline',
       text: 'The offline cache is not ready. Do not reload.',
@@ -19,14 +19,14 @@ function describe({ offline, simulated, cacheReady }) {
   }
   if (cacheReady) {
     return {
-      tone: 'bg-success-soft text-[#14604f]',
+      tone: 'bg-success-soft text-success-ink',
       dot: 'bg-success',
       title: 'Cached offline',
       text: 'Ready for weak Wi-Fi.',
     }
   }
   return {
-    tone: 'bg-bg-deep text-navy',
+    tone: 'bg-bg-deep text-strong',
     dot: 'bg-faint',
     title: cacheSupported ? 'Saving for offline use…' : 'Offline cache unavailable',
     text: cacheSupported ? 'Keep this page open.' : 'It runs in the built app, not the dev server.',

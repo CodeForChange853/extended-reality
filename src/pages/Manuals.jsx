@@ -23,7 +23,7 @@ function ManualDetail({ manual, asset }) {
         {asset && (
           <Link
             to={`/ar-guide?guide=${manual.id}`}
-            className="inline-flex min-h-10 items-center gap-2 rounded-[10px] bg-linear-to-b from-[#fb7d33] to-[#f0611a] px-4 font-cond text-[15px] font-semibold tracking-wide text-white uppercase"
+            className="inline-flex min-h-10 items-center gap-2 rounded-[10px] bg-linear-to-b from-accent-top to-accent-bottom px-4 font-cond text-[15px] font-semibold tracking-wide text-white uppercase"
           >
             <Icon name="ar" className="size-5" />
             Open AR guide
@@ -32,7 +32,7 @@ function ManualDetail({ manual, asset }) {
       </div>
 
       {manual.safety && (
-        <p className="rounded-lg bg-danger-soft p-3 text-navy">
+        <p className="rounded-lg bg-danger-soft p-3 text-strong">
           <strong>Safety: </strong>
           {manual.safety}
         </p>
@@ -56,7 +56,7 @@ function ManualDetail({ manual, asset }) {
                 {index + 1}
               </span>
               <div>
-                <p className="font-semibold text-navy">{step.title}</p>
+                <p className="font-semibold text-strong">{step.title}</p>
                 <p>{step.instruction}</p>
                 {parts[step.partId] && (
                   <p className="text-[13px] text-muted">Part: {parts[step.partId].title}</p>
@@ -103,11 +103,11 @@ export default function Manuals() {
                     active ? '!border-2 !border-accent' : 'hover:border-line-strong'
                   }`}
                 >
-                  <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-bg-deep text-navy">
+                  <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-bg-deep text-strong">
                     <Icon name={manual.icon} />
                   </span>
                   <span className="min-w-0">
-                    <span className="block font-cond text-base leading-tight font-bold tracking-wide text-navy uppercase">
+                    <span className="block font-cond text-base leading-tight font-bold tracking-wide text-strong uppercase">
                       {manual.title}
                     </span>
                     <span className="block truncate text-sm text-muted">

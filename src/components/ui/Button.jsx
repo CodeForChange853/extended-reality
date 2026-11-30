@@ -1,9 +1,9 @@
 const VARIANTS = {
   primary:
-    'bg-linear-to-b from-[#fb7d33] to-[#f0611a] text-white shadow-[0_5px_12px_-6px_#f0611ab3] hover:-translate-y-px',
-  ghost: 'border-[1.5px] border-line bg-card text-navy-2 hover:border-line-strong',
-  success: 'bg-success text-white hover:-translate-y-px',
-  danger: 'bg-danger text-white hover:-translate-y-px',
+    'bg-linear-to-b from-accent-top to-accent-bottom text-white shadow-[0_6px_18px_-6px_#ff3d9acc] hover:-translate-y-px',
+  ghost: 'border-[1.5px] border-line bg-card text-strong-2 hover:border-line-strong',
+  success: 'bg-success text-bg hover:-translate-y-px',
+  danger: 'bg-danger text-bg hover:-translate-y-px',
 }
 
 export default function Button({ variant = 'primary', className = '', type = 'button', ...props }) {

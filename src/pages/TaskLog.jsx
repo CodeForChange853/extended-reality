@@ -25,7 +25,7 @@ function useElapsed(startedAt) {
 function Timer({ startedAt }) {
   const seconds = useElapsed(startedAt)
   return (
-    <p role="timer" className="text-center font-mono text-4xl tracking-wider text-navy">
+    <p role="timer" className="text-center font-mono text-4xl tracking-wider text-strong">
       {formatClock(seconds)}
     </p>
   )
@@ -100,7 +100,7 @@ function JobForm({ userId, job, onError, onSaved }) {
   return (
     <form onSubmit={submit} className="space-y-3">
       <div className="rounded-xl bg-accent-soft p-3">
-        <p className="text-center font-cond font-semibold tracking-wide text-navy uppercase">
+        <p className="text-center font-cond font-semibold tracking-wide text-strong uppercase">
           {asset?.name ?? 'Removed equipment'}
         </p>
         <Timer startedAt={job.startedAt} />
@@ -115,7 +115,7 @@ function JobForm({ userId, job, onError, onSaved }) {
         </Field>
       </div>
 
-      <label className="flex items-center gap-2 text-navy">
+      <label className="flex items-center gap-2 text-strong">
         <input type="checkbox" checked={form.firstVisitFix} onChange={(e) => set('firstVisitFix', e.target.checked)} className="size-4 accent-accent" />
         Fixed on the first visit
       </label>
@@ -125,7 +125,7 @@ function JobForm({ userId, job, onError, onSaved }) {
       </Field>
 
       <Field label="Photo (optional)">
-        <input type="file" accept="image/*" capture="environment" onChange={addPhoto} className="w-full text-sm file:mr-3 file:cursor-pointer file:rounded-lg file:border-[1.5px] file:border-line file:bg-card file:px-3 file:py-2 file:font-semibold file:text-navy" />
+        <input type="file" accept="image/*" capture="environment" onChange={addPhoto} className="w-full text-sm file:mr-3 file:cursor-pointer file:rounded-lg file:border-[1.5px] file:border-line file:bg-card file:px-3 file:py-2 file:font-semibold file:text-strong" />
       </Field>
       {processing && <p className="text-sm text-muted">Preparing photo…</p>}
       {form.photo && (
@@ -139,7 +139,7 @@ function JobForm({ userId, job, onError, onSaved }) {
 
       {/* Stays at the foot of the card, so consent and submit are never scrolled away */}
       <div className="sticky -bottom-4 -mb-4 space-y-2 border-t border-line-soft bg-card py-3">
-        <label className="flex gap-2 rounded-xl border-[1.5px] border-line p-2.5 text-[13px] leading-snug text-navy">
+        <label className="flex gap-2 rounded-xl border-[1.5px] border-line p-2.5 text-[13px] leading-snug text-strong">
           <input type="checkbox" required checked={form.consent} onChange={(e) => set('consent', e.target.checked)} className="mt-0.5 size-4 shrink-0 accent-accent" />
           <span>
             <strong>Privacy consent for photos.</strong> I confirm that people shown in any photo
@@ -190,7 +190,7 @@ export default function TaskLog() {
             <p
               role={message.type === 'error' ? 'alert' : 'status'}
               className={`mb-3 rounded-lg p-3 text-sm ${
-                message.type === 'error' ? 'bg-danger-soft text-[#8f2f22]' : 'bg-success-soft text-[#14604f]'
+                message.type === 'error' ? 'bg-danger-soft text-danger-ink' : 'bg-success-soft text-success-ink'
               }`}
             >
               {message.text}

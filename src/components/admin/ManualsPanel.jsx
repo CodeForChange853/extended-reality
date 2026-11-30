@@ -73,7 +73,7 @@ function ManualForm({ initial, onClose }) {
         <h3 className="pt-1 text-base">Steps</h3>
         {form.steps.map((step, index) => (
           <fieldset key={step.id} className="space-y-2 rounded-xl border-[1.5px] border-line p-3">
-            <legend className="px-1 font-cond text-sm font-semibold text-navy uppercase">
+            <legend className="px-1 font-cond text-sm font-semibold text-strong uppercase">
               Step {index + 1}
             </legend>
             <div className="grid gap-2 sm:grid-cols-2">
@@ -145,7 +145,7 @@ export default function ManualsPanel() {
         {manuals.map((manual) => (
           <li key={manual.id} className="surface flex flex-wrap items-center gap-3 p-3">
             <div className="min-w-56 flex-1">
-              <p className="font-cond text-base font-bold tracking-wide text-navy uppercase">{manual.title}</p>
+              <p className="font-cond text-base font-bold tracking-wide text-strong uppercase">{manual.title}</p>
               <p className="text-sm">
                 {assets.find((asset) => asset.id === manual.assetId)?.name ?? 'Unassigned'} ·{' '}
                 {manual.steps.length} steps

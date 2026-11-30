@@ -20,20 +20,20 @@ export default function CardCarousel({ title, items, activeId, onSelect }) {
             >
               <span
                 className={`grid size-12 shrink-0 place-items-center rounded-xl ${
-                  active ? 'bg-accent-soft text-accent-deep' : 'bg-bg-deep text-navy-2'
+                  active ? 'bg-accent-soft text-accent-deep' : 'bg-bg-deep text-strong-2'
                 }`}
               >
                 <Icon name={item.icon} className="size-7" />
               </span>
               <span className="min-w-0">
-                <span className="line-clamp-2 font-cond text-[15px] leading-tight font-semibold tracking-wide text-navy uppercase">
+                <span className="line-clamp-2 font-cond text-[15px] leading-tight font-semibold tracking-wide text-strong uppercase">
                   {item.title}
                 </span>
                 <span className="block truncate text-[13px] text-muted">{item.subtitle}</span>
               </span>
               <span
                 className={`absolute -top-2 right-3 grid size-5.5 place-items-center rounded-full border-[1.5px] ${
-                  item.done ? 'border-success bg-success text-white' : 'border-line-strong bg-card'
+                  item.done ? 'border-success bg-success text-bg' : 'border-line-strong bg-card'
                 }`}
               >
                 {item.done && <Icon name="check" className="size-3.5" strokeWidth={4} />}

@@ -8,7 +8,7 @@ export default function Logo({ className = 'size-14' }) {
         strokeWidth="6"
         strokeLinecap="round"
       />
-      <circle cx="32" cy="32" r="11" className="fill-navy" />
+      <circle cx="32" cy="32" r="11" className="fill-strong" />
       <circle cx="32" cy="32" r="4" className="fill-card" />
     </svg>
   )

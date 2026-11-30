@@ -26,9 +26,9 @@ export default function ProjectorModel({ activeId, onSelect }) {
       ))}
 
       <Part {...part('power')}>
-        <Cylinder radius={0.36} height={0.14} position={[-2.4, 1.26, 1.2]} color="#f86b1d" />
+        <Cylinder radius={0.36} height={0.14} position={[-2.4, 1.26, 1.2]} color="#ff3d9a" />
         <Cylinder radius={0.24} height={0.16} position={[-2.4, 1.28, 1.2]} color="#fffbf6" />
-        <Block size={[0.07, 0.04, 0.22]} position={[-2.4, 1.38, 1.1]} color="#f86b1d" />
+        <Block size={[0.07, 0.04, 0.22]} position={[-2.4, 1.38, 1.1]} color="#ff3d9a" />
         {range(3).map((i) => (
           <Cylinder key={i} radius={0.12} height={0.08} position={[-1.6 + i * 0.4, 1.25, 1.2]} color="#d6c6af" />
         ))}

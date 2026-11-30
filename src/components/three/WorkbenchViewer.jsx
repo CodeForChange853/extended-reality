@@ -53,7 +53,7 @@ function Scene({ done, wrongPart, onPick, board, stereo }) {
     <>
       <ambientLight intensity={1.35} />
       <directionalLight position={[5, 9, 8]} intensity={1.5} />
-      <directionalLight position={[-7, 4, 2]} intensity={0.6} color="#fdecdd" />
+      <directionalLight position={[-7, 4, 2]} intensity={0.6} color="#ffb3d6" />
 
       <group scale={inHeadset ? VR_SCALE : 1} position={inHeadset ? VR_POSITION : [0, 0, 0]}>
         <PcScene done={done} wrongPart={wrongPart} onPick={onPick} />

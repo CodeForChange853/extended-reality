@@ -28,7 +28,7 @@ function RunClock({ startedAt, finishedAt }) {
   return formatClock(startedAt ? ((finishedAt ?? now) - startedAt) / 1000 : 0)
 }
 
-function Score({ label, value, tone = 'text-navy' }) {
+function Score({ label, value, tone = 'text-strong' }) {
   return (
     <div className="surface min-w-20 !rounded-xl px-3 py-1.5 text-center">
       <p className="font-cond text-[11px] font-semibold tracking-wider text-muted uppercase">{label}</p>
@@ -148,7 +148,7 @@ export default function VrTraining() {
         {stereo && (
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 left-1/2 w-1 -translate-x-1/2 bg-navy"
+            className="pointer-events-none absolute inset-y-0 left-1/2 w-1 -translate-x-1/2 bg-black"
           />
         )}
 
@@ -157,7 +157,7 @@ export default function VrTraining() {
             <div className="flex gap-2">
               <Score label="Accuracy" value={formatPercent(runAccuracy(run))} tone="text-accent-deep" />
               <Score label="Correct" value={run.correct} tone="text-success" />
-              <Score label="Mistakes" value={run.wrong} tone={run.wrong ? 'text-danger' : 'text-navy'} />
+              <Score label="Mistakes" value={run.wrong} tone={run.wrong ? 'text-danger' : 'text-strong'} />
               <Score label="Time" value={<RunClock startedAt={run.startedAt} finishedAt={run.finishedAt} />} />
             </div>
           )}
@@ -184,7 +184,7 @@ export default function VrTraining() {
               <div className="flex flex-wrap items-center gap-3">
                 <div className="flex-1">
                   <h2 className="text-xl text-success">Training complete</h2>
-                  <p className="text-navy">
+                  <p className="text-strong">
                     Accuracy {formatPercent(runAccuracy(run))}: {run.correct} correct, {run.wrong}{' '}
                     {run.wrong === 1 ? 'mistake' : 'mistakes'}. Score saved.
                   </p>
@@ -200,7 +200,7 @@ export default function VrTraining() {
                     </span>{' '}
                     · {step.title}
                   </h2>
-                  <p className="text-navy">{step.instruction}</p>
+                  <p className="text-strong">{step.instruction}</p>
                   <p className={`min-h-5 text-sm font-semibold ${run.feedback?.ok ? 'text-success' : 'text-danger'}`}>
                     {run.feedback?.text}
                   </p>
@@ -220,20 +220,20 @@ export default function VrTraining() {
           name.
         </p>
         {problem && (
-          <p role="alert" className="rounded-lg bg-danger-soft p-3 text-sm text-[#8f2f22]">
+          <p role="alert" className="rounded-lg bg-danger-soft p-3 text-sm text-danger-ink">
             {problem}
           </p>
         )}
         <StepList steps={TRAINING_STEPS.map((item) => ({ id: item.partId, title: item.title }))} current={run.step} />
 
-        <p className="rounded-lg bg-bg-deep p-3 text-[13px] text-navy">
+        <p className="rounded-lg bg-bg-deep p-3 text-[13px] text-strong">
           {vrSupport === 'supported'
             ? 'VR headset support detected. Press Enter VR and point with a controller.'
             : 'No VR headset detected. Split-screen VR previews the two-eye view on this screen.'}
         </p>
 
         <details>
-          <summary className="cursor-pointer font-semibold text-navy">Part list (keyboard)</summary>
+          <summary className="cursor-pointer font-semibold text-strong">Part list (keyboard)</summary>
           <div className="mt-2 grid grid-cols-2 gap-2">
             {Object.entries(TRAINING_PARTS).map(([id, part]) => (
               <Button
@@ -262,7 +262,7 @@ export default function VrTraining() {
                     ` · ${users.find((item) => item.id === attempt.userId)?.name ?? 'Removed'}`}
                   {attempt.durationSec != null && ` · ${formatDuration(attempt.durationSec)}`}
                 </span>
-                <span className="font-mono font-medium text-navy">{formatPercent(runAccuracy(attempt))}</span>
+                <span className="font-mono font-medium text-strong">{formatPercent(runAccuracy(attempt))}</span>
               </li>
             ))}
             {!attempts.length && <li className="py-1.5 text-muted">No attempts yet.</li>}

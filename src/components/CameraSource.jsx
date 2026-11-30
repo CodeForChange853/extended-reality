@@ -17,7 +17,7 @@ export default function CameraSource({ source, camera, onChange }) {
             aria-pressed={source === option.id}
             onClick={() => onChange(option.id)}
             className={`rounded-lg px-2 py-2 text-sm leading-tight font-semibold ${
-              source === option.id ? 'bg-card text-accent-deep shadow-card' : 'text-navy'
+              source === option.id ? 'bg-accent-soft text-accent-deep shadow-card' : 'text-strong'
             }`}
           >
             {option.label}
@@ -25,7 +25,7 @@ export default function CameraSource({ source, camera, onChange }) {
         ))}
       </div>
       {camera.status === 'error' && (
-        <div role="alert" className="mt-2 rounded-lg bg-danger-soft p-3 text-sm text-[#8f2f22]">
+        <div role="alert" className="mt-2 rounded-lg bg-danger-soft p-3 text-sm text-danger-ink">
           <p>{camera.error}</p>
           <Button variant="ghost" className="mt-2" onClick={camera.retry}>
             Retry camera

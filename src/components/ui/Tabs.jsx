@@ -19,9 +19,9 @@ export default function Tabs({ tabs, label, className = '' }) {
               role="tab"
               aria-selected={selected}
               onClick={() => setActiveId(tab.id)}
-              className={`relative h-9 font-cond text-[17px] tracking-wide uppercase transition-colors hover:text-navy ${
+              className={`relative h-9 font-cond text-[17px] tracking-wide uppercase transition-colors hover:text-strong ${
                 selected
-                  ? 'font-bold text-navy after:absolute after:-inset-x-2 after:-bottom-0.5 after:h-1 after:rounded after:bg-accent'
+                  ? 'font-bold text-strong after:absolute after:-inset-x-2 after:-bottom-0.5 after:h-1 after:rounded after:bg-accent'
                   : 'font-medium text-muted'
               }`}
             >

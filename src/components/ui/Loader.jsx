@@ -32,12 +32,12 @@ export default function Loader() {
       />
       <div className="relative flex flex-col items-center">
         <Logo className="size-20" />
-        <p className="mt-4 font-cond text-3xl font-bold tracking-wide text-navy uppercase">
+        <p className="mt-4 font-cond text-3xl font-bold tracking-wide text-strong uppercase">
           XR <span className="text-accent">FieldAssist</span>
         </p>
         <div className="relative mt-5 h-2 w-56 overflow-hidden rounded bg-track">
           <span
-            className={`absolute inset-0 origin-left bg-linear-to-b from-[#fb7d33] to-[#f0611a] transition-transform duration-500 ${
+            className={`absolute inset-0 origin-left bg-linear-to-b from-accent-top to-accent-bottom transition-transform duration-500 ${
               done ? 'scale-x-100' : 'scale-x-75'
             }`}
           />

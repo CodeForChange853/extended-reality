@@ -6,9 +6,9 @@ import { TRAINING_PARTS } from '../../data/training.js'
 import { Block, Cylinder, Label, Part } from './primitives.jsx'
 
 const FACE_FRONT = [Math.PI / 2, 0, 0]
-const ACCENT = '#f86b1d'
-const SUCCESS = '#27a689'
-const DANGER = '#ef3b2d'
+const ACCENT = '#ff3d9a'
+const SUCCESS = '#2fc59f'
+const DANGER = '#ff3b1f'
 
 const range = (count) => Array.from({ length: count }, (_, i) => i)
 
@@ -98,7 +98,7 @@ function Hotspot({ id, done, flash, hovered, onPick, onHover }) {
           <group position={[0, 0.5, 0.02]}>
             <mesh raycast={() => null} renderOrder={11}>
               <planeGeometry args={[aspect * 0.32 + 0.06, 0.38]} />
-              <meshBasicMaterial color="#0f2239" transparent opacity={0.92} depthTest={false} />
+              <meshBasicMaterial color="#000000" transparent opacity={0.92} depthTest={false} />
             </mesh>
             <Label text={name.toUpperCase()} width={aspect * 0.32} aspect={aspect} overlay />
           </group>
@@ -111,14 +111,14 @@ function Hotspot({ id, done, flash, hovered, onPick, onHover }) {
 function Workbench() {
   return (
     <group>
-      <Block size={[9.6, 0.3, 5]} position={[0, -0.16, 0.4]} color="#c99a63" radius={0.06} />
+      <Block size={[9.6, 0.3, 5]} position={[0, -0.16, 0.4]} color="#3b2b40" radius={0.06} />
       {[-4.4, 4.4].flatMap((px) =>
         [-1.7, 2.5].map((pz) => (
-          <Block key={`${px}-${pz}`} size={[0.3, 2.6, 0.3]} position={[px, -1.6, pz]} color="#8a6a45" />
+          <Block key={`${px}-${pz}`} size={[0.3, 2.6, 0.3]} position={[px, -1.6, pz]} color="#241a28" />
         )),
       )}
       {/* anti-static mat */}
-      <Block size={[5.6, 0.04, 3]} position={[0, 0.01, 0.2]} color="#2c5f9e" radius={0.015} />
+      <Block size={[5.6, 0.04, 3]} position={[0, 0.01, 0.2]} color="#b8326f" radius={0.015} />
       {/* screwdriver */}
       <group position={[-3.5, 0.14, 2]} rotation={[0, 0.5, Math.PI / 2]}>
         <Cylinder radius={0.13} height={0.7} color={ACCENT} />

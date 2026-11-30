@@ -61,7 +61,7 @@ export default function BackupPanel() {
       {message && (
         <p
           role={message.ok ? 'status' : 'alert'}
-          className={`rounded-lg p-3 text-sm ${message.ok ? 'bg-success-soft text-[#14604f]' : 'bg-danger-soft text-[#8f2f22]'}`}
+          className={`rounded-lg p-3 text-sm ${message.ok ? 'bg-success-soft text-success-ink' : 'bg-danger-soft text-danger-ink'}`}
         >
           {message.text}
         </p>
@@ -74,12 +74,12 @@ export default function BackupPanel() {
           assets, {data.manuals.length} manuals).
         </p>
         <Button onClick={download}>Download backup (JSON)</Button>
-        <label className="block text-sm font-semibold text-navy">
+        <label className="block text-sm font-semibold text-strong">
           Restore from a backup file
-          <input type="file" accept=".json,application/json" onChange={chooseFile} className="mt-1 block w-full font-normal file:mr-3 file:cursor-pointer file:rounded-lg file:border-[1.5px] file:border-line file:bg-card file:px-3 file:py-2 file:font-semibold file:text-navy" />
+          <input type="file" accept=".json,application/json" onChange={chooseFile} className="mt-1 block w-full font-normal file:mr-3 file:cursor-pointer file:rounded-lg file:border-[1.5px] file:border-line file:bg-card file:px-3 file:py-2 file:font-semibold file:text-strong" />
         </label>
         {pending && (
-          <div className="flex flex-wrap items-center gap-3 rounded-lg bg-accent-soft p-3 text-sm text-navy">
+          <div className="flex flex-wrap items-center gap-3 rounded-lg bg-accent-soft p-3 text-sm text-strong">
             <span className="flex-1">
               <strong>{pending.name}</strong> holds {pending.data.jobLogs.length} job logs. Restoring
               replaces the current records.
@@ -102,7 +102,7 @@ export default function BackupPanel() {
         <ul className="space-y-2">
           {snapshots.map((snapshot) => (
             <li key={snapshot.date} className="flex flex-wrap items-center gap-3 border-b border-line-soft pb-2">
-              <span className="flex-1 text-sm text-navy">
+              <span className="flex-1 text-sm text-strong">
                 {formatDate(snapshot.createdAt)} · {snapshot.data.jobLogs.length} job logs
               </span>
               <ConfirmButton confirmLabel="Replace current data?" onConfirm={() => restore(snapshot.data, 'Snapshot restored.')}>

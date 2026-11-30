@@ -22,7 +22,7 @@ function CameraFeed({ stream }) {
       playsInline
       muted
       aria-label="Live camera"
-      className="absolute inset-0 size-full bg-navy object-cover"
+      className="absolute inset-0 size-full bg-black object-cover"
     />
   )
 }

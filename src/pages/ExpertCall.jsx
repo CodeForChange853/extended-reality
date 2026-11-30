@@ -51,13 +51,13 @@ const initials = (name) =>
 function PeerTile({ person, title }) {
   return (
     <div className="surface flex items-center gap-3 !rounded-2xl p-2.5 pr-4">
-      <div className="relative grid size-14 shrink-0 place-items-center rounded-xl bg-navy font-cond text-xl font-bold text-white">
+      <div className="relative grid size-14 shrink-0 place-items-center rounded-xl bg-linear-to-b from-accent-top to-accent-bottom font-cond text-xl font-bold text-white">
         {initials(person.name)}
         <span className="absolute -right-1 -bottom-1 size-4 rounded-full border-2 border-card bg-success" />
       </div>
       <div>
         <p className="font-cond text-sm font-bold tracking-wide text-success uppercase">{title}</p>
-        <p className="text-sm font-semibold text-navy">{person.name}</p>
+        <p className="text-sm font-semibold text-strong">{person.name}</p>
         <div className="mt-1 flex h-3 items-end gap-0.5" aria-hidden="true">
           {[0, 180, 90, 270, 140, 40].map((delay) => (
             <span
@@ -205,13 +205,13 @@ export default function ExpertCall() {
               Simulated session
             </p>
             {live && (
-              <p role="timer" className="surface flex items-center gap-2 !rounded-full px-3 py-1 font-mono text-sm text-navy">
+              <p role="timer" className="surface flex items-center gap-2 !rounded-full px-3 py-1 font-mono text-sm text-strong">
                 <span className="size-2.5 animate-pulse rounded-full bg-danger" />
                 {formatClock(seconds)}
               </p>
             )}
             {inCall && CAMERA_NOTES[camera.status] && (
-              <p className="surface !rounded-full px-3 py-1 text-[13px] font-semibold text-navy">
+              <p className="surface !rounded-full px-3 py-1 text-[13px] font-semibold text-strong">
                 {CAMERA_NOTES[camera.status]}
               </p>
             )}
@@ -233,7 +233,7 @@ export default function ExpertCall() {
 
         {live && !offline && lastMessage && (
           <div className="pointer-events-none absolute top-14 left-3 max-w-64 xl:max-w-72">
-            <p key={lastMessage.id} role="status" className="surface !border-2 !border-navy px-3 py-2 text-sm text-navy">
+            <p key={lastMessage.id} role="status" className="surface !border-2 !border-accent px-3 py-2 text-sm text-strong">
               <strong className="font-cond tracking-wide uppercase">Supervisor: </strong>
               {lastMessage.message}
             </p>
@@ -316,7 +316,7 @@ export default function ExpertCall() {
                 className={`size-6 shrink-0 border-4 ${preset.shape === 'circle' ? 'rounded-full' : 'rounded-sm'}`}
                 style={{ borderColor: preset.color }}
               />
-              <span className="font-cond text-[15px] font-bold tracking-wide text-navy uppercase">
+              <span className="font-cond text-[15px] font-bold tracking-wide text-strong uppercase">
                 {index + 1}. {preset.title}
               </span>
             </button>
@@ -345,7 +345,7 @@ export default function ExpertCall() {
                 aria-label={`${color.name} pen`}
                 aria-pressed={pen === color.value}
                 onClick={() => setPen(color.value)}
-                className={`size-8 rounded-full border-[3px] ${pen === color.value ? 'border-navy' : 'border-card shadow-card'}`}
+                className={`size-8 rounded-full border-[3px] ${pen === color.value ? 'border-strong' : 'border-card shadow-card'}`}
                 style={{ background: color.value }}
               />
             ))}
@@ -366,7 +366,7 @@ export default function ExpertCall() {
 
         <section aria-label="Call log">
           <h3 className="mb-1 text-base">Call log</h3>
-          <ol className="space-y-1.5 rounded-xl bg-bg-deep p-3 font-mono text-xs text-navy">
+          <ol className="space-y-1.5 rounded-xl bg-bg-deep p-3 font-mono text-xs text-strong">
             {log.map((entry) => (
               <li key={entry.id}>
                 <span className="text-muted">{entry.at.toLocaleTimeString('en-GB')}</span>{' '}

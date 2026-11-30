@@ -15,7 +15,7 @@ export default function RequireRole({ path, children }) {
         <span className="grid size-16 place-items-center rounded-2xl bg-danger-soft text-danger">
           <Icon name="lock" className="size-9" />
         </span>
-        <p className="font-cond text-xl font-bold tracking-wide text-navy uppercase">
+        <p className="font-cond text-xl font-bold tracking-wide text-strong uppercase">
           Not available for your role
         </p>
         <p>

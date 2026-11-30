@@ -10,7 +10,7 @@ export default function StatTile({ label, value, detail, icon }) {
       )}
       <div className="min-w-0">
         <p className="font-cond text-sm font-semibold tracking-wider text-muted uppercase">{label}</p>
-        <p className="text-4xl leading-tight font-semibold text-navy">{value}</p>
+        <p className="text-4xl leading-tight font-semibold text-strong">{value}</p>
         {detail && <p className="text-[13px] text-muted">{detail}</p>}
       </div>
     </div>

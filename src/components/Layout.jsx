@@ -54,8 +54,8 @@ export default function Layout() {
                   className={({ isActive }) =>
                     `flex h-16 w-20 flex-col items-center justify-center gap-1 rounded-[15px] border-[1.5px] transition lg:[@media(max-height:780px)]:h-14 lg:[@media(max-height:780px)]:gap-0 ${
                       isActive
-                        ? 'border-line bg-card text-accent-deep shadow-card'
-                        : 'border-transparent text-navy-2 hover:bg-card/70'
+                        ? 'border-accent/50 bg-accent-soft text-accent-deep shadow-lift'
+                        : 'border-transparent text-strong-2 hover:bg-card/70'
                     }`
                   }
                 >

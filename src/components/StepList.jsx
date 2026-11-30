@@ -13,15 +13,15 @@ export default function StepList({ steps, current, onSelect }) {
             <span
               className={`grid size-6 shrink-0 place-items-center rounded-full font-mono text-xs ${
                 index < current
-                  ? 'bg-success text-white'
+                  ? 'bg-success text-bg'
                   : index === current
-                    ? 'bg-accent text-white'
+                    ? 'bg-accent text-bg'
                     : 'bg-bg-deep text-muted'
               }`}
             >
               {index + 1}
             </span>
-            <span className={index === current ? 'font-semibold text-navy' : ''}>{step.title}</span>
+            <span className={index === current ? 'font-semibold text-strong' : ''}>{step.title}</span>
           </Row>
         </li>
       ))}

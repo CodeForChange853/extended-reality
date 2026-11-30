@@ -21,7 +21,7 @@ export default function Toolbar({ hint, actions, className = '' }) {
           disabled={action.disabled}
           onClick={action.onClick}
           className={`grid h-8 w-9 place-items-center rounded-lg transition-colors hover:bg-accent/10 disabled:opacity-35 ${
-            action.pressed ? 'bg-accent/10 text-accent-deep' : 'text-navy-2'
+            action.pressed ? 'bg-accent/10 text-accent-deep' : 'text-strong-2'
           }`}
         >
           <Icon name={action.icon} className="size-5" />

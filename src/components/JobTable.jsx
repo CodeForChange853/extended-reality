@@ -15,7 +15,7 @@ export default function JobTable({ logs, data, showTechnician = true, emptyText 
     <div className="overflow-x-auto">
       <table className="w-full min-w-xl border-collapse text-left text-sm">
         <thead>
-          <tr className="border-b-[1.5px] border-line font-cond tracking-wide text-navy uppercase">
+          <tr className="border-b-[1.5px] border-line font-cond tracking-wide text-strong uppercase">
             <th className={CELL}>Date</th>
             <th className={CELL}>Equipment</th>
             {showTechnician && <th className={CELL}>Technician</th>}
@@ -29,14 +29,14 @@ export default function JobTable({ logs, data, showTechnician = true, emptyText 
           {logs.map((log) => (
             <tr key={log.id} className="border-b border-line-soft">
               <td className={`${CELL} whitespace-nowrap`}>{formatDate(log.createdAt)}</td>
-              <td className={`${CELL} text-navy`}>{nameOf(data.assets, log.assetId)}</td>
+              <td className={`${CELL} text-strong`}>{nameOf(data.assets, log.assetId)}</td>
               {showTechnician && <td className={CELL}>{nameOf(data.users, log.userId)}</td>}
               <td className={`${CELL} font-mono`}>{formatDuration(log.durationSec)}</td>
               <td className={`${CELL} font-mono`}>{formatPercent(accuracy([log]))}</td>
               <td className={CELL}>
                 <span
                   className={`rounded-full px-2 py-0.5 text-xs font-semibold whitespace-nowrap ${
-                    log.firstVisitFix ? 'bg-success-soft text-[#14604f]' : 'bg-danger-soft text-[#8f2f22]'
+                    log.firstVisitFix ? 'bg-success-soft text-success-ink' : 'bg-danger-soft text-danger-ink'
                   }`}
                 >
                   {log.firstVisitFix ? '✓ Fixed' : '✕ Revisit'}

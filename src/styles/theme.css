@@ -1,34 +1,41 @@
 @import 'tailwindcss';
 
 @theme {
-  --color-bg: #f8f1e6;
-  --color-bg-deep: #f2e8da;
-  --color-card: #fffbf6;
-  --color-panel: #fbf6eeb8;
-  --color-line: #e5d8c5;
-  --color-line-strong: #d6c6af;
-  --color-line-soft: #efe6d8;
-  --color-navy: #0f2239;
-  --color-navy-2: #1b2c44;
-  --color-ink: #5b6168;
-  --color-muted: #6e7277;
-  --color-faint: #a49a8c;
-  --color-accent: #f86b1d;
-  --color-accent-deep: #c24d0e;
-  --color-accent-soft: #fdecdd;
-  --color-success: #27a689;
-  --color-success-soft: #dcf1ea;
-  --color-danger: #cf4532;
-  --color-danger-soft: #fbe3df;
-  --color-info: #2c5f9e;
-  --color-track: #e9dfd1;
+  /* Black and pink stage theme. "strong" is the high-contrast text colour. */
+  --color-bg: #0d0a0f;
+  --color-bg-deep: #231a28;
+  --color-card: #17111b;
+  --color-panel: #17111bcc;
+  --color-field: #211926;
+  --color-line: #3a2a3d;
+  --color-line-strong: #5a3c59;
+  --color-line-soft: #2b2030;
+  --color-strong: #fff2f8;
+  --color-strong-2: #ffd9ea;
+  --color-ink: #c9bac8;
+  --color-muted: #a998a8;
+  --color-faint: #7d6c7e;
+  --color-accent: #ff3d9a;
+  --color-accent-deep: #ff7cba;
+  --color-accent-soft: #3d1530;
+  --color-accent-ink: #ffb3d6;
+  --color-accent-top: #ee2488;
+  --color-accent-bottom: #cf0f70;
+  --color-success: #2fc59f;
+  --color-success-soft: #10352d;
+  --color-success-ink: #8ff0d3;
+  --color-danger: #ff6a4d;
+  --color-danger-soft: #3d1a14;
+  --color-danger-ink: #ffb4a3;
+  --color-info: #7fb2f0;
+  --color-track: #34283a;
 
   --font-sans: 'Barlow', system-ui, sans-serif;
   --font-cond: 'Barlow Semi Condensed', 'Barlow', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
-  --shadow-card: 0 10px 26px -20px #6e4e2673;
-  --shadow-lift: 0 14px 28px -18px #6e4e268c;
+  --shadow-card: 0 10px 26px -20px #000000cc;
+  --shadow-lift: 0 14px 28px -16px #ff3d9a59;
 
   --animate-halo: halo 2.8s ease-out infinite;
   --animate-shine: shine 1.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
@@ -56,7 +63,7 @@
 
 @layer base {
   html {
-    color-scheme: light;
+    color-scheme: dark;
   }
 
   body {
@@ -69,7 +76,7 @@
   h1,
   h2,
   h3 {
-    color: var(--color-navy);
+    color: var(--color-strong);
     font-family: var(--font-cond);
     text-transform: uppercase;
     letter-spacing: 0.025em;
@@ -105,6 +112,35 @@
     transform-box: fill-box;
     transform-origin: center;
     animation: var(--animate-halo);
+  }
+}
+
+/* Paper stays white: pale text on a dark theme would not print legibly */
+@media print {
+  :root {
+    color-scheme: light;
+    --color-bg: #ffffff;
+    --color-bg-deep: #f2eef1;
+    --color-card: #ffffff;
+    --color-panel: #ffffff;
+    --color-field: #ffffff;
+    --color-line: #cfc5cc;
+    --color-line-strong: #a8999f;
+    --color-line-soft: #e4dde1;
+    --color-strong: #120d12;
+    --color-strong-2: #2a1f29;
+    --color-ink: #3f373d;
+    --color-muted: #5c525a;
+    --color-accent: #d90f73;
+    --color-accent-deep: #a80955;
+    --color-accent-soft: #ffe3ef;
+    --color-success-soft: #d9f1ea;
+    --color-success-ink: #0f5847;
+    --color-danger-soft: #fbe0db;
+    --color-danger-ink: #8f2315;
+    --color-track: #eee7eb;
+    --shadow-card: none;
+    --shadow-lift: none;
   }
 }
 

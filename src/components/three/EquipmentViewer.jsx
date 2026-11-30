@@ -77,10 +77,10 @@ function Floor({ visual, height }) {
         infiniteGrid
         cellSize={1}
         cellThickness={0.7}
-        cellColor="#e5d8c5"
+        cellColor="#43283f"
         sectionSize={4}
         sectionThickness={1}
-        sectionColor="#d6c6af"
+        sectionColor="#8a2f62"
         fadeDistance={42}
         fadeStrength={2}
       />
@@ -91,8 +91,8 @@ function Floor({ visual, height }) {
           scale={16}
           far={5}
           blur={2.4}
-          opacity={0.32}
-          color="#4a3418"
+          opacity={0.55}
+          color="#000000"
           frames={1}
         />
       )}
@@ -128,7 +128,7 @@ export default function EquipmentViewer({
     >
       <ambientLight intensity={1.5} />
       <directionalLight position={[6, 10, 7]} intensity={1.5} />
-      <directionalLight position={[-8, 4, -6]} intensity={0.6} color="#fdecdd" />
+      <directionalLight position={[-8, 4, -6]} intensity={0.6} color="#ffb3d6" />
 
       <group ref={model}>
         <Ghost.Provider value={ghost}>

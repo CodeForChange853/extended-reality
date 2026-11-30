@@ -19,7 +19,7 @@ export default function Modal({ title, onClose, className = 'max-w-xl', children
         event.preventDefault()
         onClose()
       }}
-      className={`panel m-auto max-h-[90dvh] w-[calc(100%-2rem)] !bg-bg p-2 text-ink backdrop:bg-navy/45 ${className}`}
+      className={`panel m-auto max-h-[90dvh] w-[calc(100%-2rem)] !bg-bg p-2 text-ink backdrop:bg-black/70 ${className}`}
     >
       <header className="flex items-center justify-between gap-3 px-3 pb-2">
         <h2 id={titleId} className="text-lg">

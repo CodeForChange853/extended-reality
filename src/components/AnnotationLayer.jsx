@@ -130,7 +130,7 @@ export default function AnnotationLayer({ ref, marks, strokes, drawing, color, p
             </svg>
           )}
           <span
-            className="absolute left-0 w-max -translate-x-1/2 rounded-md bg-navy px-2.5 py-1 font-cond text-sm font-bold tracking-wide text-white uppercase"
+            className="absolute left-0 w-max -translate-x-1/2 rounded-md bg-black/90 px-2.5 py-1 font-cond text-sm font-bold tracking-wide text-white uppercase"
             // Circles carry an arrow on top, so their label goes below; boxes label above
             style={{
               top: mark.shape === 'circle' ? 'calc(var(--half) + 0.5rem)' : 'calc(var(--half) * -1 - 2.25rem)',

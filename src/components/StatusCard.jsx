@@ -37,9 +37,9 @@ export default function StatusCard({ label, value, total }) {
   return (
     <section aria-label="Progress" className="surface flex h-[72px] items-center">
       <div className="flex h-full min-w-0 flex-1 items-center gap-4 border-r-[1.5px] border-line px-4">
-        <Icon name="clipboard" className="hidden size-9 shrink-0 text-navy xl:block" />
+        <Icon name="clipboard" className="hidden size-9 shrink-0 text-strong xl:block" />
         <div className="flex min-w-0 flex-1 flex-col gap-1.5">
-          <span className="truncate font-cond text-sm font-semibold tracking-wider text-navy uppercase">
+          <span className="truncate font-cond text-sm font-semibold tracking-wider text-strong uppercase">
             {total > 0 ? label : 'No active guide'}
           </span>
           <div className="flex items-center gap-3">
@@ -52,11 +52,11 @@ export default function StatusCard({ label, value, total }) {
               className="h-3 flex-1 overflow-hidden rounded-md bg-track"
             >
               <span
-                className="block h-full rounded-md bg-linear-to-b from-[#fb7d33] to-[#f0611a] transition-[width] duration-500"
+                className="block h-full rounded-md bg-linear-to-b from-accent-top to-accent-bottom transition-[width] duration-500"
                 style={{ width: `${percent}%` }}
               />
             </span>
-            <span className="font-mono text-sm text-navy">
+            <span className="font-mono text-sm text-strong">
               {total > 0 ? `${value}/${total}` : '—'}
             </span>
           </div>

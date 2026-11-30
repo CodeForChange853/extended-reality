@@ -55,10 +55,10 @@ export default function CalloutLayer({ ref, items, activeId, onSelect }) {
             className="surface pointer-events-auto flex w-28 items-start gap-2.5 px-2 py-1.5 text-left transition-shadow hover:shadow-lift @[42rem]:w-44 @[42rem]:px-3 @[42rem]:py-2"
           >
             {icon && (
-              <Icon name={icon} className="mt-0.5 hidden size-6 shrink-0 text-navy @[42rem]:block" />
+              <Icon name={icon} className="mt-0.5 hidden size-6 shrink-0 text-strong @[42rem]:block" />
             )}
             <span className="min-w-0">
-              <span className="block font-cond text-[13px] leading-tight font-bold tracking-wide text-navy uppercase @[42rem]:text-[15px]">
+              <span className="block font-cond text-[13px] leading-tight font-bold tracking-wide text-strong uppercase @[42rem]:text-[15px]">
                 {title}
               </span>
               {text && (

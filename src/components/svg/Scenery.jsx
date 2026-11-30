@@ -13,17 +13,17 @@ const DOT_GRID = [0, 1, 2, 3, 4, 5].flatMap((column) =>
 export function SkyScenery({ className = '' }) {
   return (
     <svg viewBox="0 0 520 80" className={className} {...LINE_PROPS} aria-hidden="true">
-      <path d="M20 58C60 6 150 4 196 42" stroke="#93bcb2" />
-      <circle cx="12" cy="30" r="4" stroke="#3e5068" />
-      <circle cx="28" cy="16" r="5" stroke="#f59a5b" />
-      <g fill="#ddd1c0">
+      <path d="M20 58C60 6 150 4 196 42" stroke="#8a2f62" />
+      <circle cx="12" cy="30" r="4" stroke="#fff2f8" />
+      <circle cx="28" cy="16" r="5" stroke="#ff3d9a" />
+      <g fill="#4a3550">
         {DOT_GRID.map(([x, y]) => (
           <circle key={`${x}-${y}`} cx={232 + x} cy={16 + y} r="2" />
         ))}
       </g>
-      <circle cx="372" cy="38" r="17" fill="#fdd27f" />
-      <path d="M356 76l46-40 20 16 36-34 28 30 26 16" stroke="#6f9fa6" />
-      <path d="M426 74V56m-7 6c0 8 14 8 14-2" stroke="#93c19b" strokeWidth="4" />
+      <circle cx="372" cy="38" r="17" fill="#f7a8cc" />
+      <path d="M356 76l46-40 20 16 36-34 28 30 26 16" stroke="#b5578a" />
+      <path d="M426 74V56m-7 6c0 8 14 8 14-2" stroke="#a0466f" strokeWidth="4" />
     </svg>
   )
 }
@@ -38,13 +38,13 @@ export default function Scenery() {
       {...LINE_PROPS}
       aria-hidden="true"
     >
-      <path d="M0 154c140-60 290-62 430-8s300 44 450-14 310-50 440 8 200 38 280 8" stroke="#bcd6cd" />
-      <path d="M0 184c180-34 330-30 520 2s360 22 560-12 370-18 520 8" stroke="#93bcb2" />
+      <path d="M0 154c140-60 290-62 430-8s300 44 450-14 310-50 440 8 200 38 280 8" stroke="#4f2a44" />
+      <path d="M0 184c180-34 330-30 520 2s360 22 560-12 370-18 520 8" stroke="#8a2f62" />
       <path
         d="M1180 178v-70h70v70M1196 124h14M1222 124h14M1196 146h14M1222 146h14M1250 178v-44h48v44M1262 150h24"
-        stroke="#e3b46a"
+        stroke="#7a5a76"
       />
-      <path d="M46 172v-50m-16 20c0-18 32-18 32 0" stroke="#93c19b" strokeWidth="5" />
+      <path d="M46 172v-50m-16 20c0-18 32-18 32 0" stroke="#a0466f" strokeWidth="5" />
     </svg>
   )
 }

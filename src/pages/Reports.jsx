@@ -49,7 +49,7 @@ export default function Reports() {
 
   return (
     <div className="flex flex-col gap-3">
-      <p className="hidden font-cond text-xl font-bold text-navy uppercase print:block">
+      <p className="hidden font-cond text-xl font-bold text-strong uppercase print:block">
         XR FieldAssist job report · {formatDate(new Date().toISOString())}
       </p>
 

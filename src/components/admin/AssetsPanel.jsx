@@ -99,12 +99,12 @@ export default function AssetsPanel() {
         {assets.map((asset) => (
           <li key={asset.id} className="surface flex flex-wrap items-center gap-3 p-3">
             <div className="min-w-56 flex-1">
-              <p className="font-cond text-base font-bold tracking-wide text-navy uppercase">{asset.name}</p>
+              <p className="font-cond text-base font-bold tracking-wide text-strong uppercase">{asset.name}</p>
               <p className="text-sm">
                 <span className="font-mono">{asset.tag}</span> · {asset.category} · {asset.location}
               </p>
             </div>
-            <span className="rounded-full bg-bg-deep px-3 py-1 text-xs font-semibold text-navy">
+            <span className="rounded-full bg-bg-deep px-3 py-1 text-xs font-semibold text-strong">
               {ASSET_STATUS[asset.status] ?? asset.status}
             </span>
             <Button variant="ghost" onClick={() => setEditing(asset)}>

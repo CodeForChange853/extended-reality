@@ -15,7 +15,7 @@ const DEMO_ROLES = [
 ]
 
 const FIELD =
-  'mt-1 w-full rounded-[10px] border-[1.5px] border-line bg-white px-3 py-2.5 text-navy placeholder:text-faint focus:border-accent'
+  'mt-1 w-full rounded-[10px] border-[1.5px] border-line bg-field px-3 py-2.5 text-strong placeholder:text-faint focus:border-accent'
 
 export default function Login() {
   const user = useUser()
@@ -73,7 +73,7 @@ export default function Login() {
                     <Icon name={demo.icon} />
                   </span>
                   <span className="flex-1">
-                    <span className="block font-cond text-base font-bold tracking-wide text-navy uppercase">
+                    <span className="block font-cond text-base font-bold tracking-wide text-strong uppercase">
                       {demo.label}
                     </span>
                     <span className="block text-sm text-muted">{demo.text}</span>
@@ -86,7 +86,7 @@ export default function Login() {
 
           <form onSubmit={handleSubmit} className="flex flex-col md:border-l-[1.5px] md:border-line md:pl-6">
             <h2 className="text-lg">Sign in</h2>
-            <label className="mt-3 block text-sm font-semibold text-navy">
+            <label className="mt-3 block text-sm font-semibold text-strong">
               Email
               <input
                 type="email"
@@ -98,7 +98,7 @@ export default function Login() {
                 className={FIELD}
               />
             </label>
-            <label className="mt-3 block text-sm font-semibold text-navy">
+            <label className="mt-3 block text-sm font-semibold text-strong">
               Password
               <input
                 type="password"
@@ -116,7 +116,7 @@ export default function Login() {
               Sign in
             </Button>
             <p className="mt-3 text-[13px] text-muted">
-              Demo password: <span className="font-mono text-navy">{DEMO_PASSWORD}</span>. Prototype
+              Demo password: <span className="font-mono text-strong">{DEMO_PASSWORD}</span>. Prototype
               sign-in runs in this browser only.
             </p>
           </form>

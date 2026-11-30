@@ -86,7 +86,7 @@ export default function Home() {
               content: (
                 <div className="space-y-3">
                   <p>{manual.summary}</p>
-                  <p className="rounded-lg bg-danger-soft p-3 text-navy">
+                  <p className="rounded-lg bg-danger-soft p-3 text-strong">
                     <strong>Safety: </strong>
                     {manual.safety}
                   </p>
@@ -123,7 +123,7 @@ export default function Home() {
             </>
           }
         >
-          <p className="min-h-18 text-navy">{step?.instruction ?? 'All steps reviewed.'}</p>
+          <p className="min-h-18 text-strong">{step?.instruction ?? 'All steps reviewed.'}</p>
           <div className="mt-3 flex gap-2">
             <Button variant="ghost" disabled={stepIndex === 0} onClick={() => goToStep(stepIndex - 1)}>
               Back

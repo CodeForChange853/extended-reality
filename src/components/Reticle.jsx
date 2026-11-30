@@ -82,12 +82,12 @@ export default function Reticle({ ref, partId, title, color }) {
       </div>
       <div className="absolute top-14 left-0 flex w-max -translate-x-1/2 flex-col items-center gap-1">
         <span
-          className="rounded-lg border-[1.5px] bg-card px-2.5 py-1 font-cond text-sm font-bold tracking-wide text-navy uppercase shadow-card"
+          className="rounded-lg border-[1.5px] bg-card px-2.5 py-1 font-cond text-sm font-bold tracking-wide text-strong uppercase shadow-card"
           style={{ borderColor: color }}
         >
           {title}
         </span>
-        <span ref={note} className="rounded bg-navy px-2 text-xs text-white empty:hidden" />
+        <span ref={note} className="rounded bg-black/90 px-2 text-xs text-white empty:hidden" />
       </div>
     </div>
   )

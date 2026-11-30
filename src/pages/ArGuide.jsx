@@ -108,7 +108,7 @@ function GuideSession({ manual, asset, source, onSource }) {
         toolbarClassName="top-2"
       >
         <div className="pointer-events-none absolute inset-x-3 bottom-3 flex flex-col items-start gap-2">
-          <p className="surface flex items-center gap-2 !rounded-full px-3 py-1 text-[13px] font-semibold text-navy">
+          <p className="surface flex items-center gap-2 !rounded-full px-3 py-1 text-[13px] font-semibold text-strong">
             <span className={`size-2.5 rounded-full ${camera.stream ? 'animate-pulse bg-danger' : 'bg-faint'}`} />
             <SourceStatus source={source} camera={camera} />
           </p>
@@ -129,7 +129,7 @@ function GuideSession({ manual, asset, source, onSource }) {
                     </span>{' '}
                     · {step.title}
                   </h2>
-                  <p className="mt-1 text-navy">{step.instruction}</p>
+                  <p className="mt-1 text-strong">{step.instruction}</p>
                   {!step.partId && <p className="text-sm text-muted">No highlighted part for this step.</p>}
                 </div>
                 <div className="flex gap-2">
@@ -154,7 +154,7 @@ function GuideSession({ manual, asset, source, onSource }) {
         {isTechnician && (
           <div className="rounded-xl border-[1.5px] border-line p-3 text-sm">
             {job ? (
-              <p className="text-navy">
+              <p className="text-strong">
                 {job.assetId === asset.id
                   ? 'Job timer is running. Finish the guide to log it.'
                   : 'A job on other equipment is already running.'}
@@ -172,7 +172,7 @@ function GuideSession({ manual, asset, source, onSource }) {
           </p>
         )}
 
-        <p className="rounded-lg bg-danger-soft p-3 text-sm text-navy">
+        <p className="rounded-lg bg-danger-soft p-3 text-sm text-strong">
           <strong>Safety: </strong>
           {manual.safety || 'Follow campus safety rules before starting.'}
         </p>

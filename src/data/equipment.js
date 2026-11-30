@@ -7,12 +7,12 @@
  * side:   which column its label sits in; order within a side is top to bottom
  */
 const COLORS = {
-  orange: '#f86b1d',
-  blue: '#2c5f9e',
-  green: '#27a689',
-  red: '#cf4532',
-  amber: '#b97d0c',
-  purple: '#8a56b3',
+  pink: '#ff3d9a',
+  blue: '#5b9df0',
+  green: '#2fc59f',
+  red: '#ff6a4d',
+  amber: '#f0b429',
+  purple: '#a98bff',
 }
 
 const UP = [0, 1, 0]
@@ -61,7 +61,7 @@ export const EQUIPMENT = {
         title: '24-pin power',
         text: 'Seat until it clicks.',
         icon: 'power',
-        color: COLORS.orange,
+        color: COLORS.pink,
         side: 'right',
         anchor: [2.87, 0.7, -1.23],
         normal: UP,
@@ -89,7 +89,7 @@ export const EQUIPMENT = {
         title: 'Power inlet',
         text: 'Check cord and switch.',
         icon: 'power',
-        color: COLORS.orange,
+        color: COLORS.pink,
         side: 'left',
         anchor: [-3.57, -0.2, 2.35],
         normal: FRONT,
@@ -157,7 +157,7 @@ export const EQUIPMENT = {
         title: 'Power button',
         text: 'Let it cool first.',
         icon: 'power',
-        color: COLORS.orange,
+        color: COLORS.pink,
         side: 'left',
         anchor: [-2.4, 1.4, 1.2],
         normal: UP,

@@ -25,19 +25,19 @@ export default function InstructionBoard({ heading, body, footer, tone, ...props
     canvas.width = WIDTH
     canvas.height = HEIGHT
     const context = canvas.getContext('2d')
-    context.fillStyle = '#fffbf6'
+    context.fillStyle = '#17111b'
     context.fillRect(0, 0, WIDTH, HEIGHT)
-    context.fillStyle = { good: '#27a689', bad: '#cf4532' }[tone] ?? '#f86b1d'
+    context.fillStyle = { good: '#2fc59f', bad: '#ff6a4d' }[tone] ?? '#ff3d9a'
     context.fillRect(0, 0, WIDTH, 14)
     context.textBaseline = 'top'
-    context.fillStyle = '#0f2239'
+    context.fillStyle = '#fff2f8'
     context.font = '700 52px "Barlow Semi Condensed", sans-serif'
     context.fillText(heading.toUpperCase(), 40, 44, WIDTH - 80)
     context.font = '500 40px Barlow, sans-serif'
     wrap(context, body, WIDTH - 80)
       .slice(0, 2)
       .forEach((line, i) => context.fillText(line, 40, 122 + i * 48))
-    context.fillStyle = '#6e7277'
+    context.fillStyle = '#a998a8'
     context.font = '500 34px "JetBrains Mono", monospace'
     context.fillText(footer, 40, 230, WIDTH - 80)
     const result = new CanvasTexture(canvas)
