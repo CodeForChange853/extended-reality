@@ -40,7 +40,7 @@ export default function StatusCard({ label, value, total }) {
         <Icon name="clipboard" className="hidden size-9 shrink-0 text-navy xl:block" />
         <div className="flex min-w-0 flex-1 flex-col gap-1.5">
           <span className="truncate font-cond text-sm font-semibold tracking-wider text-navy uppercase">
-            {label}
+            {total > 0 ? label : 'No active guide'}
           </span>
           <div className="flex items-center gap-3">
             <span
@@ -57,7 +57,7 @@ export default function StatusCard({ label, value, total }) {
               />
             </span>
             <span className="font-mono text-sm text-navy">
-              {value}/{total}
+              {total > 0 ? `${value}/${total}` : '—'}
             </span>
           </div>
         </div>

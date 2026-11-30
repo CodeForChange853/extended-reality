@@ -15,7 +15,7 @@ export default function Layout() {
   const [status, setStatus] = useState(DEFAULT_STATUS)
 
   return (
-    <div className="flex min-h-dvh flex-col lg:h-dvh">
+    <div className="flex min-h-dvh flex-col lg:h-dvh print:!block print:!h-auto print:!min-h-0">
       <Scenery />
 
       <header className="flex flex-wrap items-center justify-between gap-3 px-4 pt-3 pb-2 md:flex-nowrap print:hidden">
@@ -40,7 +40,7 @@ export default function Layout() {
         </div>
       </header>
 
-      <div className="flex min-h-0 flex-1 flex-col lg:flex-row">
+      <div className="flex min-h-0 flex-1 flex-col lg:flex-row print:!block">
         <nav
           aria-label="Main"
           className="order-last shrink-0 border-line-soft bg-bg max-lg:sticky max-lg:bottom-0 max-lg:z-10 max-lg:border-t-[1.5px] lg:order-first lg:w-[100px] lg:overflow-y-auto lg:border-r-[1.5px] print:hidden"
@@ -67,7 +67,7 @@ export default function Layout() {
           </ul>
         </nav>
 
-        <main className="min-h-0 min-w-0 flex-1 p-3 lg:overflow-auto lg:px-4 lg:pt-1">
+        <main className="min-h-0 min-w-0 flex-1 p-3 lg:overflow-auto lg:px-4 lg:pt-1 print:!overflow-visible print:p-0">
           <Outlet context={{ user, setStatus }} />
         </main>
       </div>

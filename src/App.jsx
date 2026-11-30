@@ -4,11 +4,21 @@ import RequireRole from './components/RequireRole.jsx'
 import RequireUser from './components/RequireUser.jsx'
 import Loader from './components/ui/Loader.jsx'
 import { NAV_ITEMS } from './nav.js'
+import Assets from './pages/Assets.jsx'
+import Dashboard from './pages/Dashboard.jsx'
 import Home from './pages/Home.jsx'
 import Login from './pages/Login.jsx'
 import Placeholder from './pages/Placeholder.jsx'
+import Reports from './pages/Reports.jsx'
+import TaskLog from './pages/TaskLog.jsx'
 
-const PAGES = { '/': Home }
+const PAGES = {
+  '/': Home,
+  '/task-log': TaskLog,
+  '/dashboard': Dashboard,
+  '/assets': Assets,
+  '/reports': Reports,
+}
 
 export default function App() {
   return (
