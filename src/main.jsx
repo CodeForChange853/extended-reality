@@ -9,10 +9,13 @@ import '@fontsource/jetbrains-mono/latin-500.css'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
+import { registerSW } from 'virtual:pwa-register'
 import App from './App.jsx'
 import { saveSnapshot } from './lib/backup.js'
 import { getData } from './lib/store.js'
 import './styles/theme.css'
+
+registerSW({ immediate: true })
 
 // Daily backup: the first visit each day keeps a snapshot
 saveSnapshot(getData())

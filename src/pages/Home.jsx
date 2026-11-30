@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { useNavigate, useOutletContext } from 'react-router-dom'
+import Details from '../components/Details.jsx'
 import EquipmentStage from '../components/EquipmentStage.jsx'
+import StepList from '../components/StepList.jsx'
 import Button from '../components/ui/Button.jsx'
 import Card from '../components/ui/Card.jsx'
 import CardCarousel from '../components/ui/CardCarousel.jsx'
@@ -10,49 +12,6 @@ import { useStatus } from '../hooks/useStatus.js'
 import { useData } from '../lib/store.js'
 
 const VR_CARD = { id: 'vr', title: 'VR practice', subtitle: 'PC tower workbench', icon: 'goggles' }
-
-function StepList({ steps, current, onSelect }) {
-  return (
-    <ol className="space-y-1">
-      {steps.map((step, index) => (
-        <li key={step.id}>
-          <button
-            type="button"
-            onClick={() => onSelect(index)}
-            aria-current={index === current ? 'step' : undefined}
-            className="flex w-full gap-3 rounded-lg py-1 text-left hover:bg-bg-deep/60"
-          >
-            <span
-              className={`grid size-6 shrink-0 place-items-center rounded-full font-mono text-xs ${
-                index < current
-                  ? 'bg-success text-white'
-                  : index === current
-                    ? 'bg-accent text-white'
-                    : 'bg-bg-deep text-muted'
-              }`}
-            >
-              {index + 1}
-            </span>
-            <span className={index === current ? 'font-semibold text-navy' : ''}>{step.title}</span>
-          </button>
-        </li>
-      ))}
-    </ol>
-  )
-}
-
-function Details({ rows }) {
-  return (
-    <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2">
-      {rows.map(([term, value]) => (
-        <div key={term} className="contents">
-          <dt className="font-semibold text-navy">{term}</dt>
-          <dd>{value}</dd>
-        </div>
-      ))}
-    </dl>
-  )
-}
 
 export default function Home() {
   const { user } = useOutletContext()
@@ -154,9 +113,14 @@ export default function Home() {
         <Card
           title="Current step"
           actions={
-            <span className="font-mono text-sm">
-              {Math.min(stepIndex + 1, steps.length)}/{steps.length}
-            </span>
+            <>
+              <span className="font-mono text-sm">
+                {Math.min(stepIndex + 1, steps.length)}/{steps.length}
+              </span>
+              <Button variant="ghost" onClick={() => navigate(`/ar-guide?guide=${manual.id}`)}>
+                Open in AR
+              </Button>
+            </>
           }
         >
           <p className="min-h-18 text-navy">{step?.instruction ?? 'All steps reviewed.'}</p>

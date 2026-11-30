@@ -75,6 +75,23 @@ export function completeJob(data, userId, form, now = new Date()) {
   return { ...cancelJob(data, userId), jobLogs: [log, ...data.jobLogs] }
 }
 
+/* ---------- guides and usage ---------- */
+
+const MAX_EVENTS = 500
+
+export function logEvent(data, type, userId, manualId = null, now = new Date()) {
+  const event = { id: newId('ev'), type, userId, manualId, createdAt: now.toISOString() }
+  return { ...data, events: [...data.events, event].slice(-MAX_EVENTS) }
+}
+
+/** Record a completed guide and, unless a job is running, time it from when it opened. */
+export function finishGuide(data, userId, manualId, startedAt) {
+  const manual = data.manuals.find((item) => item.id === manualId)
+  require_(manual, 'That guide no longer exists.')
+  const logged = logEvent(data, 'guide_completed', userId, manualId)
+  return activeJobFor(data, userId) ? logged : startJob(logged, userId, manual.assetId, startedAt)
+}
+
 /* ---------- assets ---------- */
 
 export function saveAsset(data, input) {

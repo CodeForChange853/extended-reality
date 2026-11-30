@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { useOutletContext } from 'react-router-dom'
+import { useLocation, useOutletContext } from 'react-router-dom'
 import JobTable from '../components/JobTable.jsx'
 import Button from '../components/ui/Button.jsx'
 import Card from '../components/ui/Card.jsx'
@@ -160,7 +160,8 @@ function JobForm({ userId, job, onError, onSaved }) {
 export default function TaskLog() {
   const { user } = useOutletContext()
   const data = useData()
-  const [message, setMessage] = useState(null)
+  const notice = useLocation().state?.notice
+  const [message, setMessage] = useState(notice ? { type: 'success', text: notice } : null)
   const isTechnician = user.role === 'technician'
   const job = activeJobFor(data, user.id)
   const logs = data.jobLogs
@@ -179,7 +180,7 @@ export default function TaskLog() {
   }
 
   return (
-    <div className={`grid gap-3 lg:h-full ${isTechnician ? 'lg:grid-cols-[400px_minmax(0,1fr)]' : ''}`}>
+    <div className={`grid grid-cols-[minmax(0,1fr)] gap-3 lg:h-full ${isTechnician ? 'lg:grid-cols-[400px_minmax(0,1fr)]' : ''}`}>
       {isTechnician && (
         <Card title={job ? 'Job in progress' : 'New job'} bodyClassName="overflow-auto">
           {message && (

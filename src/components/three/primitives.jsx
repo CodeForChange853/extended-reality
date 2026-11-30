@@ -5,6 +5,8 @@ import { CanvasTexture, SRGBColorSpace } from 'three'
 
 // Colour the surfaces inside a <Part> pulse with while that part is active
 const Highlight = createContext(null)
+/** Opacity (0 to 1) for a see-through model, or null for a solid one. */
+export const Ghost = createContext(null)
 
 const setCursor = (cursor) => {
   document.body.style.cursor = cursor
@@ -37,7 +39,9 @@ export function Part({ id, color, activeId, onSelect, children }) {
 
 function Surface({ color, metalness = 0.05, roughness = 0.75 }) {
   const highlight = useContext(Highlight)
+  const ghost = useContext(Ghost)
   const material = useRef(null)
+  const seeThrough = ghost != null
 
   useFrame(() => {
     if (!material.current) return
@@ -47,7 +51,13 @@ function Surface({ color, metalness = 0.05, roughness = 0.75 }) {
 
   return (
     <meshStandardMaterial
+      // Switching transparency needs a fresh material
+      key={seeThrough ? 'ghost' : 'solid'}
       ref={material}
+      transparent={seeThrough}
+      // The active part stays more visible than the rest of a see-through model
+      opacity={seeThrough ? Math.min(1, ghost + (highlight ? 0.45 : 0)) : 1}
+      depthWrite={!seeThrough}
       color={color}
       metalness={metalness}
       roughness={roughness}

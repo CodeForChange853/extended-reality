@@ -7,6 +7,7 @@ import CameraRig from './CameraRig.jsx'
 import MotherboardModel from './models/MotherboardModel.jsx'
 import ProjectorModel from './models/ProjectorModel.jsx'
 import RouterModel from './models/RouterModel.jsx'
+import { Ghost } from './primitives.jsx'
 
 const MODELS = { motherboard: MotherboardModel, router: RouterModel, projector: ProjectorModel }
 
@@ -29,42 +30,20 @@ function AnchorReporter({ parts, onProject }) {
         facing,
       }
     }
-    onProject(points)
+    onProject(points, size)
   })
   return null
 }
 
-export default function EquipmentViewer({
-  visual,
-  activeId,
-  onSelect,
-  onProject,
-  autoRotate,
-  apiRef,
-}) {
-  const Model = MODELS[visual] ?? MotherboardModel
-  const equipment = EQUIPMENT[visual] ?? EQUIPMENT.motherboard
+function Floor({ visual, height }) {
   // Shadows are baked once per model, after its meshes exist
   const [shadowKey, setShadowKey] = useState(null)
   useEffect(() => setShadowKey(visual), [visual])
 
   return (
-    <Canvas
-      flat
-      dpr={[1, 2]}
-      camera={{ fov: 32, position: [6, 10, 12] }}
-      aria-label={`Interactive 3D model: ${equipment.label}. Drag to rotate, scroll to zoom.`}
-      role="img"
-    >
-      <ambientLight intensity={1.5} />
-      <directionalLight position={[6, 10, 7]} intensity={1.5} />
-      <directionalLight position={[-8, 4, -6]} intensity={0.6} color="#fdecdd" />
-
-      {/* Sibling keys must differ, or React leaves old models in the scene */}
-      <Model key={`model-${visual}`} activeId={activeId} onSelect={onSelect} />
-
+    <>
       <Grid
-        position={[0, equipment.floor - 0.02, 0]}
+        position={[0, height - 0.02, 0]}
         infiniteGrid
         cellSize={1}
         cellThickness={0.7}
@@ -78,7 +57,7 @@ export default function EquipmentViewer({
       {shadowKey && (
         <ContactShadows
           key={`shadow-${shadowKey}`}
-          position={[0, equipment.floor, 0]}
+          position={[0, height, 0]}
           scale={16}
           far={5}
           blur={2.4}
@@ -87,8 +66,54 @@ export default function EquipmentViewer({
           frames={1}
         />
       )}
+    </>
+  )
+}
 
-      <CameraRig visual={visual} focusId={activeId} autoRotate={autoRotate} apiRef={apiRef} />
+/** `ghost` (0 to 1) draws the model see-through, for laying it over a camera image. */
+export default function EquipmentViewer({
+  visual,
+  activeId,
+  onSelect,
+  onProject,
+  ghost = null,
+  moveMode = false,
+  labelColumns = true,
+  autoRotate = false,
+  apiRef,
+}) {
+  const Model = MODELS[visual] ?? MotherboardModel
+  const equipment = EQUIPMENT[visual] ?? EQUIPMENT.motherboard
+  const overCamera = ghost != null
+
+  return (
+    <Canvas
+      flat
+      dpr={[1, 2]}
+      camera={{ fov: 32, position: [6, 10, 12] }}
+      aria-label={`Interactive 3D model: ${equipment.label}. Drag to rotate, scroll to zoom.`}
+      role="img"
+    >
+      <ambientLight intensity={1.5} />
+      <directionalLight position={[6, 10, 7]} intensity={1.5} />
+      <directionalLight position={[-8, 4, -6]} intensity={0.6} color="#fdecdd" />
+
+      <Ghost.Provider value={ghost}>
+        {/* Sibling keys must differ, or React leaves old models in the scene */}
+        <Model key={`model-${visual}`} activeId={activeId} onSelect={onSelect} />
+      </Ghost.Provider>
+
+      {!overCamera && <Floor visual={visual} height={equipment.floor} />}
+
+      <CameraRig
+        visual={visual}
+        focusId={activeId}
+        follow={!overCamera}
+        moveMode={moveMode}
+        labelColumns={labelColumns}
+        autoRotate={autoRotate}
+        apiRef={apiRef}
+      />
       <AnchorReporter parts={equipment.parts} onProject={onProject} />
     </Canvas>
   )

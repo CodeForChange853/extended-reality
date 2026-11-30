@@ -1,5 +1,6 @@
-import { Component, lazy, Suspense, useRef, useState } from 'react'
-import { calloutsFor } from '../data/equipment.js'
+import { Component, lazy, Suspense, useEffect, useRef, useState } from 'react'
+import { calloutsFor, EQUIPMENT } from '../data/equipment.js'
+import Reticle from './Reticle.jsx'
 import CalloutLayer from './ui/CalloutLayer.jsx'
 import Toolbar from './ui/Toolbar.jsx'
 
@@ -37,26 +38,73 @@ class ViewerBoundary extends Component {
   }
 }
 
-/** Rotatable 3D equipment model with part labels and a view toolbar. */
-export default function EquipmentStage({ visual, activeId, onSelect, className = '' }) {
+function CameraFeed({ stream }) {
+  const video = useRef(null)
+
+  useEffect(() => {
+    video.current.srcObject = stream
+  }, [stream])
+
+  return (
+    <video
+      ref={video}
+      autoPlay
+      playsInline
+      muted
+      aria-label="Live camera"
+      className="absolute inset-0 size-full bg-navy object-cover"
+    />
+  )
+}
+
+/**
+ * Rotatable 3D equipment, alone or laid over a camera `stream`, with part labels,
+ * an optional target reticle on the active part, and a view toolbar. `children`
+ * are drawn on top of everything as a heads-up display.
+ */
+export default function EquipmentStage({
+  visual,
+  activeId,
+  onSelect,
+  stream = null,
+  reticle = false,
+  defaultLabels = true,
+  viewClassName = 'top-0 bottom-14',
+  toolbarClassName = 'bottom-2',
+  className = '',
+  children,
+}) {
   const [supported] = useState(hasWebGL)
-  const [labels, setLabels] = useState(true)
+  const [labels, setLabels] = useState(defaultLabels)
   const [autoRotate, setAutoRotate] = useState(false)
+  const [moveMode, setMoveMode] = useState(false)
+  const [ghost, setGhost] = useState(0.45)
   const camera = useRef(null)
   const callouts = useRef(null)
+  const target = useRef(null)
+  const live = Boolean(stream)
+  const part = EQUIPMENT[visual]?.parts[activeId]
 
   const actions = [
     { id: 'left', label: 'Rotate left', icon: 'left', onClick: () => camera.current?.rotate(-45) },
     { id: 'right', label: 'Rotate right', icon: 'right', onClick: () => camera.current?.rotate(45) },
     { id: 'out', label: 'Zoom out', icon: 'minus', onClick: () => camera.current?.zoom(1.2) },
     { id: 'in', label: 'Zoom in', icon: 'plus', onClick: () => camera.current?.zoom(1 / 1.2) },
-    {
-      id: 'spin',
-      label: 'Auto-rotate',
-      icon: 'orbit',
-      pressed: autoRotate,
-      onClick: () => setAutoRotate((value) => !value),
-    },
+    live
+      ? {
+          id: 'move',
+          label: 'Move overlay: drag to slide it',
+          icon: 'move',
+          pressed: moveMode,
+          onClick: () => setMoveMode((value) => !value),
+        }
+      : {
+          id: 'spin',
+          label: 'Auto-rotate',
+          icon: 'orbit',
+          pressed: autoRotate,
+          onClick: () => setAutoRotate((value) => !value),
+        },
     {
       id: 'labels',
       label: 'Show or hide labels',
@@ -67,9 +115,15 @@ export default function EquipmentStage({ visual, activeId, onSelect, className =
     { id: 'reset', label: 'Reset view', icon: 'reset', onClick: () => camera.current?.reset() },
   ]
 
+  const project = (points, size) => {
+    callouts.current?.update(points)
+    target.current?.update(points, size)
+  }
+
   return (
     <div className={`panel relative min-h-80 overflow-hidden max-lg:aspect-4/3 ${className}`}>
-      <div className="absolute inset-x-0 top-0 bottom-14">
+      {live && <CameraFeed stream={stream} />}
+      <div className={`absolute inset-x-0 ${viewClassName}`}>
         {supported ? (
           <>
             <ViewerBoundary>
@@ -78,8 +132,11 @@ export default function EquipmentStage({ visual, activeId, onSelect, className =
                   visual={visual}
                   activeId={activeId}
                   onSelect={onSelect}
-                  onProject={(points) => callouts.current?.update(points)}
-                  autoRotate={autoRotate}
+                  onProject={project}
+                  ghost={live ? ghost : null}
+                  moveMode={live && moveMode}
+                  labelColumns={labels}
+                  autoRotate={!live && autoRotate}
                   apiRef={camera}
                 />
               </Suspense>
@@ -93,16 +150,43 @@ export default function EquipmentStage({ visual, activeId, onSelect, className =
                 onSelect={onSelect}
               />
             )}
+            {reticle && part && (
+              <Reticle
+                key={`${visual}-${activeId}`}
+                ref={target}
+                partId={activeId}
+                title={part.title}
+                color={part.color}
+              />
+            )}
           </>
         ) : (
           <Notice>This browser cannot show 3D. The repair steps still work.</Notice>
         )}
       </div>
       {supported && (
-        <div className="absolute bottom-2 left-1/2 -translate-x-1/2">
-          <Toolbar hint="Drag to rotate · Scroll to zoom" actions={actions} />
+        <div className={`pointer-events-none absolute inset-x-2 flex flex-wrap items-center justify-center gap-2 *:pointer-events-auto ${toolbarClassName}`}>
+          <Toolbar
+            hint={live ? 'Line the model up with your equipment' : 'Drag to rotate · Scroll to zoom'}
+            actions={actions}
+          />
+          {live && (
+            <label className="surface flex h-[43px] items-center gap-2 !rounded-[13px] px-3 text-[13px] text-muted">
+              Overlay
+              <input
+                type="range"
+                min="0"
+                max="0.9"
+                step="0.05"
+                value={ghost}
+                onChange={(event) => setGhost(Number(event.target.value))}
+                className="w-20 accent-accent"
+              />
+            </label>
+          )}
         </div>
       )}
+      {children}
     </div>
   )
 }
