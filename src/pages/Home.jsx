@@ -1,22 +1,13 @@
 import { useState } from 'react'
 import { useNavigate, useOutletContext } from 'react-router-dom'
-import EquipmentArt from '../components/svg/EquipmentArt.jsx'
+import EquipmentStage from '../components/EquipmentStage.jsx'
 import Button from '../components/ui/Button.jsx'
-import CalloutLayer from '../components/ui/CalloutLayer.jsx'
 import Card from '../components/ui/Card.jsx'
 import CardCarousel from '../components/ui/CardCarousel.jsx'
-import Stage from '../components/ui/Stage.jsx'
 import Tabs from '../components/ui/Tabs.jsx'
-import Toolbar from '../components/ui/Toolbar.jsx'
-import { calloutsFor } from '../data/equipment.js'
+import { ASSET_STATUS } from '../data/labels.js'
 import { useStatus } from '../hooks/useStatus.js'
 import { useData } from '../lib/store.js'
-
-const ASSET_STATUS = {
-  operational: 'Operational',
-  'needs-repair': 'Needs repair',
-  'under-repair': 'Under repair',
-}
 
 const VR_CARD = { id: 'vr', title: 'VR practice', subtitle: 'PC tower workbench', icon: 'goggles' }
 
@@ -68,7 +59,6 @@ export default function Home() {
   const { manuals, assets, jobLogs } = useData()
   const navigate = useNavigate()
   const [selection, setSelection] = useState({ manualId: manuals[0]?.id, step: 0 })
-  const [labels, setLabels] = useState(true)
 
   const manual = manuals.find((item) => item.id === selection.manualId) ?? manuals[0]
   const asset = assets.find((item) => item.id === manual?.assetId)
@@ -112,33 +102,12 @@ export default function Home() {
   return (
     <div className="grid gap-3 lg:h-full lg:grid-cols-[minmax(0,1fr)_360px] xl:grid-cols-[minmax(0,1fr)_420px]">
       <div className="flex min-h-0 min-w-0 flex-col gap-2">
-        <Stage
+        <EquipmentStage
           className="flex-1"
-          toolbar={
-            <Toolbar
-              hint="Select a label to jump to its step"
-              actions={[
-                {
-                  id: 'labels',
-                  label: 'Show or hide labels',
-                  icon: 'ar',
-                  pressed: labels,
-                  onClick: () => setLabels((value) => !value),
-                },
-                { id: 'reset', label: 'Restart steps', icon: 'reset', onClick: () => goToStep(0) },
-              ]}
-            />
-          }
-        >
-          <EquipmentArt visual={asset.visual} className="size-full" />
-          {labels && (
-            <CalloutLayer
-              items={calloutsFor(asset.visual)}
-              activeId={step?.partId}
-              onSelect={selectPart}
-            />
-          )}
-        </Stage>
+          visual={asset.visual}
+          activeId={step?.partId}
+          onSelect={selectPart}
+        />
         <CardCarousel title="Repair guides" items={cards} activeId={manual.id} onSelect={selectCard} />
       </div>
 

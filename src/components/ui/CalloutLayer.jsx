@@ -1,89 +1,101 @@
+import { useImperativeHandle, useRef } from 'react'
 import Icon from './Icon.jsx'
 
-// Distance from a card's top edge to where its leader line leaves it
-const LINE_OFFSET = 6
-const ELBOW = 3
+const ELBOW = 16
 
 /**
- * Callout cards joined to points on a stage by dashed leader lines.
- * All coordinates are percentages of the stage, so they stay aligned at any size.
+ * Callout cards in two side columns, joined by dashed leader lines to points that
+ * move. The owner calls ref.update({ [id]: { x, y, facing } }) with pixel positions;
+ * the lines are redrawn directly so a moving camera does not re-render React.
  *
- * items: [{ id, title, text, icon, color, anchor: {x, y}, box: {x, y, w} }]
+ * items: [{ id, title, text, icon, color, side: 'left' | 'right' }]
  */
-export default function CalloutLayer({ items, activeId, onSelect }) {
+export default function CalloutLayer({ ref, items, activeId, onSelect }) {
+  const cards = useRef({})
+  const leaders = useRef({})
+
+  useImperativeHandle(ref, () => ({
+    update(points) {
+      // Read every card's box first, then write, to avoid repeated layout work
+      const moves = items.flatMap(({ id, side }) => {
+        const card = cards.current[id]
+        const leader = leaders.current[id]
+        const point = points[id]
+        if (!card || !leader || !point) return []
+        const left = side === 'left'
+        const x = left ? card.offsetLeft + card.offsetWidth : card.offsetLeft
+        const y = card.offsetTop + card.offsetHeight / 2
+        return [{ leader, point, x, y, elbow: x + (left ? ELBOW : -ELBOW) }]
+      })
+
+      for (const { leader, point, x, y, elbow } of moves) {
+        const [line, start, end] = leader.children
+        line.setAttribute('d', `M${x} ${y}H${elbow}L${point.x} ${point.y}`)
+        start.setAttribute('transform', `translate(${x} ${y})`)
+        end.setAttribute('transform', `translate(${point.x} ${point.y})`)
+        leader.style.opacity = point.facing ? '1' : '0.28'
+      }
+    },
+  }))
+
+  const column = (side) => (
+    <div className="flex flex-col justify-evenly gap-2 p-2">
+      {items
+        .filter((item) => item.side === side)
+        .map(({ id, title, text, icon, color }) => (
+          <button
+            key={id}
+            ref={(node) => {
+              cards.current[id] = node
+            }}
+            type="button"
+            onClick={() => onSelect?.(id)}
+            aria-pressed={id === activeId}
+            style={{ borderColor: id === activeId ? color : undefined }}
+            className="surface pointer-events-auto flex w-28 items-start gap-2.5 px-2 py-1.5 text-left transition-shadow hover:shadow-lift @[42rem]:w-44 @[42rem]:px-3 @[42rem]:py-2"
+          >
+            {icon && (
+              <Icon name={icon} className="mt-0.5 hidden size-6 shrink-0 text-navy @[42rem]:block" />
+            )}
+            <span className="min-w-0">
+              <span className="block font-cond text-[13px] leading-tight font-bold tracking-wide text-navy uppercase @[42rem]:text-[15px]">
+                {title}
+              </span>
+              {text && (
+                <span className="mt-0.5 hidden text-[13px] leading-snug @[42rem]:block">{text}</span>
+              )}
+            </span>
+          </button>
+        ))}
+    </div>
+  )
+
   return (
     <div className="pointer-events-none @container absolute inset-0">
-      {items.map(({ id, title, text, icon, color, box }) => (
-        <button
-          key={id}
-          type="button"
-          onClick={() => onSelect?.(id)}
-          aria-pressed={id === activeId}
-          style={{
-            left: `${box.x}%`,
-            top: `${box.y}%`,
-            width: `${box.w}%`,
-            borderColor: id === activeId ? color : undefined,
-          }}
-          className="surface pointer-events-auto absolute flex items-start gap-2.5 px-2 py-1.5 text-left @[34rem]:px-3 @[34rem]:py-2 transition-shadow hover:shadow-lift"
-        >
-          {icon && (
-            <Icon name={icon} className="mt-0.5 hidden size-6 shrink-0 text-navy @[34rem]:block" />
-          )}
-          <span className="min-w-0">
-            <span className="block font-cond text-[13px] leading-tight font-bold tracking-wide text-navy uppercase @[34rem]:text-[15px]">
-              {title}
-            </span>
-            {text && <span className="mt-0.5 hidden text-sm leading-snug @[34rem]:block">{text}</span>}
-          </span>
-        </button>
-      ))}
+      <div className="flex h-full justify-between">
+        {column('left')}
+        {column('right')}
+      </div>
 
       {/* Drawn after the cards so the dot on each card's edge stays on top */}
       <svg className="absolute inset-0 size-full overflow-visible" aria-hidden="true">
-        {items.map(({ id, color, anchor, box }) => {
-          // Leave from whichever side of the card faces the target
-          const facesRight = anchor.x > box.x + box.w / 2
-          const startX = facesRight ? box.x + box.w : box.x
-          const elbowX = startX + (facesRight ? ELBOW : -ELBOW)
-          const startY = box.y + LINE_OFFSET
-          return (
-            <g
-              key={id}
-              style={{ color }}
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeDasharray="5.5 4.5"
-            >
-              <line x1={`${startX}%`} y1={`${startY}%`} x2={`${elbowX}%`} y2={`${startY}%`} />
-              <line x1={`${elbowX}%`} y1={`${startY}%`} x2={`${anchor.x}%`} y2={`${anchor.y}%`} />
-              <circle
-                className="halo"
-                cx={`${anchor.x}%`}
-                cy={`${anchor.y}%`}
-                r={id === activeId ? 17 : 12}
-                fill="currentColor"
-                fillOpacity="0.35"
-                stroke="none"
-              />
-              {[
-                [anchor.x, anchor.y],
-                [startX, startY],
-              ].map(([x, y]) => (
-                <circle
-                  key={`${x}-${y}`}
-                  cx={`${x}%`}
-                  cy={`${y}%`}
-                  r="6"
-                  fill="currentColor"
-                  stroke="#fffdf9"
-                  strokeWidth="2.5"
-                  strokeDasharray="none"
-                />
-              ))}
+        {items.map(({ id, color }) => (
+          <g
+            key={id}
+            ref={(node) => {
+              leaders.current[id] = node
+            }}
+            style={{ color, opacity: 0 }}
+            className="transition-opacity"
+          >
+            <path fill="none" stroke="currentColor" strokeWidth="2" strokeDasharray="5.5 4.5" />
+            <circle r="5.5" fill="currentColor" stroke="#fffdf9" strokeWidth="2.5" />
+            <g>
+              <circle className="halo" r={id === activeId ? 18 : 12} fill="currentColor" fillOpacity="0.35" />
+              <circle r="6" fill="currentColor" stroke="#fffdf9" strokeWidth="2.5" />
             </g>
-          )
-        })}
+          </g>
+        ))}
       </svg>
     </div>
   )
