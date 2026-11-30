@@ -1,0 +1,41 @@
+const PATHS = {
+  home: 'M4 14.5 16 4.5l12 10M7 12.5V27h7v-7h4v7h7V12.5',
+  book: 'M16 9C13.4 7.1 9.6 6.4 5 6.6v18c4.600-.2 8.400.5 11 2.4 2.600-1.9 6.400-2.600 11-2.4v-18c-4.600-.2-8.400.5-11 2.4zM16 9v18',
+  ar: 'M5 11V7a2 2 0 0 1 2-2h4M21 5h4a2 2 0 0 1 2 2v4M27 21v4a2 2 0 0 1-2 2h-4M11 27H7a2 2 0 0 1-2-2v-4M16 11l5 3v5l-5 3-5-3v-5zM11 14l5 3 5-3M16 17v5',
+  headset:
+    'M6 20v-4a10 10 0 0 1 20 0v4M6 18h4v8H8a2 2 0 0 1-2-2zM26 18h-4v8h2a2 2 0 0 0 2-2zM24 26c0 2-3 3-7 3',
+  goggles:
+    'M4 11a2 2 0 0 1 2-2h20a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-5l-3-4h-4l-3 4H6a2 2 0 0 1-2-2zM9.5 15h3M19.5 15h3',
+  clipboard:
+    'M11 7H8a1.500 1.500 0 0 0-1.500 1.500v18A1.500 1.500 0 0 0 8 28h16a1.500 1.500 0 0 0 1.500-1.500v-18A1.500 1.500 0 0 0 24 7h-3M11 4.5h10V10H11zM11 19l3.500 3.500L21 16',
+  chart: 'M5 5v22h22M10 22v-7M16 22V10M22 22v-10',
+  box: 'M16 4 27 10v12l-11 6-11-6V10zM5 10l11 6 11-6M16 16v12',
+  report: 'M8.500 4h10l6 6v17.500H8.500zM18.500 4v6h6M12 16h9M12 20h9M12 24h6',
+  check: 'M7 17l6 6 12-13',
+  left: 'M19 7l-9 9 9 9',
+  right: 'M13 7l9 9-9 9',
+  plus: 'M16 7v18M7 16h18',
+  minus: 'M7 16h18',
+  reset: 'M7 12a10 10 0 1 1-1 7M6 6v7h7',
+  camera:
+    'M5 11h5l2-3h8l2 3h5v15H5zM16 22a4.500 4.500 0 1 0 0-9 4.500 4.500 0 0 0 0 9z',
+  alert: 'M16 5 29 27H3zM16 13v7M16 23.500v.500',
+  power: 'M16 4v11M10 8a11 11 0 1 0 12 0',
+}
+
+export default function Icon({ name, className = 'size-6', strokeWidth = 2.2 }) {
+  return (
+    <svg
+      viewBox="0 0 32 32"
+      className={className}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={strokeWidth}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d={PATHS[name]} />
+    </svg>
+  )
+}

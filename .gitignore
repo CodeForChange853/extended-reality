@@ -1,0 +1,8 @@
+node_modules/
+dist/
+*.log
+.env*
+.vercel/
+
+# Project proposal contains group member names; keep it out of the repository
+docs/
