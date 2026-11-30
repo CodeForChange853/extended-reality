@@ -7,6 +7,7 @@ import { NAV_ITEMS } from './nav.js'
 import ArGuide from './pages/ArGuide.jsx'
 import Assets from './pages/Assets.jsx'
 import Dashboard from './pages/Dashboard.jsx'
+import ExpertCall from './pages/ExpertCall.jsx'
 import Home from './pages/Home.jsx'
 import Login from './pages/Login.jsx'
 import Manuals from './pages/Manuals.jsx'
@@ -18,6 +19,7 @@ const PAGES = {
   '/': Home,
   '/manuals': Manuals,
   '/ar-guide': ArGuide,
+  '/expert-call': ExpertCall,
   '/task-log': TaskLog,
   '/dashboard': Dashboard,
   '/assets': Assets,

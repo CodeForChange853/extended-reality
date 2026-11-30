@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate, useOutletContext, useSearchParams } from 'react-router-dom'
+import CameraSource from '../components/CameraSource.jsx'
 import EquipmentStage from '../components/EquipmentStage.jsx'
 import OfflineBadge from '../components/OfflineBadge.jsx'
 import StepList from '../components/StepList.jsx'
@@ -10,11 +11,6 @@ import { useCamera } from '../hooks/useCamera.js'
 import { useStatus } from '../hooks/useStatus.js'
 import { activeJobFor, finishGuide, logEvent, startJob } from '../lib/records.js'
 import { updateData, useData } from '../lib/store.js'
-
-const SOURCES = [
-  { id: 'camera', label: 'Live camera' },
-  { id: 'sample', label: 'Sample equipment view' },
-]
 
 /** Usage records must never interrupt a repair, so a full store is ignored here. */
 function record(change) {
@@ -151,31 +147,7 @@ function GuideSession({ manual, asset, source, onSource }) {
       </EquipmentStage>
 
       <Card title={asset.name} bodyClassName="space-y-4 overflow-auto">
-        <div>
-          <div role="group" aria-label="View source" className="grid grid-cols-2 gap-1 rounded-xl bg-bg-deep p-1">
-            {SOURCES.map((option) => (
-              <button
-                key={option.id}
-                type="button"
-                aria-pressed={source === option.id}
-                onClick={() => onSource(option.id)}
-                className={`rounded-lg px-2 py-2 text-sm leading-tight font-semibold ${
-                  source === option.id ? 'bg-card text-accent-deep shadow-card' : 'text-navy'
-                }`}
-              >
-                {option.label}
-              </button>
-            ))}
-          </div>
-          {camera.status === 'error' && (
-            <div role="alert" className="mt-2 rounded-lg bg-danger-soft p-3 text-sm text-[#8f2f22]">
-              <p>{camera.error}</p>
-              <Button variant="ghost" className="mt-2" onClick={camera.retry}>
-                Retry camera
-              </Button>
-            </div>
-          )}
-        </div>
+        <CameraSource source={source} camera={camera} onChange={onSource} />
 
         <OfflineBadge />
 

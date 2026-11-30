@@ -1,6 +1,6 @@
 /**
  * Connection and offline-cache status. "Cached" is reported only once a service
- * worker is active, which happens after it has stored the whole app.
+ * worker has stored the whole app and controls this page.
  */
 import { useSyncExternalStore } from 'react'
 
@@ -52,6 +52,10 @@ if (typeof window !== 'undefined') {
   window.addEventListener('online', () => update({ online: true }))
   window.addEventListener('offline', () => update({ online: false }))
   if (cacheSupported) {
-    navigator.serviceWorker.ready.then(() => update({ cacheReady: true }))
+    const { serviceWorker } = navigator
+    const check = () =>
+      serviceWorker.ready.then(() => update({ cacheReady: Boolean(serviceWorker.controller) }))
+    serviceWorker.addEventListener('controllerchange', check)
+    check()
   }
 }

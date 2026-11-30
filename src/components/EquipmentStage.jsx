@@ -59,8 +59,9 @@ function CameraFeed({ stream }) {
 
 /**
  * Rotatable 3D equipment, alone or laid over a camera `stream`, with part labels,
- * an optional target reticle on the active part, and a view toolbar. `children`
- * are drawn on top of everything as a heads-up display.
+ * an optional target reticle on the active part, and a view toolbar. `layer` is drawn
+ * over the 3D view in the same coordinates (it gets projection updates through
+ * `layerRef`). `children` are drawn on top of everything as a heads-up display.
  */
 export default function EquipmentStage({
   visual,
@@ -69,6 +70,10 @@ export default function EquipmentStage({
   stream = null,
   reticle = false,
   defaultLabels = true,
+  defaultGhost = 0.45,
+  layer = null,
+  layerRef,
+  pickRef,
   viewClassName = 'top-0 bottom-14',
   toolbarClassName = 'bottom-2',
   className = '',
@@ -78,7 +83,7 @@ export default function EquipmentStage({
   const [labels, setLabels] = useState(defaultLabels)
   const [autoRotate, setAutoRotate] = useState(false)
   const [moveMode, setMoveMode] = useState(false)
-  const [ghost, setGhost] = useState(0.45)
+  const [ghost, setGhost] = useState(defaultGhost)
   const camera = useRef(null)
   const callouts = useRef(null)
   const target = useRef(null)
@@ -115,9 +120,10 @@ export default function EquipmentStage({
     { id: 'reset', label: 'Reset view', icon: 'reset', onClick: () => camera.current?.reset() },
   ]
 
-  const project = (points, size) => {
+  const project = (points, size, toScreen) => {
     callouts.current?.update(points)
     target.current?.update(points, size)
+    layerRef?.current?.update(points, size, toScreen)
   }
 
   return (
@@ -138,9 +144,11 @@ export default function EquipmentStage({
                   labelColumns={labels}
                   autoRotate={!live && autoRotate}
                   apiRef={camera}
+                  pickRef={pickRef}
                 />
               </Suspense>
             </ViewerBoundary>
+            {layer}
             {labels && (
               <CalloutLayer
                 key={visual}
