@@ -95,29 +95,36 @@ export function Cylinder({ radius, height, color, metalness, roughness, segments
 }
 
 /** Flat text drawn on a canvas, so no font files are fetched at run time. */
-export function Label({ text, width = 1, color = '#fffbf6', ...props }) {
+export function Label({
+  text,
+  width = 1,
+  color = '#fffbf6',
+  overlay = false,
+  aspect = 4,
+  ...props
+}) {
   const texture = useMemo(() => {
     const canvas = document.createElement('canvas')
-    canvas.width = 512
+    canvas.width = Math.round(128 * aspect)
     canvas.height = 128
     const context = canvas.getContext('2d')
     context.fillStyle = color
     context.textAlign = 'center'
     context.textBaseline = 'middle'
     context.font = '500 80px "JetBrains Mono", monospace'
-    context.fillText(text, 256, 68, 496)
+    context.fillText(text, canvas.width / 2, 68, canvas.width - 16)
     const result = new CanvasTexture(canvas)
     result.colorSpace = SRGBColorSpace
     result.anisotropy = 8
     return result
-  }, [text, color])
+  }, [text, color, aspect])
 
   useEffect(() => () => texture.dispose(), [texture])
 
   return (
-    <mesh {...props} raycast={() => null}>
-      <planeGeometry args={[width, width / 4]} />
-      <meshBasicMaterial map={texture} transparent depthWrite={false} />
+    <mesh {...props} raycast={() => null} renderOrder={overlay ? 12 : 0}>
+      <planeGeometry args={[width, width / aspect]} />
+      <meshBasicMaterial map={texture} transparent depthWrite={false} depthTest={!overlay} />
     </mesh>
   )
 }

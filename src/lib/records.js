@@ -92,6 +92,20 @@ export function finishGuide(data, userId, manualId, startedAt) {
   return activeJobFor(data, userId) ? logged : startJob(logged, userId, manual.assetId, startedAt)
 }
 
+export function saveTrainingAttempt(data, userId, { correct, wrong, durationSec }, now = new Date()) {
+  const counts = [correct, wrong]
+  require_(counts.every((n) => Number.isInteger(n) && n >= 0) && correct + wrong > 0, 'That score is not valid.')
+  const attempt = {
+    id: newId('vr'),
+    userId,
+    createdAt: now.toISOString(),
+    correct,
+    wrong,
+    durationSec: Math.max(0, Math.round(durationSec) || 0),
+  }
+  return { ...data, trainingAttempts: [...data.trainingAttempts, attempt] }
+}
+
 /* ---------- assets ---------- */
 
 export function saveAsset(data, input) {

@@ -1,42 +1,12 @@
-import { Component, lazy, Suspense, useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { calloutsFor, EQUIPMENT } from '../data/equipment.js'
 import Reticle from './Reticle.jsx'
 import CalloutLayer from './ui/CalloutLayer.jsx'
 import Toolbar from './ui/Toolbar.jsx'
+import { hasWebGL, Notice, ViewerBoundary } from './viewerSupport.jsx'
 
 // three.js is large, so it loads only when a 3D view is shown
 const EquipmentViewer = lazy(() => import('./three/EquipmentViewer.jsx'))
-
-function hasWebGL() {
-  try {
-    return Boolean(document.createElement('canvas').getContext('webgl2'))
-  } catch {
-    return false
-  }
-}
-
-function Notice({ children }) {
-  return (
-    <p className="absolute inset-0 grid place-items-center px-6 text-center font-cond text-lg font-semibold tracking-wide text-muted uppercase">
-      {children}
-    </p>
-  )
-}
-
-class ViewerBoundary extends Component {
-  state = { failed: false }
-
-  static getDerivedStateFromError() {
-    return { failed: true }
-  }
-
-  render() {
-    if (this.state.failed) {
-      return <Notice>The 3D view could not load. Reload the page to try again.</Notice>
-    }
-    return this.props.children
-  }
-}
 
 function CameraFeed({ stream }) {
   const video = useRef(null)

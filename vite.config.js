@@ -3,8 +3,23 @@ import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
 
+// @pmndrs/xr ships a headset emulator with sample 3D rooms (several MB) for local
+// development. The app switches it off, so leave it out of the build.
+const EMPTY_EMULATOR = '\0no-xr-emulator'
+const dropXrEmulator = {
+  name: 'drop-xr-emulator',
+  enforce: 'pre',
+  resolveId(source, importer) {
+    if (source === './emulate.js' && importer?.includes('@pmndrs/xr')) return EMPTY_EMULATOR
+  },
+  load(id) {
+    if (id === EMPTY_EMULATOR) return 'export const emulate = () => undefined'
+  },
+}
+
 export default defineConfig({
   plugins: [
+    dropXrEmulator,
     react(),
     tailwindcss(),
     // Stores the whole app in the browser so guides work on weak or no Wi-Fi

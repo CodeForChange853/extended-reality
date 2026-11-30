@@ -11,15 +11,16 @@ import ExpertCall from './pages/ExpertCall.jsx'
 import Home from './pages/Home.jsx'
 import Login from './pages/Login.jsx'
 import Manuals from './pages/Manuals.jsx'
-import Placeholder from './pages/Placeholder.jsx'
 import Reports from './pages/Reports.jsx'
 import TaskLog from './pages/TaskLog.jsx'
+import VrTraining from './pages/VrTraining.jsx'
 
 const PAGES = {
   '/': Home,
   '/manuals': Manuals,
   '/ar-guide': ArGuide,
   '/expert-call': ExpertCall,
+  '/vr-training': VrTraining,
   '/task-log': TaskLog,
   '/dashboard': Dashboard,
   '/assets': Assets,
@@ -35,14 +36,14 @@ export default function App() {
         <Route element={<RequireUser />}>
           <Route element={<Layout />}>
             {NAV_ITEMS.map((item) => {
-              const Page = PAGES[item.path] ?? Placeholder
+              const Page = PAGES[item.path]
               return (
                 <Route
                   key={item.path}
                   path={item.path}
                   element={
                     <RequireRole path={item.path}>
-                      <Page {...item} />
+                      <Page />
                     </RequireRole>
                   }
                 />
