@@ -31,6 +31,8 @@ const PATHS = {
   blower: 'M9 13h9v15H9zM11 13V8h5v5M16 8h5M24 6l3-2M24 9h4M24 12l3 2',
   cloth: 'M5 8c4-3 7 2 11 0s7-3 11 0v17c-4-3-7-2-11 0s-7 3-11 0zM11 14l4 4M17 13l5 5',
   brush: 'M28 4 18 14M15 12l5 5-3 3-5-5zM12 15l-7 6M14.500 17.500l-6 7M17 20l-5 8',
+  sun: 'M16 10a6 6 0 1 0 0 12 6 6 0 0 0 0-12zM16 3v3M16 26v3M3 16h3M26 16h3M6.8 6.8l2.1 2.1M23.1 23.1l2.1 2.1M25.2 6.8l-2.1 2.1M8.9 23.1l-2.1 2.1',
+  moon: 'M26 19.5A11 11 0 0 1 12.5 6a11 11 0 1 0 13.5 13.5z',
 }
 
 export default function Icon({ name, className = 'size-6', strokeWidth = 2.2 }) {

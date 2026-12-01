@@ -4,6 +4,7 @@ import Scenery, { SkyScenery } from '../components/svg/Scenery.jsx'
 import Button from '../components/ui/Button.jsx'
 import Icon from '../components/ui/Icon.jsx'
 import Logo from '../components/ui/Logo.jsx'
+import ThemeToggle from '../components/ui/ThemeToggle.jsx'
 import { DEMO_PASSWORD } from '../data/seed.js'
 import { signIn, signInAs, useUser } from '../lib/auth.js'
 import { canAccess } from '../nav.js'
@@ -44,6 +45,7 @@ export default function Login() {
   return (
     <main className="flex min-h-dvh flex-col items-center justify-center gap-5 px-4 py-8">
       <Scenery />
+      <ThemeToggle className="absolute top-4 right-4 bg-card" />
       <div className="flex items-center gap-4">
         <Logo />
         <div>

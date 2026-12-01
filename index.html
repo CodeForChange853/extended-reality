@@ -4,6 +4,12 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>XR FieldAssist — AR/VR field support</title>
+    <script>
+      // Before the first paint, so a saved light theme does not flash dark (see src/lib/theme.js)
+      try {
+        if (localStorage.getItem('xrfa:theme') === 'light') document.documentElement.dataset.theme = 'light'
+      } catch {}
+    </script>
     <meta
       name="description"
       content="AR repair guides, remote expert support, VR training and job logging for facilities and ICT field workers."

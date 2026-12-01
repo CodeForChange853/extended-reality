@@ -43,7 +43,7 @@ export default function Layout() {
       <div className="flex min-h-0 flex-1 flex-col lg:flex-row print:!block">
         <nav
           aria-label="Main"
-          className="order-last shrink-0 border-line-soft bg-bg max-lg:sticky max-lg:bottom-0 max-lg:z-10 max-lg:border-t-[1.5px] lg:order-first lg:w-[100px] lg:overflow-y-auto lg:border-r-[1.5px] print:hidden"
+          className="nav-rail order-last shrink-0 border-line-soft bg-bg max-lg:sticky max-lg:bottom-0 max-lg:z-10 max-lg:border-t-[1.5px] lg:order-first lg:w-[100px] lg:overflow-y-auto lg:border-r-[1.5px] print:hidden"
         >
           <ul className="flex gap-1 overflow-x-auto p-2 lg:flex-col">
             {navFor(user.role).map((item) => (

@@ -4,6 +4,7 @@ import { signOut } from '../lib/auth.js'
 import { resetData } from '../lib/store.js'
 import { ROLES } from '../nav.js'
 import Icon from './ui/Icon.jsx'
+import ThemeToggle from './ui/ThemeToggle.jsx'
 
 const ICON_BUTTON =
   'grid size-10 shrink-0 place-items-center rounded-[10px] border-[1.5px] transition-colors'
@@ -47,6 +48,7 @@ export default function UserMenu({ user }) {
           {!confirming && <span className="sr-only">Reset demo data</span>}
         </button>
       )}
+      <ThemeToggle />
       <button
         type="button"
         onClick={handleSignOut}

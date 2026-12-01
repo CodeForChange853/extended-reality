@@ -3,6 +3,7 @@ import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { useEffect, useImperativeHandle, useRef, useState } from 'react'
 import { MathUtils, Plane, Vector2, Vector3 } from 'three'
 import { EQUIPMENT } from '../../data/equipment.js'
+import { useTheme } from '../../lib/theme.js'
 import CameraRig from './CameraRig.jsx'
 import AirconModel from './models/AirconModel.jsx'
 import MotherboardModel from './models/MotherboardModel.jsx'
@@ -73,10 +74,18 @@ function Picker({ pickRef, model }) {
   return null
 }
 
+// WebGL cannot read the CSS colour tokens, so the floor keeps its own per theme
+const FLOORS = {
+  dark: { cell: '#43283f', section: '#8a2f62', shadow: 0.55 },
+  light: { cell: '#eed8e2', section: '#e0b4c8', shadow: 0.32 },
+}
+
 function Floor({ visual, height }) {
-  // Shadows are baked once per model, after its meshes exist
+  const theme = useTheme()
+  const floor = FLOORS[theme]
+  // Shadows are baked once per model and theme, after the model's meshes exist
   const [shadowKey, setShadowKey] = useState(null)
-  useEffect(() => setShadowKey(visual), [visual])
+  useEffect(() => setShadowKey(`${visual}-${theme}`), [visual, theme])
 
   return (
     <>
@@ -85,10 +94,10 @@ function Floor({ visual, height }) {
         infiniteGrid
         cellSize={1}
         cellThickness={0.7}
-        cellColor="#43283f"
+        cellColor={floor.cell}
         sectionSize={4}
         sectionThickness={1}
-        sectionColor="#8a2f62"
+        sectionColor={floor.section}
         fadeDistance={42}
         fadeStrength={2}
       />
@@ -99,7 +108,7 @@ function Floor({ visual, height }) {
           scale={16}
           far={5}
           blur={2.4}
-          opacity={0.55}
+          opacity={floor.shadow}
           color="#000000"
           frames={1}
         />
