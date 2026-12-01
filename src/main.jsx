@@ -4,6 +4,7 @@ import '@fontsource/barlow/latin-600.css'
 import '@fontsource/barlow-semi-condensed/latin-500.css'
 import '@fontsource/barlow-semi-condensed/latin-600.css'
 import '@fontsource/barlow-semi-condensed/latin-700.css'
+import '@fontsource/barlow-semi-condensed/latin-900.css'
 import '@fontsource/jetbrains-mono/latin-400.css'
 import '@fontsource/jetbrains-mono/latin-500.css'
 import { StrictMode } from 'react'
@@ -22,7 +23,9 @@ saveSnapshot(getData())
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <BrowserRouter>
+    {/* Signing in or out updates at once, so the address must too. As a transition it
+        would lag a render behind and flash the wrong page. */}
+    <BrowserRouter useTransitions={false}>
       <App />
     </BrowserRouter>
   </StrictMode>,

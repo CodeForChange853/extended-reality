@@ -1,19 +1,14 @@
 import { useState } from 'react'
-import { Navigate, useLocation, useNavigate } from 'react-router-dom'
+import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import Scenery, { SkyScenery } from '../components/svg/Scenery.jsx'
 import Button from '../components/ui/Button.jsx'
 import Icon from '../components/ui/Icon.jsx'
 import Logo from '../components/ui/Logo.jsx'
 import ThemeToggle from '../components/ui/ThemeToggle.jsx'
+import { DEMO_ROLES } from '../data/demoRoles.js'
 import { DEMO_PASSWORD } from '../data/seed.js'
 import { signIn, signInAs, useUser } from '../lib/auth.js'
 import { destinationFor } from '../nav.js'
-
-const DEMO_ROLES = [
-  { role: 'technician', label: 'Technician', text: 'Guides, calls and job logs', icon: 'ar' },
-  { role: 'supervisor', label: 'Supervisor', text: 'Oversight and reports', icon: 'chart' },
-  { role: 'admin', label: 'System Admin', text: 'Assets, manuals and data', icon: 'box' },
-]
 
 const FIELD =
   'mt-1 w-full rounded-[10px] border-[1.5px] border-line bg-field px-3 py-2.5 text-strong placeholder:text-faint focus:border-accent'
@@ -124,6 +119,9 @@ export default function Login() {
           </form>
         </div>
       </div>
+      <Link to="/" className="text-sm font-semibold text-accent-deep underline underline-offset-4">
+        Back to the front page
+      </Link>
     </main>
   )
 }

@@ -4,6 +4,12 @@ AR/VR field support prototype for facilities and ICT field workers.
 
 The prototype is frontend only. Data stays in the browser.
 
+## Front page
+
+Signed-out visitors to the main address see a front page with a 3D computer board that
+comes apart as they scroll, an overview of the app and one-click buttons for each demo
+account. Adding `?no3d` to the address shows the page without the 3D view.
+
 ## Features
 
 | Page | What it does | Technician | Supervisor | Admin |
@@ -45,7 +51,7 @@ npm run dev
 
 ## Demo accounts
 
-Use the one-click buttons on the sign-in page, or sign in with
+Use the one-click buttons on the front page or the sign-in page, or sign in with
 `technician@fieldassist.demo`, `supervisor@fieldassist.demo` or `admin@fieldassist.demo`
 and the password `demo1234`.
 

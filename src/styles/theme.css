@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@import './landing.css';
 
 @theme {
   /* Black and pink stage theme (dark, the default). "strong" is the high-contrast

@@ -1,0 +1,43 @@
+/* The front page (pages/Landing.jsx) */
+
+@layer components {
+  .lp-title {
+    font-size: clamp(3rem, min(7.5vw, 13svh), 7rem);
+    font-weight: 900;
+    line-height: 0.92;
+    letter-spacing: 0;
+  }
+
+  .lp-heading {
+    font-size: clamp(2.25rem, 5vw, 4.5rem);
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: 0;
+    text-wrap: balance;
+  }
+
+  .lp-lead {
+    max-width: 34ch;
+    font-size: clamp(1.05rem, 1.4vw, 1.3rem);
+    font-weight: 500;
+    line-height: 1.45;
+  }
+
+  /* The shared side margins of every section */
+  .lp-wrap {
+    width: min(100% - 2.5rem, 76rem);
+    margin-inline: auto;
+  }
+
+  /* A pink fill sweeps across a role row on hover or focus */
+  .lp-row {
+    background: linear-gradient(var(--color-accent-soft), var(--color-accent-soft)) no-repeat left /
+      0 100%;
+    transition: background-size 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .lp-row:hover,
+  .lp-row:focus-visible {
+    background-size: 100% 100%;
+  }
+}
