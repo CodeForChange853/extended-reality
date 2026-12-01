@@ -1,51 +1,38 @@
 /** The PC repair job in 3D. What it shows follows entirely from the props. */
 import { useFrame } from '@react-three/fiber'
 import { useRef } from 'react'
-import { CatmullRomCurve3, TubeGeometry, Vector3 } from 'three'
-import { BENCH_JOBS, PC_SCREWS } from '../../../data/bench.js'
+import { BENCH_JOBS } from '../../../data/bench.js'
+import { PC_SCREWS } from '../../../data/jobs/pc.js'
 import { Block, Cable, Cylinder, Fan, Glow, Label } from '../primitives.jsx'
-import Mover from './Mover.jsx'
+import {
+  Dust,
+  glowFor,
+  Grime,
+  LiveCable,
+  MovingPart,
+  PlugModel,
+  PopIn,
+  range,
+  scatter,
+  Sparkles,
+  Table,
+  Tray,
+} from './shared.jsx'
 import { StrapBand, ToolAction } from './tools.jsx'
 
-const DANGER = '#ff3b1f'
 const SUCCESS = '#2fc59f'
 const FACE_FRONT = [Math.PI / 2, 0, 0]
 const DISH = [3.05, 0.16, 2.05]
 const OUTLET = [-2.75, 0.2, -1.55]
-const { parts } = BENCH_JOBS.pc
-
-const range = (count) => Array.from({ length: count }, (_, i) => i)
-// Repeatable "random" numbers from 0 to 1, so the dust looks the same on every run
-const noise = (i) => (Math.sin(i * 91.7) * 43758.5453) % 1
-const spread = (i) => Math.abs(noise(i))
-
-function Bench() {
-  return (
-    <group>
-      <Block size={[13.2, 0.3, 5.4]} position={[-0.2, -0.16, 0.55]} color="#3b2b40" radius={0.06} />
-      {[-6.4, 6].flatMap((x) =>
-        [-1.7, 2.8].map((z) => <Block key={`${x}${z}`} size={[0.3, 2.6, 0.3]} position={[x, -1.6, z]} color="#241a28" />),
-      )}
-      {/* anti-static mat under the computer */}
-      <Block size={[5, 0.04, 3]} position={[0, 0.01, 0.35]} color="#b8326f" radius={0.015} />
-    </group>
-  )
-}
-
-function Tray() {
-  return (
-    <group position={[-4.4, 0.02, 0.65]}>
-      <Block size={[3.4, 0.06, 4.5]} color="#1d1522" radius={0.03} />
-      {[-1.72, 1.72].map((x) => (
-        <Block key={x} size={[0.08, 0.2, 4.5]} position={[x, 0.07, 0]} color="#8a2f62" radius={0.03} />
-      ))}
-      {[-2.27, 2.27].map((z) => (
-        <Block key={z} size={[3.5, 0.2, 0.08]} position={[0, 0.07, z]} color="#8a2f62" radius={0.03} />
-      ))}
-      <Label text="PARTS TRAY" width={1.9} color="#ff7cba" position={[0, 0.2, 2.34]} />
-    </group>
-  )
-}
+// Most of the dust chokes the cooler, the rest lies on the power supply
+const DUST = [...scatter(54, [-0.85, 3.5, 0.09], [1.4, 1.4, 0.18]), ...scatter(16, [-1.2, 1.36, 0.39], [1.6, 0.12, 0.18], 54)]
+const SMUDGES = [
+  [-1.1, 1.2, 0.082, 0.34],
+  [1.25, 0.55, 0.082, 0.28],
+  [-0.2, 0.2, 0.082, 0.22],
+  [0.7, -0.4, 0.082, 0.42],
+  [0.2, -1.5, 0.082, 0.3],
+]
 
 function Case({ glow }) {
   const steel = { color: '#8f9ba6', metalness: 0.45, roughness: 0.5 }
@@ -123,80 +110,8 @@ function PanelModel({ clean }) {
       ))}
       <Block size={[3.9, 0.07, 0.03]} position={[0, 1.65, 0.06]} color="#ff3d9a" />
       <Label text="OPTIPLEX" width={1.7} color="#fff2f8" position={[0.95, 1.15, 0.07]} />
-      <Grime clean={clean} />
+      <Grime smudges={SMUDGES} clean={clean} />
     </group>
-  )
-}
-
-const SMUDGES = [
-  [-1.1, 1.2, 0.34],
-  [1.25, 0.55, 0.28],
-  [-0.2, 0.2, 0.22],
-  [0.7, -0.4, 0.42],
-  [0.2, -1.5, 0.3],
-]
-
-/** Smudges on the side panel. When cleaned they fade from top to bottom, with the cloth. */
-function Grime({ clean }) {
-  const group = useRef(null)
-  const age = useRef(clean ? Infinity : 0)
-
-  useFrame((_, delta) => {
-    age.current = clean ? age.current + delta : 0
-    group.current.children.forEach((smudge, i) => {
-      const faded = Math.min(1, Math.max(0, (age.current - i * 0.25) / 0.4))
-      smudge.material.opacity = 0.42 * (1 - faded)
-    })
-  })
-
-  return (
-    <group ref={group}>
-      {SMUDGES.map(([x, y, radius]) => (
-        <mesh key={`${x}${y}`} position={[x, y, 0.082]} raycast={() => null}>
-          <circleGeometry args={[radius, 20]} />
-          <meshBasicMaterial color="#241407" transparent opacity={0.42} depthWrite={false} />
-        </mesh>
-      ))}
-    </group>
-  )
-}
-
-function PlugModel() {
-  return (
-    <group>
-      <Block size={[0.34, 0.42, 0.48]} color="#14101a" radius={0.07} />
-      <Block size={[0.05, 0.3, 0.36]} position={[-0.16, 0, 0]} color="#ff3d9a" />
-      {[-0.1, 0.1].map((z) => (
-        <Block key={z} size={[0.24, 0.07, 0.07]} position={[0.26, 0, z]} color="#d9dee2" metalness={0.7} />
-      ))}
-    </group>
-  )
-}
-
-/** The power cord, redrawn as the plug moves. */
-function LiveCable({ plug }) {
-  const mesh = useRef(null)
-  const last = useRef(new Vector3(Infinity, 0, 0))
-
-  useFrame(() => {
-    const at = plug.current?.position
-    if (!at || last.current.distanceToSquared(at) < 0.0004) return
-    last.current.copy(at)
-    const start = new Vector3(...OUTLET)
-    const end = new Vector3(at.x - 0.15, at.y, at.z)
-    const sag = start.clone().lerp(end, 0.5)
-    sag.x -= 0.35
-    sag.y = Math.max(0.12, Math.min(start.y, end.y) + 0.45)
-    const old = mesh.current.geometry
-    mesh.current.geometry = new TubeGeometry(new CatmullRomCurve3([start, sag, end]), 32, 0.08, 8)
-    old.dispose()
-  })
-
-  return (
-    <mesh ref={mesh} raycast={() => null} frustumCulled={false}>
-      <bufferGeometry />
-      <meshStandardMaterial color="#14101a" roughness={0.7} />
-    </mesh>
   )
 }
 
@@ -238,96 +153,6 @@ function Screw({ spot, index, out }) {
   )
 }
 
-/** Clumps of dust on the cooler that fly off when blown. */
-function Dust({ blown }) {
-  const group = useRef(null)
-  const progress = useRef(blown ? 1 : 0)
-
-  useFrame((_, delta) => {
-    if (blown && progress.current < 1) progress.current = Math.min(1, progress.current + delta / 1.5)
-    if (!blown) progress.current = 0
-    const p = progress.current
-    group.current.visible = p < 1
-    group.current.children.forEach((clump, i) => {
-      const { x, y, z } = clump.userData.home
-      clump.position.set(
-        x - p * (1.2 + spread(i + 3) * 2.2),
-        y + p * (spread(i + 5) - 0.35) * 2.6,
-        z + p * spread(i + 9) * 1.8,
-      )
-      clump.scale.setScalar(1 - p)
-    })
-  })
-
-  return (
-    <group ref={group}>
-      {range(70).map((i) => {
-        // Most of it chokes the cooler, the rest lies on the power supply
-        const onCooler = i < 54
-        const home = new Vector3(
-          (onCooler ? -0.85 : -1.2) + (spread(i) - 0.5) * (onCooler ? 1.4 : 1.6),
-          onCooler ? 3.5 + (spread(i + 11) - 0.5) * 1.4 : 1.3 + spread(i + 11) * 0.12,
-          (onCooler ? 0 : 0.3) + spread(i + 23) * 0.18,
-        )
-        return (
-          <mesh key={i} position={home} userData={{ home }} raycast={() => null}>
-            <dodecahedronGeometry args={[0.07 + spread(i + 31) * 0.1, 0]} />
-            <meshStandardMaterial color={i % 3 ? '#a5968a' : '#7d6f66'} roughness={1} />
-          </mesh>
-        )
-      })}
-    </group>
-  )
-}
-
-/** Scales its children in with a small bounce. */
-function PopIn({ position, children }) {
-  const group = useRef(null)
-  const age = useRef(0)
-  useFrame((_, delta) => {
-    if (age.current >= 1) return
-    age.current = Math.min(1, age.current + delta / 0.55)
-    const t = age.current - 1
-    group.current.scale.setScalar(1 + 2.7 * t ** 3 + 1.7 * t ** 2)
-  })
-  return (
-    <group ref={group} position={position} scale={0}>
-      {children}
-    </group>
-  )
-}
-
-function Sparkles() {
-  const group = useRef(null)
-  useFrame(({ clock }) => {
-    group.current.children.forEach((spark, i) => {
-      const beat = Math.max(0, Math.sin(clock.elapsedTime * 3 + i * 1.9))
-      spark.scale.setScalar(beat)
-      spark.rotation.z = clock.elapsedTime + i
-    })
-  })
-  return (
-    <group ref={group}>
-      {[
-        [-1.5, 3.9],
-        [0.4, 3.2],
-        [1.6, 4.2],
-        [-0.7, 1.9],
-        [1.2, 1.1],
-      ].map(([x, y]) => (
-        <group key={x} position={[x, y, 1.2]}>
-          {[0, Math.PI / 2].map((turn) => (
-            <mesh key={turn} rotation={[0, 0, turn]} scale={[1, 0.16, 1]} raycast={() => null}>
-              <circleGeometry args={[0.24, 4]} />
-              <meshBasicMaterial color="#ffffff" />
-            </mesh>
-          ))}
-        </group>
-      ))}
-    </group>
-  )
-}
-
 function Monitor({ running }) {
   return (
     <group position={[4.35, 0, -0.55]} rotation={[0, -0.28, 0]}>
@@ -354,39 +179,33 @@ export default function PcBench({ done, at, held, pointer, flash, action }) {
   const plug = useRef(null)
   const running = done.has('boot')
   const screwsOut = done.has('loosen') && !done.has('secure')
-  // The object under a wrong drop, and the part that was dropped, flash red
-  const glow = (id) => (flash && (flash.target === id || flash.item === id) ? DANGER : null)
-
-  const part = (id, children) => (
-    <Mover
-      pose={parts[id].poses[at[id]]}
-      held={held === id}
-      heldScale={parts[id].heldScale}
-      pointer={pointer}
-      objectRef={id === 'plug' ? plug : undefined}
-    >
-      <Glow color={glow(id)}>{children}</Glow>
-    </Mover>
-  )
+  const glow = glowFor(flash)
+  const moving = { job: BENCH_JOBS.pc, at, held, pointer, glow }
 
   return (
     <group>
-      <Bench />
-      <Glow color={glow('tray')}>
-        <Tray />
-      </Glow>
+      <Table />
+      <Tray glow={glow} />
       <Case glow={glow} />
       <Board running={running} glow={glow} />
-      <Dust blown={done.has('dust')} />
+      <Dust clumps={DUST} gone={done.has('dust')} />
 
-      {part('oldram', <RamStick faulty />)}
-      {part('newram', <RamStick />)}
-      {part('panel', <PanelModel clean={done.has('clean')} />)}
-      {part('plug', <PlugModel />)}
+      <MovingPart {...moving} id="oldram">
+        <RamStick faulty />
+      </MovingPart>
+      <MovingPart {...moving} id="newram">
+        <RamStick />
+      </MovingPart>
+      <MovingPart {...moving} id="panel">
+        <PanelModel clean={done.has('clean')} />
+      </MovingPart>
+      <MovingPart {...moving} id="plug" objectRef={plug}>
+        <PlugModel />
+      </MovingPart>
 
       {/* wall outlet and cord */}
-      <Block size={[0.75, 0.4, 0.6]} position={[OUTLET[0], 0.2, OUTLET[2]]} color="#fff2f8" radius={0.08} />
-      <LiveCable plug={plug} />
+      <Block size={[0.75, 0.4, 0.6]} position={OUTLET} color="#fff2f8" radius={0.08} />
+      <LiveCable from={OUTLET} plug={plug} />
 
       {/* screw dish */}
       <Cylinder radius={0.48} height={0.1} position={[DISH[0], 0.05, DISH[2]]} color="#26313d" metalness={0.4} />
@@ -414,7 +233,9 @@ export default function PcBench({ done, at, held, pointer, flash, action }) {
         </PopIn>
       )}
 
-      {done.has('clean') && <Sparkles />}
+      {done.has('clean') && (
+        <Sparkles spots={[[-1.5, 3.9, 1.2], [0.4, 3.2, 1.2], [1.6, 4.2, 1.2], [-0.7, 1.9, 1.2], [1.2, 1.1, 1.2]]} />
+      )}
       <Monitor running={running} />
       {running && (
         <group>
@@ -425,7 +246,7 @@ export default function PcBench({ done, at, held, pointer, flash, action }) {
         </group>
       )}
 
-      {action && <ToolAction key={action.key} tool={action.item} spots={action.spots} />}
+      {action && <ToolAction key={action.key} tool={action.item} spots={action.spots} sweep={action.sweep} />}
     </group>
   )
 }

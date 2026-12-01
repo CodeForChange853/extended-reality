@@ -66,6 +66,46 @@ export const CALL_PRESETS = {
       message: 'Open this cover only after the lamp has cooled.',
     },
   ],
+  printer: [
+    {
+      id: 'highlight',
+      title: 'Highlight toner door',
+      partId: 'toner',
+      shape: 'circle',
+      color: RED,
+      label: 'Toner',
+      message: 'Take the toner out first, then look for the jammed sheet behind it.',
+    },
+    {
+      id: 'mark',
+      title: 'Mark power switch',
+      partId: 'power',
+      shape: 'box',
+      color: CYAN,
+      label: 'Power switch',
+      message: 'Switch off here before reaching inside.',
+    },
+  ],
+  aircon: [
+    {
+      id: 'highlight',
+      title: 'Highlight power cable',
+      partId: 'power',
+      shape: 'circle',
+      color: RED,
+      label: 'Power',
+      message: 'Switch off the breaker before opening the cover.',
+    },
+    {
+      id: 'mark',
+      title: 'Mark air filter',
+      partId: 'filter',
+      shape: 'box',
+      color: CYAN,
+      label: 'Filter',
+      message: 'Slide the filter out and check it for dust.',
+    },
+  ],
 }
 
 export const APPROVE_PRESET = {

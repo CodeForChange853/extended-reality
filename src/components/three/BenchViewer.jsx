@@ -2,31 +2,36 @@ import { OrbitControls } from '@react-three/drei'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { useLayoutEffect, useState } from 'react'
 import { MathUtils, Vector3 } from 'three'
+import AirconBench from './bench/AirconBench.jsx'
 import Mover from './bench/Mover.jsx'
 import PcBench from './bench/PcBench.jsx'
+import PrinterBench from './bench/PrinterBench.jsx'
 import { ToolModel } from './bench/tools.jsx'
 
-const SCENES = { pc: PcBench }
-const TARGET = new Vector3(-0.2, 1.95, 0.3)
+const SCENES = { pc: PcBench, printer: PrinterBench, aircon: AirconBench }
 const VIEW_DIRECTION = new Vector3(0.08, 0.34, 1).normalize()
-// Half sizes of the area that must stay in view
+// The area that must stay in view: its centre height and half sizes
 const HALF_WIDTH = 6.5
-const HALF_HEIGHT = 3.65
+const TALL = { centre: 1.95, halfHeight: 3.65 }
+// The printer is low, so the camera can come closer
+const FRAMES = { pc: TALL, printer: { centre: 1.65, halfHeight: 3.15 }, aircon: TALL }
 
-function BenchCamera() {
+function BenchCamera({ frame }) {
   const camera = useThree((state) => state.camera)
   const size = useThree((state) => state.size)
+  const target = [-0.2, frame.centre, 0.3]
 
   useLayoutEffect(() => {
     const halfTan = Math.tan(MathUtils.degToRad(camera.fov) / 2)
-    const distance = Math.max(HALF_HEIGHT / halfTan, HALF_WIDTH / (halfTan * (size.width / size.height)))
-    camera.position.copy(VIEW_DIRECTION).multiplyScalar(distance).add(TARGET)
-    camera.lookAt(TARGET)
-  }, [camera, size.width, size.height])
+    const distance = Math.max(frame.halfHeight / halfTan, HALF_WIDTH / (halfTan * (size.width / size.height)))
+    const centre = new Vector3(...target)
+    camera.position.copy(VIEW_DIRECTION).multiplyScalar(distance).add(centre)
+    camera.lookAt(centre)
+  }, [camera, frame, size.width, size.height])
 
   return (
     <OrbitControls
-      target={TARGET.toArray()}
+      target={target}
       enablePan={false}
       enableZoom={false}
       minAzimuthAngle={-Math.PI * 0.2}
@@ -75,7 +80,7 @@ export default function BenchViewer({ jobId, sceneKey, anchors, layer, heldTool,
           </group>
         </Mover>
       )}
-      <BenchCamera />
+      <BenchCamera frame={FRAMES[jobId]} />
       <MarkerProjector anchors={anchors} layer={layer} />
     </Canvas>
   )

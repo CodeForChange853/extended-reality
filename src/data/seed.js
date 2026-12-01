@@ -56,6 +56,24 @@ const ASSETS = [
     status: 'under-repair',
     visual: 'projector',
   },
+  {
+    id: 'a-printer',
+    tag: 'ICT-PRN-002',
+    name: 'HP LaserJet Printer',
+    category: 'Printer',
+    location: 'Registrar’s Office',
+    status: 'needs-repair',
+    visual: 'printer',
+  },
+  {
+    id: 'a-aircon',
+    tag: 'FAC-AC-011',
+    name: 'Carrier Split-type Aircon',
+    category: 'Air conditioning',
+    location: 'Faculty Room',
+    status: 'needs-repair',
+    visual: 'aircon',
+  },
 ]
 
 const step = (id, partId, title, instruction) => ({ id, partId, title, instruction })
@@ -110,7 +128,45 @@ const MANUALS = [
       step('s5', 'ports', 'Check input and mode', 'Reconnect the video cable and turn off eco brightness mode.'),
     ],
   },
+  {
+    id: 'm-printer',
+    assetId: 'a-printer',
+    title: 'Printer jams paper',
+    icon: 'report',
+    summary: 'Clear a paper jam, replace an empty toner cartridge and confirm a clean print.',
+    safety: 'Switch off and let the fuser cool before reaching inside. Do not shake or open the toner.',
+    tools: ['Lint-free cloth', 'Air blower', 'Spare toner cartridge'],
+    steps: [
+      step('s1', 'power', 'Switch off and unplug', 'Turn the printer off and remove the power cord. Wait for the fuser to cool.'),
+      step('s2', 'cover', 'Open the cover', 'Open the cover fully so the paper path is visible.'),
+      step('s3', 'toner', 'Take out the toner', 'Pull the cartridge straight out and set it on paper, away from sunlight.'),
+      step('s4', 'tray', 'Clear the jam', 'Pull jammed paper slowly in the direction it travels. Check the tray for torn pieces.'),
+      step('s5', 'toner', 'Refit or replace toner', 'Wipe the rollers, then push the cartridge in until it clicks.'),
+      step('s6', 'ports', 'Reconnect and test', 'Reconnect power and data cables, then print a test page.'),
+    ],
+  },
+  {
+    id: 'm-aircon',
+    assetId: 'a-aircon',
+    title: 'Aircon cools poorly',
+    icon: 'reset',
+    summary: 'Restore airflow and cooling by cleaning the filter and coil and checking the drain.',
+    safety: 'Switch off at the breaker. Keep water away from electrical parts and do not bend the coil fins.',
+    tools: ['Soft brush', 'Air blower', 'Cloth', 'Mild detergent'],
+    steps: [
+      step('s1', 'power', 'Switch off power', 'Turn the unit off with the remote, then switch off its breaker or unplug it.'),
+      step('s2', 'panel', 'Lift the front cover', 'Hold both sides and lift until the cover stays open.'),
+      step('s3', 'filter', 'Wash the filter', 'Slide the filter out, brush off the dust, rinse it and let it dry fully.'),
+      step('s4', 'coil', 'Clean the coil', 'Blow dust from the cooling fins without touching them.'),
+      step('s5', 'drain', 'Check the drain', 'Confirm water flows freely and the hose is not kinked.'),
+      step('s6', 'louver', 'Test airflow', 'Restore power and confirm the louver moves and cold air flows.'),
+    ],
+  },
 ]
+
+// Raise this when equipment is added, so data saved earlier receives it (see upgradeData)
+const SEED_REVISION = 2
+const ADDED_ASSETS = ['a-printer', 'a-aircon']
 
 // [days ago, technician, asset, minutes, mistakes, fixed on first visit, note]
 const JOBS = [
@@ -174,6 +230,7 @@ export function createSeed(now = new Date()) {
 
   return structuredClone({
     version: 1,
+    seedRevision: SEED_REVISION,
     users: USERS.map((user) => ({ ...user, password: DEMO_PASSWORD })),
     assets: ASSETS,
     manuals: MANUALS,
@@ -181,5 +238,29 @@ export function createSeed(now = new Date()) {
     events,
     trainingAttempts,
     benchRuns,
+  })
+}
+
+/**
+ * Give data saved by an earlier version the equipment and manuals added since, once, so
+ * anything an administrator deletes afterwards stays deleted. Returns `data` unchanged
+ * when it is already up to date.
+ */
+export function upgradeData(data) {
+  if (data.seedRevision >= SEED_REVISION) return data
+  const assets = ASSETS.filter(
+    (asset) =>
+      ADDED_ASSETS.includes(asset.id) &&
+      !data.assets.some((item) => item.id === asset.id || item.tag === asset.tag),
+  )
+  const manuals = MANUALS.filter(
+    (manual) =>
+      assets.some((asset) => asset.id === manual.assetId) && !data.manuals.some((item) => item.id === manual.id),
+  )
+  return structuredClone({
+    ...data,
+    seedRevision: SEED_REVISION,
+    assets: [...data.assets, ...assets],
+    manuals: [...data.manuals, ...manuals],
   })
 }

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { ROLES } from '../nav.js'
 import { EQUIPMENT } from './equipment.js'
-import { createSeed } from './seed.js'
+import { createSeed, upgradeData } from './seed.js'
 
 const now = new Date('2026-11-30T12:00:00Z')
 const data = createSeed(now)
@@ -30,6 +30,45 @@ describe('seed data', () => {
       expect(log.mistakes).toBeLessThanOrEqual(log.stepsTotal)
       expect(new Date(log.createdAt).getTime()).toBeLessThan(now.getTime())
     }
+  })
+
+  describe('upgrading saved data', () => {
+    const added = ['a-printer', 'a-aircon']
+    // What a browser saved before the printer and aircon existed
+    const older = () => {
+      const { seedRevision, ...saved } = createSeed(now)
+      return {
+        ...saved,
+        assets: saved.assets.filter((asset) => !added.includes(asset.id)),
+        manuals: saved.manuals.filter((manual) => !added.includes(manual.assetId)),
+      }
+    }
+
+    it('adds the new equipment and manuals and keeps everything else', () => {
+      const saved = older()
+      saved.assets[0].name = 'Renamed by the administrator'
+      const upgraded = upgradeData(saved)
+      expect(upgraded.assets.map((asset) => asset.id)).toEqual(data.assets.map((asset) => asset.id))
+      expect(upgraded.manuals).toHaveLength(data.manuals.length)
+      expect(upgraded.assets[0].name).toBe('Renamed by the administrator')
+      expect(upgraded.jobLogs).toEqual(saved.jobLogs)
+    })
+
+    it('happens once, so later deletions stay deleted', () => {
+      expect(upgradeData(data)).toBe(data)
+      const upgraded = upgradeData(older())
+      const trimmed = { ...upgraded, manuals: upgraded.manuals.filter((manual) => manual.id !== 'm-aircon') }
+      expect(upgradeData(trimmed)).toBe(trimmed)
+    })
+
+    it('never reuses an asset tag that is already taken', () => {
+      const saved = older()
+      saved.assets.push({ ...saved.assets[0], id: 'a-own', tag: 'ICT-PRN-002' })
+      const upgraded = upgradeData(saved)
+      expect(upgraded.assets.filter((asset) => asset.tag === 'ICT-PRN-002')).toHaveLength(1)
+      expect(upgraded.manuals.some((manual) => manual.id === 'm-printer')).toBe(false)
+      expect(upgraded.manuals.some((manual) => manual.id === 'm-aircon')).toBe(true)
+    })
   })
 
   it('returns an independent copy each time', () => {

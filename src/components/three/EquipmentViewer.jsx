@@ -4,12 +4,20 @@ import { useEffect, useImperativeHandle, useRef, useState } from 'react'
 import { MathUtils, Plane, Vector2, Vector3 } from 'three'
 import { EQUIPMENT } from '../../data/equipment.js'
 import CameraRig from './CameraRig.jsx'
+import AirconModel from './models/AirconModel.jsx'
 import MotherboardModel from './models/MotherboardModel.jsx'
+import PrinterModel from './models/PrinterModel.jsx'
 import ProjectorModel from './models/ProjectorModel.jsx'
 import RouterModel from './models/RouterModel.jsx'
 import { Ghost } from './primitives.jsx'
 
-const MODELS = { motherboard: MotherboardModel, router: RouterModel, projector: ProjectorModel }
+const MODELS = {
+  motherboard: MotherboardModel,
+  router: RouterModel,
+  projector: ProjectorModel,
+  printer: PrinterModel,
+  aircon: AirconModel,
+}
 
 const point = new Vector3()
 const toCamera = new Vector3()

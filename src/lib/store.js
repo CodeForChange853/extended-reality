@@ -3,7 +3,7 @@
  * changes made in other tabs arrive through the "storage" event.
  */
 import { useSyncExternalStore } from 'react'
-import { createSeed } from '../data/seed.js'
+import { createSeed, upgradeData } from '../data/seed.js'
 
 export const STORAGE_KEY = 'xrfa:data'
 const SCHEMA_VERSION = 1
@@ -30,7 +30,11 @@ function persist(data) {
 function load() {
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY))
-    if (saved?.version === SCHEMA_VERSION) return saved
+    if (saved?.version === SCHEMA_VERSION) {
+      const current = upgradeData(saved)
+      if (current !== saved) persist(current)
+      return current
+    }
   } catch {
     // Missing or unreadable data falls through to a fresh seed
   }

@@ -30,6 +30,7 @@ const PATHS = {
   strap: 'M12 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM12 18c0 9 11 1 12 10M21 28h6',
   blower: 'M9 13h9v15H9zM11 13V8h5v5M16 8h5M24 6l3-2M24 9h4M24 12l3 2',
   cloth: 'M5 8c4-3 7 2 11 0s7-3 11 0v17c-4-3-7-2-11 0s-7 3-11 0zM11 14l4 4M17 13l5 5',
+  brush: 'M28 4 18 14M15 12l5 5-3 3-5-5zM12 15l-7 6M14.500 17.500l-6 7M17 20l-5 8',
 }
 
 export default function Icon({ name, className = 'size-6', strokeWidth = 2.2 }) {

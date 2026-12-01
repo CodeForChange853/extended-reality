@@ -37,6 +37,19 @@ function Cloth() {
   )
 }
 
+/** Bristles point down the y axis. */
+function Brush() {
+  return (
+    <group>
+      <Block size={[0.18, 0.75, 0.14]} position={[0, 0.62, 0]} color="#ff3d9a" radius={0.06} />
+      <Block size={[0.85, 0.22, 0.28]} position={[0, 0.18, 0]} color="#1b1320" radius={0.06} />
+      {range(9).map((i) => (
+        <Block key={i} size={[0.05, 0.28, 0.22]} position={[-0.36 + i * 0.09, -0.05, 0]} color="#fdd27f" />
+      ))}
+    </group>
+  )
+}
+
 export function StrapBand({ color = '#5b9df0' }) {
   return (
     <group>
@@ -53,6 +66,7 @@ export function ToolModel({ id }) {
   if (id === 'screwdriver') return <Screwdriver />
   if (id === 'blower') return <Blower />
   if (id === 'cloth') return <Cloth />
+  if (id === 'brush') return <Brush />
   return <StrapBand />
 }
 
@@ -91,13 +105,13 @@ function DriveScrews({ spots }) {
   )
 }
 
-function Puffs() {
+function Puffs({ spot: [x, y, z] }) {
   const puffs = useRef(null)
   return (
     <Timed
       seconds={1.5}
       update={(t, group) => {
-        group.position.set(0.75 + Math.sin(t * 38) * 0.04, 3.85, 1.35)
+        group.position.set(x + 1.6 + Math.sin(t * 38) * 0.04, y + 0.35, z + 1.45)
         puffs.current.children.forEach((puff, i) => {
           const life = (t * 2.4 + i / 10) % 1
           puff.position.set(-0.75 - life * 1.6, 0.62 - life * 0.5 + Math.sin(i * 7) * life * 0.5, -life * 0.9)
@@ -121,27 +135,67 @@ function Puffs() {
   )
 }
 
-function Wipe() {
+/** Wipes side to side while working down over an area `width` either side and `height` tall. */
+function Wipe({ spot: [x, y, z], sweep: [width, height] }) {
+  const seconds = 1.5
   return (
     <Timed
-      seconds={1.5}
+      seconds={seconds}
       update={(t, group) => {
-        group.position.set(Math.sin(t * 11) * 1.45, 3.9 - t * 2.1, 1.32)
+        group.position.set(x + Math.sin(t * 11) * width, y + height * (0.75 - t / seconds), z + 0.2)
         group.rotation.z = Math.cos(t * 11) * 0.3
       }}
     >
-      <group scale={1.35}>
+      <group scale={height > 1 ? 1.35 : 0.9}>
         <Cloth />
       </group>
     </Timed>
   )
 }
 
+/** Quick short strokes, with crumbs flying off. */
+function Scrub({ spot: [x, y, z], sweep: [width] }) {
+  const brush = useRef(null)
+  const crumbs = useRef(null)
+  return (
+    <Timed
+      seconds={1.6}
+      update={(t, group) => {
+        group.position.set(x, y, z)
+        brush.current.position.set(Math.sin(t * 19) * width, 0.42 + Math.abs(Math.sin(t * 38)) * 0.07, 0.35)
+        brush.current.rotation.z = Math.sin(t * 19) * 0.25
+        crumbs.current.children.forEach((crumb, i) => {
+          const life = (t * 2 + i / 14) % 1
+          crumb.position.set(
+            brush.current.position.x + (i % 2 ? 1 : -1) * life * (0.4 + (i % 5) * 0.14),
+            0.2 + Math.sin(Math.PI * life) * 0.7,
+            0.35 + life * 0.4,
+          )
+          crumb.scale.setScalar(1 - life)
+        })
+      }}
+    >
+      <group ref={brush}>
+        <Brush />
+      </group>
+      <group ref={crumbs}>
+        {range(14).map((i) => (
+          <mesh key={i} raycast={() => null}>
+            <dodecahedronGeometry args={[0.08, 0]} />
+            <meshStandardMaterial color="#a5968a" roughness={1} />
+          </mesh>
+        ))}
+      </group>
+    </Timed>
+  )
+}
+
 /** Plays the animation for a tool that has just been used on the right place. */
-export function ToolAction({ tool, spots }) {
+export function ToolAction({ tool, spots, sweep = [0.9, 0.5] }) {
   if (tool === 'screwdriver') return <DriveScrews spots={spots} />
-  if (tool === 'blower') return <Puffs />
-  if (tool === 'cloth') return <Wipe />
+  if (tool === 'blower') return <Puffs spot={spots[0]} />
+  if (tool === 'cloth') return <Wipe spot={spots[0]} sweep={sweep} />
+  if (tool === 'brush') return <Scrub spot={spots[0]} sweep={sweep} />
   // The wrist strap animates itself as it clips on
   return null
 }

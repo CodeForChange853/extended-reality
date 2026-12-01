@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { upgradeData } from '../../data/seed.js'
 import { createBackupFile, keepPhotos, listSnapshots, parseBackup, saveSnapshot } from '../../lib/backup.js'
 import { downloadFile } from '../../lib/download.js'
 import { dayKey, formatDate } from '../../lib/format.js'
@@ -52,7 +53,8 @@ export default function BackupPanel() {
 
   const restore = (restored, success) =>
     run(success, () => {
-      updateData((current) => keepPhotos(restored, current))
+      // An older backup also receives equipment added since it was made
+      updateData((current) => upgradeData(keepPhotos(restored, current)))
       setPending(null)
     })
 

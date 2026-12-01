@@ -72,7 +72,7 @@ export default function Markers({ ref, parts, zones, holding, over, flash, onPre
                 onClick={() => onZone(zone)}
                 className={`group size-11 text-white ${HANDLE} ${look} ${shown ? 'pointer-events-auto' : 'opacity-0'}`}
               >
-                {zone.press && <Icon name="power" className="size-5" />}
+                {zone.press && <Icon name={zone.icon} className="size-5" />}
                 <Name show={named}>{zone.name}</Name>
               </button>
             </Anchor>

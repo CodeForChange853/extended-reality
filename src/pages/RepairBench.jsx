@@ -107,7 +107,10 @@ export default function RepairBench() {
     const isTool = Boolean(BENCH_TOOLS[item])
     if (next.feedback.ok) {
       setFlash(null)
-      if (isTool) setAction({ key: next.step, item, spots: zonesFor(previous).find((zone) => zone.id === target).spots })
+      if (isTool) {
+        const { spots, sweep } = zonesFor(previous).find((zone) => zone.id === target)
+        setAction({ key: next.step, item, spots, sweep })
+      }
     } else {
       setFlash({ item, target, at: Date.now() })
       const slot = isTool && rack.current.querySelector(`[data-tool="${item}"]`)?.getBoundingClientRect()
@@ -332,6 +335,7 @@ export default function RepairBench() {
               <li key={item.id} className="flex items-center justify-between gap-2 py-1.5">
                 <span>
                   {formatDate(item.createdAt)}
+                  {` · ${BENCH_JOBS[item.jobId]?.equipment ?? 'Removed'}`}
                   {user.role !== 'technician' &&
                     ` · ${users.find((person) => person.id === item.userId)?.name ?? 'Removed'}`}
                   {` · ${formatDuration(item.durationSec)}`}
