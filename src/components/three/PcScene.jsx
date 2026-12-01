@@ -1,9 +1,8 @@
 import { Billboard } from '@react-three/drei'
 import { useFrame } from '@react-three/fiber'
-import { useMemo, useRef, useState } from 'react'
-import { CatmullRomCurve3, Vector3 } from 'three'
+import { useRef, useState } from 'react'
 import { TRAINING_PARTS } from '../../data/training.js'
-import { Block, Cylinder, Label, Part } from './primitives.jsx'
+import { Block, Cable, Cylinder, Fan, Label, Part } from './primitives.jsx'
 
 const FACE_FRONT = [Math.PI / 2, 0, 0]
 const ACCENT = '#ff3d9a'
@@ -11,41 +10,6 @@ const SUCCESS = '#2fc59f'
 const DANGER = '#ff3b1f'
 
 const range = (count) => Array.from({ length: count }, (_, i) => i)
-
-function Cable({ points, color, radius = 0.07 }) {
-  const curve = useMemo(
-    () => new CatmullRomCurve3(points.map((point) => new Vector3(...point))),
-    [JSON.stringify(points)],
-  )
-  return (
-    <mesh>
-      <tubeGeometry args={[curve, 40, radius, 10]} />
-      <meshStandardMaterial color={color} roughness={0.7} />
-    </mesh>
-  )
-}
-
-/** A fan that spins once the computer is running. */
-function Fan({ position, radius, running }) {
-  const blades = useRef(null)
-  useFrame((_, delta) => {
-    if (running) blades.current.rotation.z -= delta * 14
-  })
-
-  return (
-    <group position={position}>
-      <Cylinder radius={radius} height={0.12} rotation={FACE_FRONT} color="#1b2c44" />
-      <group ref={blades} position={[0, 0, 0.1]}>
-        {range(6).map((i) => (
-          <group key={i} rotation={[0, 0, (i * Math.PI) / 3]}>
-            <Block size={[radius * 0.28, radius * 0.7, 0.04]} position={[0, radius * 0.45, 0]} rotation={[0, 0.5, 0.3]} color="#d9dee2" />
-          </group>
-        ))}
-        <Cylinder radius={radius * 0.2} height={0.1} rotation={FACE_FRONT} color={ACCENT} />
-      </group>
-    </group>
-  )
-}
 
 /** Glowing marker on a part. It never reveals which part comes next. */
 function Hotspot({ id, done, flash, hovered, onPick, onHover }) {

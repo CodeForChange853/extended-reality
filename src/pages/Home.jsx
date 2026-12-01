@@ -11,7 +11,11 @@ import { ASSET_STATUS } from '../data/labels.js'
 import { useStatus } from '../hooks/useStatus.js'
 import { useData } from '../lib/store.js'
 
-const VR_CARD = { id: 'vr', title: 'VR practice', subtitle: 'PC tower workbench', icon: 'goggles' }
+// Cards that open a practice page instead of selecting a manual
+const PRACTICE = [
+  { id: 'bench', title: 'Repair Bench', subtitle: 'Drag-and-drop repair', icon: 'wrench', path: '/repair-bench' },
+  { id: 'vr', title: 'VR practice', subtitle: 'PC tower workbench', icon: 'goggles', path: '/vr-training' },
+]
 
 export default function Home() {
   const { user } = useOutletContext()
@@ -50,11 +54,12 @@ export default function Home() {
       icon: item.icon,
       done: jobLogs.some((log) => log.userId === user.id && log.manualId === item.id),
     })),
-    VR_CARD,
+    ...PRACTICE,
   ]
 
   const selectCard = (id) => {
-    if (id === VR_CARD.id) navigate('/vr-training')
+    const practice = PRACTICE.find((item) => item.id === id)
+    if (practice) navigate(practice.path)
     else setSelection({ manualId: id, step: 0 })
   }
 

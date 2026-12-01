@@ -13,9 +13,10 @@ The prototype is frontend only. Data stays in the browser.
 | AR Guide | Step-by-step overlay on the camera or a 3D sample | yes | yes | yes |
 | Expert Call | Simulated supervisor call with on-screen markers and drawing | yes | yes | no |
 | VR Lab | Scored practice on a 3D PC, with split-screen and WebXR entry | yes | yes | yes |
+| Repair Bench | Drag tools and parts onto a 3D computer, with animations and a star score | yes | yes | yes |
 | Task Log | Job timer, photo with privacy consent, job history | own jobs | all jobs | all jobs |
 | Dashboard | Task accuracy, completion time, first-visit fix rate | no | yes | yes |
-| Reports | Filters, CSV export, printing, usage counts | no | yes | yes |
+| Reports | Filters, CSV export, printing, repair scores, usage counts | no | yes | yes |
 | Assets | Equipment and manual editing, backup and restore | no | no | yes |
 
 The app also keeps working on weak Wi-Fi: after the first visit, the built version is
@@ -76,6 +77,6 @@ Headset use has not been tested on physical hardware.
 |---|---|
 | `src/pages` | One component per page |
 | `src/components` | Shared interface parts; `three` holds the 3D scenes |
-| `src/data` | Starting data, equipment parts, call presets, training steps |
+| `src/data` | Starting data, equipment parts, call presets, training steps, repair jobs |
 | `src/lib` | Storage, sign-in, job records, figures, CSV, backup, offline status |
 | `src/hooks` | Camera, status card, VR support |

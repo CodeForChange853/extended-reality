@@ -1,9 +1,11 @@
 import { useState } from 'react'
+import BenchTable from '../components/BenchTable.jsx'
 import JobTable from '../components/JobTable.jsx'
 import StatTile from '../components/StatTile.jsx'
 import Button from '../components/ui/Button.jsx'
 import Card from '../components/ui/Card.jsx'
 import Field, { INPUT } from '../components/ui/Field.jsx'
+import { BENCH_JOBS } from '../data/bench.js'
 import { toCsv } from '../lib/csv.js'
 import { downloadFile } from '../lib/download.js'
 import { dayKey, formatDate, formatDuration, formatPercent } from '../lib/format.js'
@@ -34,9 +36,16 @@ export default function Reports() {
   const logs = data.jobLogs
     .filter((log) => (!assetId || log.assetId === assetId) && (!userId || log.userId === userId))
     .toSorted((a, b) => b.createdAt.localeCompare(a.createdAt))
+  const benchRuns = (data.benchRuns ?? [])
+    .filter(
+      (run) => (!assetId || BENCH_JOBS[run.jobId]?.assetId === assetId) && (!userId || run.userId === userId),
+    )
+    .toSorted((a, b) => b.createdAt.localeCompare(a.createdAt))
   const figures = summarize(logs)
   const usage = usageCounts(data)
-  const technicians = data.users.filter((user) => data.jobLogs.some((log) => log.userId === user.id))
+  const technicians = data.users.filter((user) =>
+    [...data.jobLogs, ...(data.benchRuns ?? [])].some((record) => record.userId === user.id),
+  )
 
   const exportCsv = () => {
     // The byte order mark makes Excel read accented names correctly
@@ -95,8 +104,12 @@ export default function Reports() {
         <JobTable logs={logs} data={data} emptyText="No jobs match these filters." />
       </Card>
 
+      <Card title="Repair Bench results">
+        <BenchTable runs={benchRuns} users={data.users} emptyText="No repairs match these filters." />
+      </Card>
+
       <Card title="System usage (all records)">
-        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4 print:grid-cols-4">
+        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-5 print:grid-cols-5">
           <StatTile label="Guides opened" value={usage.guidesOpened} />
           <StatTile label="Guides completed" value={usage.guidesCompleted} />
           <StatTile label="Expert calls" value={usage.expertCalls} />
@@ -104,6 +117,11 @@ export default function Reports() {
             label="VR attempts"
             value={usage.vrAttempts}
             detail={`Average score ${formatPercent(usage.vrAccuracy)}`}
+          />
+          <StatTile
+            label="Bench repairs"
+            value={usage.benchRuns}
+            detail={`Average score ${formatPercent(usage.benchAccuracy)}`}
           />
         </div>
       </Card>

@@ -14,6 +14,7 @@ export const NAV_ITEMS = [
   { path: '/ar-guide', label: 'AR Guide', icon: 'ar', roles: EVERYONE },
   { path: '/expert-call', label: 'Expert', icon: 'headset', roles: ['technician', 'supervisor'] },
   { path: '/vr-training', label: 'VR Lab', icon: 'goggles', roles: EVERYONE },
+  { path: '/repair-bench', label: 'Bench', icon: 'wrench', roles: EVERYONE },
   { path: '/task-log', label: 'Task Log', icon: 'clipboard', roles: EVERYONE },
   { path: '/dashboard', label: 'Dashboard', icon: 'chart', roles: OVERSIGHT },
   { path: '/assets', label: 'Assets', icon: 'box', roles: ['admin'] },

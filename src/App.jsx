@@ -11,6 +11,7 @@ import ExpertCall from './pages/ExpertCall.jsx'
 import Home from './pages/Home.jsx'
 import Login from './pages/Login.jsx'
 import Manuals from './pages/Manuals.jsx'
+import RepairBench from './pages/RepairBench.jsx'
 import Reports from './pages/Reports.jsx'
 import TaskLog from './pages/TaskLog.jsx'
 import VrTraining from './pages/VrTraining.jsx'
@@ -21,6 +22,7 @@ const PAGES = {
   '/ar-guide': ArGuide,
   '/expert-call': ExpertCall,
   '/vr-training': VrTraining,
+  '/repair-bench': RepairBench,
   '/task-log': TaskLog,
   '/dashboard': Dashboard,
   '/assets': Assets,

@@ -1,7 +1,7 @@
 import { RoundedBox } from '@react-three/drei'
 import { useFrame } from '@react-three/fiber'
 import { createContext, useContext, useEffect, useMemo, useRef } from 'react'
-import { CanvasTexture, SRGBColorSpace } from 'three'
+import { CanvasTexture, CatmullRomCurve3, SRGBColorSpace, Vector3 } from 'three'
 
 // Colour the surfaces inside a <Part> pulse with while that part is active
 const Highlight = createContext(null)
@@ -10,6 +10,11 @@ export const Ghost = createContext(null)
 
 const setCursor = (cursor) => {
   document.body.style.cursor = cursor
+}
+
+/** Makes the meshes inside pulse with `color`, or leaves them alone when it is null. */
+export function Glow({ color = null, children }) {
+  return <Highlight.Provider value={color}>{children}</Highlight.Provider>
 }
 
 /** A selectable piece of a model. Its meshes glow while it is the active part. */
@@ -91,6 +96,42 @@ export function Cylinder({ radius, height, color, metalness, roughness, segments
       <cylinderGeometry args={[radius, radius, height, segments]} />
       <Surface color={color} metalness={metalness} roughness={roughness} />
     </mesh>
+  )
+}
+
+export function Cable({ points, color, radius = 0.07 }) {
+  const curve = useMemo(
+    () => new CatmullRomCurve3(points.map((point) => new Vector3(...point))),
+    [JSON.stringify(points)],
+  )
+  return (
+    <mesh raycast={() => null}>
+      <tubeGeometry args={[curve, 40, radius, 10]} />
+      <meshStandardMaterial color={color} roughness={0.7} />
+    </mesh>
+  )
+}
+
+/** A fan that spins once the computer is running. */
+export function Fan({ position, radius, running, hub = '#ff3d9a' }) {
+  const blades = useRef(null)
+  useFrame((_, delta) => {
+    if (running) blades.current.rotation.z -= delta * 14
+  })
+  const facing = [Math.PI / 2, 0, 0]
+
+  return (
+    <group position={position}>
+      <Cylinder radius={radius} height={0.12} rotation={facing} color="#1b2c44" />
+      <group ref={blades} position={[0, 0, 0.1]}>
+        {Array.from({ length: 6 }, (_, i) => (
+          <group key={i} rotation={[0, 0, (i * Math.PI) / 3]}>
+            <Block size={[radius * 0.28, radius * 0.7, 0.04]} position={[0, radius * 0.45, 0]} rotation={[0, 0.5, 0.3]} color="#d9dee2" />
+          </group>
+        ))}
+        <Cylinder radius={radius * 0.2} height={0.1} rotation={facing} color={hub} />
+      </group>
+    </group>
   )
 }
 

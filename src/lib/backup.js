@@ -71,7 +71,10 @@ function isValidData(data) {
         (log.photo === null || String(log.photo).startsWith('data:image/')),
     ) &&
     isList(data.events, (event) => isText(event.type)) &&
-    isList(data.trainingAttempts, (attempt) => isCount(attempt.correct) && isCount(attempt.wrong))
+    isList(data.trainingAttempts, (attempt) => isCount(attempt.correct) && isCount(attempt.wrong)) &&
+    // Absent in backups made before the Repair Bench existed
+    (data.benchRuns === undefined ||
+      isList(data.benchRuns, (run) => isText(run.jobId) && isText(run.createdAt) && isCount(run.correct) && isCount(run.wrong)))
   )
 }
 

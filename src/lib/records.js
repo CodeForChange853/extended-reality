@@ -3,7 +3,9 @@
  * next data, or throws a RecordError with a message that can be shown to the user.
  * Use with store.updateData.
  */
+import { BENCH_JOBS } from '../data/bench.js'
 import { EQUIPMENT } from '../data/equipment.js'
+import { starsFor } from './bench.js'
 
 export class RecordError extends Error {
   constructor(message) {
@@ -104,6 +106,24 @@ export function saveTrainingAttempt(data, userId, { correct, wrong, durationSec 
     durationSec: Math.max(0, Math.round(durationSec) || 0),
   }
   return { ...data, trainingAttempts: [...data.trainingAttempts, attempt] }
+}
+
+export function saveBenchRun(data, userId, { jobId, correct, wrong, durationSec }, now = new Date()) {
+  const counts = [correct, wrong]
+  require_(BENCH_JOBS[jobId], 'That repair job no longer exists.')
+  require_(counts.every((n) => Number.isInteger(n) && n >= 0) && correct + wrong > 0, 'That score is not valid.')
+  const run = {
+    id: newId('bench'),
+    userId,
+    jobId,
+    createdAt: now.toISOString(),
+    correct,
+    wrong,
+    stars: starsFor(wrong),
+    durationSec: Math.max(0, Math.round(durationSec) || 0),
+  }
+  // Data saved before the Repair Bench existed has no list yet
+  return { ...data, benchRuns: [...(data.benchRuns ?? []), run] }
 }
 
 /* ---------- assets ---------- */

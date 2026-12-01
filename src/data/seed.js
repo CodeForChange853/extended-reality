@@ -168,6 +168,10 @@ export function createSeed(now = new Date()) {
     { id: 'vr-2', userId: 'u-tech-2', createdAt: daysAgo(9, 15), correct: 5, wrong: 3 },
   ]
 
+  const benchRuns = [
+    { id: 'bench-1', userId: 'u-tech-2', jobId: 'pc', createdAt: daysAgo(3, 10), correct: 12, wrong: 2, stars: 2, durationSec: 148 },
+  ]
+
   return structuredClone({
     version: 1,
     users: USERS.map((user) => ({ ...user, password: DEMO_PASSWORD })),
@@ -176,5 +180,6 @@ export function createSeed(now = new Date()) {
     jobLogs,
     events,
     trainingAttempts,
+    benchRuns,
   })
 }

@@ -11,6 +11,7 @@ describe('role access', () => {
       '/ar-guide',
       '/expert-call',
       '/vr-training',
+      '/repair-bench',
       '/task-log',
     ])
   })

@@ -26,16 +26,23 @@ export function summarize(logs) {
   }
 }
 
-export function usageCounts({ events, trainingAttempts }) {
+/** Correct picks as a share of all picks across practice runs. */
+function pickAccuracy(runs) {
+  const correct = sum(runs, (run) => run.correct)
+  const picks = correct + sum(runs, (run) => run.wrong)
+  return picks ? correct / picks : null
+}
+
+export function usageCounts({ events, trainingAttempts, benchRuns = [] }) {
   const count = (type) => events.filter((event) => event.type === type).length
-  const correct = sum(trainingAttempts, (attempt) => attempt.correct)
-  const clicks = correct + sum(trainingAttempts, (attempt) => attempt.wrong)
 
   return {
     guidesOpened: count('guide_opened'),
     guidesCompleted: count('guide_completed'),
     expertCalls: count('call_started'),
     vrAttempts: trainingAttempts.length,
-    vrAccuracy: clicks ? correct / clicks : null,
+    vrAccuracy: pickAccuracy(trainingAttempts),
+    benchRuns: benchRuns.length,
+    benchAccuracy: pickAccuracy(benchRuns),
   }
 }

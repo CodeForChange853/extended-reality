@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { useOutletContext } from 'react-router-dom'
+import { RunClock, Score } from '../components/RunStats.jsx'
 import StepList from '../components/StepList.jsx'
 import Button from '../components/ui/Button.jsx'
 import Card from '../components/ui/Card.jsx'
@@ -7,35 +8,13 @@ import { hasWebGL, Notice, ViewerBoundary } from '../components/viewerSupport.js
 import { TRAINING_PARTS, TRAINING_STEPS } from '../data/training.js'
 import { useStatus } from '../hooks/useStatus.js'
 import { useVrSupport } from '../hooks/useVrSupport.js'
-import { formatClock, formatDate, formatDuration, formatPercent } from '../lib/format.js'
+import { formatDate, formatDuration, formatPercent } from '../lib/format.js'
 import { saveTrainingAttempt } from '../lib/records.js'
 import { updateData, useData } from '../lib/store.js'
 import { isComplete, newRun, pickPart, runAccuracy } from '../lib/training.js'
 
 const WorkbenchViewer = lazy(() => import('../components/three/WorkbenchViewer.jsx'))
 const FLASH_MS = 900
-
-function RunClock({ startedAt, finishedAt }) {
-  const [now, setNow] = useState(() => Date.now())
-
-  useEffect(() => {
-    if (!startedAt || finishedAt) return undefined
-    setNow(Date.now())
-    const timer = setInterval(() => setNow(Date.now()), 500)
-    return () => clearInterval(timer)
-  }, [startedAt, finishedAt])
-
-  return formatClock(startedAt ? ((finishedAt ?? now) - startedAt) / 1000 : 0)
-}
-
-function Score({ label, value, tone = 'text-strong' }) {
-  return (
-    <div className="surface min-w-20 !rounded-xl px-3 py-1.5 text-center">
-      <p className="font-cond text-[11px] font-semibold tracking-wider text-muted uppercase">{label}</p>
-      <p className={`font-mono text-lg leading-tight ${tone}`}>{value}</p>
-    </div>
-  )
-}
 
 function boardFor(run) {
   const score = `Accuracy ${formatPercent(runAccuracy(run))}  Mistakes ${run.wrong}`

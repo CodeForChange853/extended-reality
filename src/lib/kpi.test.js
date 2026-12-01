@@ -31,6 +31,7 @@ describe('key figures', () => {
     const usage = usageCounts({
       events: [{ type: 'guide_opened' }, { type: 'guide_opened' }, { type: 'call_started' }],
       trainingAttempts: [{ correct: 3, wrong: 1 }],
+      benchRuns: [{ correct: 12, wrong: 3 }],
     })
     expect(usage).toEqual({
       guidesOpened: 2,
@@ -38,7 +39,14 @@ describe('key figures', () => {
       expertCalls: 1,
       vrAttempts: 1,
       vrAccuracy: 0.75,
+      benchRuns: 1,
+      benchAccuracy: 0.8,
     })
+  })
+
+  it('counts no bench runs for data saved before the bench existed', () => {
+    const usage = usageCounts({ events: [], trainingAttempts: [] })
+    expect(usage).toMatchObject({ benchRuns: 0, benchAccuracy: null })
   })
 })
 
