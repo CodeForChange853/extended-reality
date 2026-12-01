@@ -3,7 +3,8 @@ import { useState } from 'react'
 import { starsFor } from '../../lib/bench.js'
 import Button from '../ui/Button.jsx'
 
-const COLORS = ['#ff3d9a', '#ff7cba', '#ffffff', '#ffd9ea', '#cf0f70']
+// The text colours are near white when dark and near black when light, so they show on both
+const COLORS = ['#ff3d9a', '#ff7cba', 'var(--color-strong)', 'var(--color-strong-2)', '#cf0f70']
 const STAR = 'M16 3.5l3.8 7.9 8.7 1.2-6.3 6 1.5 8.6L16 23.1l-7.7 4.1 1.5-8.6-6.3-6 8.7-1.2z'
 
 function Confetti() {

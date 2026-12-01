@@ -308,7 +308,7 @@ export default function RepairBench() {
               onClick={() => toggle(id)}
               className={`flex h-14 min-w-0 touch-none flex-col items-center justify-center gap-0.5 rounded-xl border-[1.5px] font-cond text-xs leading-none font-semibold tracking-wide uppercase transition !cursor-grab ${
                 selected === id
-                  ? 'border-accent bg-accent-soft text-white shadow-lift'
+                  ? 'border-accent bg-accent-soft text-strong shadow-lift'
                   : 'border-line bg-field text-strong-2 hover:-translate-y-0.5 hover:border-accent'
               } ${drag?.item === id ? 'opacity-40' : ''} ${flash?.item === id ? 'animate-shake !border-danger' : ''}`}
             >

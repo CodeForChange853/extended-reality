@@ -22,6 +22,9 @@ The prototype is frontend only. Data stays in the browser.
 The app also keeps working on weak Wi-Fi: after the first visit, the built version is
 cached for offline use.
 
+The sun or moon button, in the header and on the sign-in page, switches between the dark
+theme (the default) and a light one. The browser remembers the choice.
+
 ## Run it
 
 Requires Node 22.12 or newer.
@@ -78,5 +81,5 @@ Headset use has not been tested on physical hardware.
 | `src/pages` | One component per page |
 | `src/components` | Shared interface parts; `three` holds the 3D scenes |
 | `src/data` | Starting data, equipment parts, call presets, training steps, repair jobs |
-| `src/lib` | Storage, sign-in, job records, figures, CSV, backup, offline status |
+| `src/lib` | Storage, sign-in, job records, figures, CSV, backup, offline status, theme |
 | `src/hooks` | Camera, status card, VR support |

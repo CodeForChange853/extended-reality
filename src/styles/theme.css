@@ -1,7 +1,8 @@
 @import 'tailwindcss';
 
 @theme {
-  /* Black and pink stage theme. "strong" is the high-contrast text colour. */
+  /* Black and pink stage theme (dark, the default). "strong" is the high-contrast
+     text colour. The light theme overrides these further down. */
   --color-bg: #0d0a0f;
   --color-bg-deep: #231a28;
   --color-card: #17111b;
@@ -159,9 +160,70 @@
   }
 }
 
-/* Paper stays white: pale text on a dark theme would not print legibly */
+/* Line art behind the app, drawn by Scenery.jsx */
+:root {
+  --art-hill: #4f2a44;
+  --art-line: #8a2f62;
+  --art-peak: #b5578a;
+  --art-pole: #a0466f;
+  --art-build: #7a5a76;
+  --art-dot: #4a3550;
+  --art-sun: #f7a8cc;
+}
+
+/* Blush: the light theme, set on <html> by lib/theme.js */
+:root[data-theme='light'] {
+  color-scheme: light;
+  --color-bg: #fdeef4;
+  --color-bg-deep: #fbe2ec;
+  --color-card: #fffafc;
+  --color-panel: #fffafcb3;
+  --color-field: #fffafc;
+  --color-line: #f4d5e2;
+  --color-line-strong: #dca6bf;
+  --color-line-soft: #f7e2eb;
+  --color-strong: #150e14;
+  --color-strong-2: #3a2a35;
+  --color-ink: #4d3f49;
+  --color-muted: #75646f;
+  --color-faint: #947f8d;
+  --color-accent: #e8177c;
+  --color-accent-deep: #c00d66;
+  --color-accent-soft: #fedcea;
+  --color-accent-ink: #9c0a53;
+  --color-success: #12805f;
+  --color-success-soft: #d9f1ea;
+  --color-success-ink: #0f5847;
+  --color-danger: #c93a22;
+  --color-danger-soft: #fbe0db;
+  --color-danger-ink: #8f2315;
+  --color-info: #2c5f9e;
+  --color-track: #f2d7e3;
+  --shadow-card: 0 10px 26px -18px #8a2f6252;
+  --shadow-lift: 0 14px 28px -16px #e8177c66;
+  --art-hill: #e3c3d2;
+  --art-line: #d893b4;
+  --art-peak: #cf7fa6;
+  --art-pole: #c06c94;
+  --art-build: #c3a4b8;
+  --art-dot: #e8c6d6;
+}
+
+/* The navigation rail stays black in the light theme, with a white active item */
+:root[data-theme='light'] .nav-rail {
+  --color-bg: #120d12;
+  --color-card: #2c2130;
+  --color-line-soft: #120d12;
+  --color-strong-2: #fff2f8;
+  --color-accent-soft: #fffafc;
+  --color-accent-deep: #d00f6e;
+}
+
+/* Paper stays white: pale text on a dark theme would not print legibly. The second
+   selector outranks the light theme above. */
 @media print {
-  :root {
+  :root,
+  :root[data-theme] {
     color-scheme: light;
     --color-bg: #ffffff;
     --color-bg-deep: #f2eef1;
