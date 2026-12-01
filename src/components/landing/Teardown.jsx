@@ -1,4 +1,4 @@
-import { lazy, Suspense, useRef, useState } from 'react'
+import { Fragment, lazy, Suspense, useRef, useState } from 'react'
 import { useReducedMotion } from '../../hooks/useReducedMotion.js'
 import { useScrollProgress } from '../../hooks/useScrollProgress.js'
 import { BEATS, panelAt } from '../../lib/teardown.js'
@@ -18,16 +18,29 @@ const PARTS = {
 
 const MODEL_LABEL = 'Simplified 3D motherboard that comes apart into its parts'
 
+const HEADLINE = 'See inside before you open it'.split(' ')
+
 function Hero({ onEnter, children }) {
   return (
     <div className="flex flex-col items-start gap-4 lg:gap-5">
-      <h1 className="lp-title">See inside before you open it</h1>
-      <p className="lp-lead lp-hero-lead">
+      {/* Each word rises into place on arrival */}
+      <h1 className="lp-title">
+        {HEADLINE.map((word, i) => (
+          <Fragment key={word}>
+            <span className="lp-word" style={{ '--i': i }}>
+              {word}
+            </span>{' '}
+          </Fragment>
+        ))}
+      </h1>
+      <p className="lp-lead lp-hero-lead lp-after">
         XR FieldAssist is a browser prototype for facilities and ICT field work, with 3D repair
         guides, hands-on practice and job records.
       </p>
-      <RoleButtons onEnter={onEnter} />
-      {children}
+      <div className="lp-after flex flex-col items-start gap-4 lg:gap-5">
+        <RoleButtons onEnter={onEnter} />
+        {children}
+      </div>
     </div>
   )
 }
@@ -195,7 +208,7 @@ function Unpinned({ onEnter, show3d }) {
           </ul>
         </div>
         {show3d ? (
-          <div className="relative h-[60svh] min-h-80" role="img" aria-label={MODEL_LABEL}>
+          <div className="lp-soft relative h-[60svh] min-h-80" role="img" aria-label={MODEL_LABEL}>
             <Stage still activeId={part} />
           </div>
         ) : (

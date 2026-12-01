@@ -9,6 +9,7 @@ import {
   poseAt,
   sectionProgress,
   shareFor,
+  snapAt,
 } from './teardown.js'
 
 const steps = Array.from({ length: 1001 }, (_, i) => i / 1000)
@@ -67,6 +68,12 @@ describe('front page teardown', () => {
     expect(shareFor(0.3, 0)).toBeGreaterThan(shareFor(0.3, 1))
     expect(layerOrder(BEATS[0].id, [0, 0, 0])).toBe(0)
     expect(layerOrder(undefined, [0, 2.4, 0])).toBeLessThan(layerOrder(undefined, [0, 0.6, 0]))
+  })
+
+  it('rings and dips only as the board snaps shut', () => {
+    for (const p of [0, 0.5, 0.9, 1]) expect(snapAt(p)).toEqual({ ring: 0, dip: 0 })
+    expect(snapAt(0.93).ring).toBeGreaterThan(0)
+    expect(snapAt(0.93).dip).toBeLessThan(0)
   })
 
   it('measures the scroll through a pinned section', () => {

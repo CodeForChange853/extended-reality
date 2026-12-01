@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { flushSync } from 'react-dom'
 import { Link, useNavigate } from 'react-router-dom'
 import BenchBand from '../components/landing/BenchBand.jsx'
 import RepairFlow from '../components/landing/RepairFlow.jsx'
@@ -7,6 +8,7 @@ import Teardown from '../components/landing/Teardown.jsx'
 import Logo from '../components/ui/Logo.jsx'
 import ThemeToggle from '../components/ui/ThemeToggle.jsx'
 import { LIMITS } from '../data/limits.js'
+import { useReducedMotion } from '../hooks/useReducedMotion.js'
 import { signInAs } from '../lib/auth.js'
 import { destinationFor } from '../nav.js'
 
@@ -16,6 +18,7 @@ const TITLE = 'XR FieldAssist: 3D repair guides and practice'
 export default function Landing() {
   const navigate = useNavigate()
   const entryHeading = useRef(null)
+  const reducedMotion = useReducedMotion()
 
   useEffect(() => {
     const before = document.title
@@ -25,10 +28,24 @@ export default function Landing() {
     }
   }, [])
 
-  const enter = (role, requested) => {
-    window.scrollTo(0, 0)
-    const ok = signInAs(role)
-    navigate(ok ? destinationFor(role, requested) : '/login', { replace: true })
+  // Signs in and opens the app, which spreads out in a circle from the pressed button
+  const enter = (role, requested, event, state) => {
+    const open = () => {
+      window.scrollTo(0, 0)
+      const ok = signInAs(role)
+      navigate(ok ? destinationFor(role, requested) : '/login', { replace: true, state })
+    }
+    if (reducedMotion || !document.startViewTransition) return open()
+
+    const root = document.documentElement
+    const box = event.currentTarget.getBoundingClientRect()
+    // A keyboard press has no pointer position, so start from the middle of the button
+    root.style.setProperty('--reveal-x', `${event.clientX || box.x + box.width / 2}px`)
+    root.style.setProperty('--reveal-y', `${event.clientY || box.y + box.height / 2}px`)
+    root.dataset.reveal = ''
+    document
+      .startViewTransition(() => flushSync(open))
+      .finished.finally(() => delete root.dataset.reveal)
   }
 
   // Jumps straight there: a smooth scroll would run through everything in between

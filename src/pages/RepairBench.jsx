@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { useOutletContext } from 'react-router-dom'
+import { useLocation, useOutletContext } from 'react-router-dom'
 import Celebration from '../components/bench/Celebration.jsx'
 import Markers from '../components/bench/Markers.jsx'
 import { RunClock, Score } from '../components/RunStats.jsx'
@@ -46,9 +46,11 @@ export default function RepairBench() {
   const { user } = useOutletContext()
   const { benchRuns = [], users } = useData()
   const [supported] = useState(hasWebGL)
-  const [jobId, setJobId] = useState('pc')
+  // The front page can ask for a particular job
+  const requested = useLocation().state?.job
+  const [jobId, setJobId] = useState(() => (Object.hasOwn(BENCH_JOBS, requested ?? '') ? requested : 'pc'))
   const [attempt, setAttempt] = useState(0)
-  const [run, setRun] = useState(() => newRun('pc'))
+  const [run, setRun] = useState(() => newRun(jobId))
   const [selected, setSelected] = useState(null)
   const [drag, setDrag] = useState(null)
   const [flash, setFlash] = useState(null)

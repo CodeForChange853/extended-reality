@@ -1,4 +1,5 @@
 import { BENCH_JOBS } from '../../data/bench.js'
+import Icon from '../ui/Icon.jsx'
 
 /** The highlight feature, on the one solid pink block of the page. */
 export default function BenchBand({ onEnter }) {
@@ -10,7 +11,8 @@ export default function BenchBand({ onEnter }) {
             Five repairs you can play
           </h2>
           <p className="lp-lead mt-5">
-            Drag tools and parts onto a 3D model. Wrong moves are explained and your score is saved.
+            Pick a job, then drag tools and parts onto a 3D model. Wrong moves are explained and
+            your score is saved.
           </p>
           <button
             type="button"
@@ -24,12 +26,16 @@ export default function BenchBand({ onEnter }) {
           </p>
         </div>
         <ul className="border-t-2 border-white/35">
-          {Object.values(BENCH_JOBS).map((job) => (
-            <li
-              key={job.title}
-              className="lp-job border-b-2 border-white/35 px-3 py-4 font-cond text-2xl font-bold tracking-wide uppercase sm:text-3xl"
-            >
-              {job.title}
+          {Object.entries(BENCH_JOBS).map(([id, job]) => (
+            <li key={id} className="border-b-2 border-white/35">
+              <button
+                type="button"
+                onClick={(event) => onEnter('technician', '/repair-bench', event, { job: id })}
+                className="lp-job group flex w-full items-center justify-between gap-4 px-3 py-4 text-left font-cond text-2xl font-bold tracking-wide uppercase focus-visible:outline-white sm:text-3xl"
+              >
+                {job.title}
+                <Icon name="right" className="size-7 shrink-0 transition group-hover:translate-x-1" />
+              </button>
             </li>
           ))}
         </ul>

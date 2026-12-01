@@ -10,7 +10,12 @@ export default function Loader() {
   useEffect(() => {
     let active = true
     const wait = new Promise((resolve) => setTimeout(resolve, MIN_MS))
-    Promise.all([wait, document.fonts.ready]).then(() => active && setDone(true))
+    Promise.all([wait, document.fonts.ready]).then(() => {
+      if (!active) return
+      setDone(true)
+      // Entrance animations wait for this (styles/landing.css)
+      document.documentElement.dataset.ready = ''
+    })
     return () => {
       active = false
     }

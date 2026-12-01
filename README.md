@@ -7,8 +7,10 @@ The prototype is frontend only. Data stays in the browser.
 ## Front page
 
 Signed-out visitors to the main address see a front page with a 3D computer board that
-comes apart as they scroll, an overview of the app and one-click buttons for each demo
-account. Adding `?no3d` to the address shows the page without the 3D view.
+comes apart as they scroll, an overview of the app, links straight into each Repair Bench
+job and one-click buttons for each demo account. Adding `?no3d` to the address shows the
+page without the 3D view, and visitors who ask their system for reduced motion get a page
+without scroll animation.
 
 ## Features
 

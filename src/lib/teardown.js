@@ -98,6 +98,19 @@ export function glowFor(id, progress) {
   return Math.min(smooth(clamp((t - 0.02) / 0.025)), smooth(clamp((beat.end - progress) / 0.016)))
 }
 
+/**
+ * The moment the board snaps shut: how far the floor ring has spread (0 to 1, resting at
+ * 0) and how far the board dips below its place before it settles.
+ */
+export function snapAt(progress) {
+  const spread = clamp((progress - 0.915) / 0.065)
+  const dip = clamp((progress - 0.915) / 0.035)
+  return {
+    ring: spread < 1 ? spread : 0,
+    dip: dip > 0 && dip < 1 ? -0.22 * Math.sin(Math.PI * dip) : 0,
+  }
+}
+
 // How much of the opening the last piece waits through before it moves
 const STAGGER = 0.4
 

@@ -41,12 +41,62 @@
   }
 
   /* The stage light fades out before it reaches the edges of the 3D view */
-  .lp-stage > canvas,
-  .lp-stage > div:first-child {
+  .lp-stage > div:first-child,
+  .lp-soft > div:first-child {
     mask-image:
       linear-gradient(to right, transparent, #000 13%, #000 87%, transparent),
       linear-gradient(transparent, #000 10%, #000 82%, transparent);
     mask-composite: intersect;
+  }
+
+  /* A beam of stage light from above */
+  .lp-stage::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: conic-gradient(
+      from 148deg at 50% -8%,
+      transparent,
+      color-mix(in srgb, var(--color-accent) 17%, transparent) 32deg,
+      transparent 64deg
+    );
+    mask-image: linear-gradient(#000 35%, transparent 90%);
+    pointer-events: none;
+  }
+
+  /* A dot on the lit part and a leader line back to its caption. LandingStage sets the
+     position (--mx, --my) and how visible it is. */
+  .lp-marker {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+  }
+
+  .lp-marker::before,
+  .lp-marker::after {
+    content: '';
+    position: absolute;
+  }
+
+  .lp-marker::before {
+    top: var(--my);
+    left: var(--mx);
+    width: 1rem;
+    height: 1rem;
+    border: 3px solid var(--color-strong);
+    border-radius: 50%;
+    box-shadow: 0 0 0 5px color-mix(in srgb, var(--color-accent) 55%, transparent);
+    translate: -50% -50%;
+  }
+
+  /* Stacked: the line runs down to the caption */
+  .lp-marker::after {
+    top: calc(var(--my) + 0.8rem);
+    bottom: 0;
+    left: calc(var(--mx) - 1px);
+    width: 2px;
+    background: linear-gradient(var(--color-strong), transparent);
   }
 
   /* Every caption sits in the same cell, so the cell keeps the height of the tallest */
@@ -56,7 +106,7 @@
 
   .lp-panel {
     grid-area: 1 / 1;
-    align-self: center;
+    align-self: start;
     opacity: 0;
     pointer-events: none;
   }
@@ -121,6 +171,16 @@
     .lp-stage {
       grid-area: 1 / 2;
     }
+
+    /* Side by side: the leader line runs left to the caption */
+    .lp-marker::after {
+      top: calc(var(--my) - 1px);
+      bottom: auto;
+      left: 0;
+      width: max(0px, var(--mx) - 0.8rem);
+      height: 2px;
+      background: linear-gradient(to right, transparent, var(--color-strong) 70%);
+    }
   }
 
   .lp-heading {
@@ -144,15 +204,151 @@
     margin-inline: auto;
   }
 
-  /* A pink fill sweeps across a role row on hover or focus */
+  /* The repair flow line. Fully lit unless the scroll effect is running. */
+  .lp-flow-fill {
+    position: absolute;
+    inset: 0;
+    background: var(--color-accent);
+    transform: scaleY(var(--fill, 1));
+    transform-origin: top;
+  }
+
+  .lp-dot {
+    position: absolute;
+    top: 0.25rem;
+    left: 0;
+    width: 1.25rem;
+    height: 1.25rem;
+    border: 4px solid var(--color-accent);
+    border-radius: 50%;
+    background: var(--color-accent);
+  }
+
+  .lp-flow[data-live] li:not([data-lit]) .lp-dot {
+    border-color: var(--color-line-strong);
+    background: var(--color-bg);
+  }
+
+  /* A fill sweeps across a role or job row on hover or focus */
+  .lp-row,
+  .lp-job {
+    background: linear-gradient(var(--sweep), var(--sweep)) no-repeat left / 0 100%;
+    transition:
+      background-size 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
+      color 0.35s;
+  }
+
   .lp-row {
-    background: linear-gradient(var(--color-accent-soft), var(--color-accent-soft)) no-repeat left /
-      0 100%;
-    transition: background-size 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+    --sweep: var(--color-accent-soft);
+  }
+
+  .lp-job {
+    --sweep: #ffffff;
   }
 
   .lp-row:hover,
-  .lp-row:focus-visible {
+  .lp-row:focus-visible,
+  .lp-job:hover,
+  .lp-job:focus-visible {
     background-size: 100% 100%;
+  }
+
+  .lp-job:hover,
+  .lp-job:focus-visible {
+    color: #a80955;
+  }
+}
+
+/* Movement. Declared only for visitors who have not asked for less of it, so no delay
+   can leave something hidden. `data-ready` appears once the loader lifts. */
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-ready]) :is(.lp-word, .lp-after, .lp-stage) {
+    opacity: 0;
+  }
+
+  .lp-word {
+    display: inline-block;
+  }
+
+  :root[data-ready] .lp-word {
+    animation: lp-rise 0.75s cubic-bezier(0.2, 0.75, 0.2, 1) calc(var(--i) * 75ms) both;
+  }
+
+  :root[data-ready] .lp-after {
+    animation: lp-fade 0.7s ease-out 0.6s both;
+  }
+
+  :root[data-ready] .lp-stage {
+    animation: lp-light 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) 0.15s both;
+  }
+
+  .lp-panel {
+    transition: opacity 0.25s;
+  }
+
+  .lp-panel[data-active] :is(.lp-caption, .lp-caption + div) {
+    animation: lp-wipe 0.5s cubic-bezier(0.2, 0.75, 0.2, 1) both;
+  }
+
+  .lp-panel[data-active] .lp-caption + div {
+    animation-delay: 90ms;
+  }
+
+  /* Opening the app from the front page (pages/Landing.jsx) */
+  :root[data-reveal]::view-transition-old(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+
+  :root[data-reveal]::view-transition-new(root) {
+    animation: lp-reveal 0.75s cubic-bezier(0.65, 0, 0.25, 1) both;
+    mix-blend-mode: normal;
+  }
+}
+
+@keyframes lp-rise {
+  from {
+    clip-path: inset(0 -0.1em 100% -0.1em);
+    translate: 0 0.6em;
+  }
+
+  to {
+    clip-path: inset(-0.15em -0.1em -0.15em -0.1em);
+    translate: 0 0;
+  }
+}
+
+@keyframes lp-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes lp-light {
+  from {
+    opacity: 0;
+    scale: 0.92;
+  }
+}
+
+@keyframes lp-wipe {
+  from {
+    clip-path: inset(0 100% 0 0);
+    translate: -1.25rem 0;
+  }
+
+  to {
+    clip-path: inset(-0.15em -0.15em -0.15em -0.15em);
+    translate: 0 0;
+  }
+}
+
+@keyframes lp-reveal {
+  from {
+    clip-path: circle(0 at var(--reveal-x) var(--reveal-y));
+  }
+
+  to {
+    clip-path: circle(150vmax at var(--reveal-x) var(--reveal-y));
   }
 }
