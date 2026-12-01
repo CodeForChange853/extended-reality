@@ -25,6 +25,8 @@ const LIE_FLAT = [-Math.PI / 2, 0, 0]
 const DISH = [3.15, 0.16, 1.9]
 const OUTLET = [-2.75, 0.2, -1.55]
 const BODY = '#34506e'
+// Mid-toned so the antennas show against both the dark and the light page
+const ANTENNA = '#6d6480'
 const DUST = scatter(55, [-0.9, 0.82, -0.2], [1.35, 0.18, 1.2])
 const LIGHTS = range(5)
 
@@ -43,7 +45,7 @@ function Body({ glow }) {
       {[-1.75, 1.75].map((x) => (
         <group key={x} position={[x, 1, -1.55]} rotation={[0, 0, x < 0 ? 0.16 : -0.16]}>
           <Cylinder radius={0.18} height={0.25} rotation={[Math.PI / 2, 0, 0]} color="#1b2c44" />
-          <Cylinder radius={0.08} height={1.7} position={[0, 0.95, -0.05]} color="#14101a" />
+          <Cylinder radius={0.08} height={1.7} position={[0, 0.95, -0.05]} color={ANTENNA} />
         </group>
       ))}
       <Glow color={glow('socket')}>

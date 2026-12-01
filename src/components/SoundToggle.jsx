@@ -18,7 +18,7 @@ export default function SoundToggle() {
       onClick={toggle}
       title={label}
       aria-label={label}
-      className={`grid size-10 place-items-center rounded-[10px] border-[1.5px] border-line transition-colors hover:border-line-strong ${
+      className={`grid size-10 shrink-0 place-items-center rounded-[10px] border-[1.5px] border-line transition-colors hover:border-line-strong ${
         muted ? 'text-faint' : 'text-accent-deep'
       }`}
     >

@@ -271,7 +271,7 @@ export const EQUIPMENT = {
         anchor: [1.3, 0.42, 2.75],
         normal: FRONT,
         view: [20, 20],
-        explode: [0.2, 0.3, 2.5],
+        explode: [0.2, 0.9, 2.2],
       },
       tray: {
         title: 'Paper tray',
@@ -282,7 +282,7 @@ export const EQUIPMENT = {
         anchor: [1.7, -0.85, 2.95],
         normal: FRONT,
         view: [26, 14],
-        explode: [0, -0.25, 2.3],
+        explode: [1.6, -0.1, 1.1],
       },
     },
   },

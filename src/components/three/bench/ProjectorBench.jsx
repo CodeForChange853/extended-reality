@@ -1,8 +1,17 @@
 /** The projector repair job in 3D. What it shows follows entirely from the props. */
 import { useFrame } from '@react-three/fiber'
 import { useEffect, useMemo, useRef } from 'react'
-import { AdditiveBlending, BufferAttribute, BufferGeometry, CanvasTexture, DoubleSide, SRGBColorSpace } from 'three'
+import {
+  AdditiveBlending,
+  BufferAttribute,
+  BufferGeometry,
+  CanvasTexture,
+  DoubleSide,
+  NormalBlending,
+  SRGBColorSpace,
+} from 'three'
 import { BENCH_JOBS } from '../../../data/bench.js'
+import { useTheme } from '../../../lib/theme.js'
 import { Block, Cylinder, Glow, Label } from '../primitives.jsx'
 import {
   Dust,
@@ -23,6 +32,11 @@ const OUTLET = [-2.75, 0.2, -1.55]
 const BODY = '#e3dce8'
 const LENS = [-0.7, 1.82, -0.35]
 const SCREEN = { width: 5.1, height: 2.7, centre: [0, 3.65, -1.55] }
+// Added light cannot be seen against a pale page, so the light theme tints the beam instead
+const BEAMS = {
+  dark: { color: '#ffd9ea', opacity: 0.11, blending: AdditiveBlending },
+  light: { color: '#ff3d9a', opacity: 0.17, blending: NormalBlending },
+}
 const FILTER_DUST = scatter(30, [0, 0, 0.08], [1.4, 0.85, 0.06])
 // Seen from above, so they are drawn flat and turned to face up
 const FINGERPRINTS = [
@@ -149,6 +163,7 @@ function useBeam() {
 function Screen({ running }) {
   const picture = usePicture()
   const beam = useBeam()
+  const glow = BEAMS[useTheme()]
   const image = useRef(null)
   const light = useRef(null)
   const age = useRef(0)
@@ -156,7 +171,7 @@ function Screen({ running }) {
   useFrame(({ clock }, delta) => {
     age.current = running ? Math.min(1, age.current + delta / 1.2) : 0
     image.current.opacity = age.current
-    light.current.opacity = age.current * (0.11 + Math.sin(clock.elapsedTime * 9) * 0.012)
+    light.current.opacity = age.current * (glow.opacity + Math.sin(clock.elapsedTime * 9) * 0.012)
   })
 
   return (
@@ -177,12 +192,12 @@ function Screen({ running }) {
       <mesh geometry={beam} visible={running} raycast={() => null}>
         <meshBasicMaterial
           ref={light}
-          color="#ffd9ea"
+          color={glow.color}
           transparent
           opacity={0}
           depthWrite={false}
           side={DoubleSide}
-          blending={AdditiveBlending}
+          blending={glow.blending}
         />
       </mesh>
     </group>

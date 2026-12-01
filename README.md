@@ -13,7 +13,7 @@ The prototype is frontend only. Data stays in the browser.
 | AR Guide | Step-by-step overlay on the camera or a 3D sample | yes | yes | yes |
 | Expert Call | Simulated supervisor call with on-screen markers and drawing | yes | yes | no |
 | VR Lab | Scored practice on a 3D PC, with split-screen and WebXR entry | yes | yes | yes |
-| Repair Bench | Drag tools and parts to repair a PC, printer or air conditioner in 3D, with a star score | yes | yes | yes |
+| Repair Bench | Drag tools and parts to repair five kinds of equipment in 3D, with sound and a star score | yes | yes | yes |
 | Task Log | Job timer, photo with privacy consent, job history | own jobs | all jobs | all jobs |
 | Dashboard | Task accuracy, completion time, first-visit fix rate | no | yes | yes |
 | Reports | Filters, CSV export, printing, repair scores, usage counts | no | yes | yes |
@@ -24,6 +24,10 @@ cached for offline use.
 
 The sun or moon button, in the header and on the sign-in page, switches between the dark
 theme (the default) and a light one. The browser remembers the choice.
+
+The 3D equipment views have an exploded-view button that pulls the parts apart. Sound
+effects are generated in the browser, so they work offline; the speaker button in the
+header mutes them.
 
 ## Run it
 
@@ -81,5 +85,5 @@ Headset use has not been tested on physical hardware.
 | `src/pages` | One component per page |
 | `src/components` | Shared interface parts; `three` holds the 3D scenes |
 | `src/data` | Starting data, equipment parts, call presets, training steps, repair jobs |
-| `src/lib` | Storage, sign-in, job records, figures, CSV, backup, offline status, theme |
+| `src/lib` | Storage, sign-in, job records, figures, CSV, backup, offline status, theme, sound |
 | `src/hooks` | Camera, status card, VR support |

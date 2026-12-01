@@ -43,7 +43,7 @@ export default function RouterModel({ activeId, onSelect }) {
         <Layer key={px} offset={[px < 0 ? -1 : 1, 1.1, -0.6]}>
           <group position={[px, 0.7, -2.35]} rotation={[0, 0, px < 0 ? 0.18 : -0.18]}>
             <Cylinder radius={0.22} height={0.3} rotation={ON_X_AXIS} color="#1b2c44" />
-            <Cylinder radius={0.12} height={2.6} position={[0, 1.4, -0.12]} color="#111c2b" />
+            <Cylinder radius={0.12} height={2.6} position={[0, 1.4, -0.12]} color="#6d6480" />
           </group>
         </Layer>
       ))}
