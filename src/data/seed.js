@@ -184,6 +184,12 @@ const JOBS = [
   [25, 'u-tech', 'a-pc', 33, 1, true, 'Reseated memory modules.'],
 ]
 
+/**
+ * Whether a job, bench run or VR attempt came with the demo. Records made in the app
+ * get long random ids (see newId in lib/records.js), so short numbered ids are ours.
+ */
+export const isSample = (record) => /^(log|bench|vr)-\d{1,3}$/.test(record.id)
+
 export function createSeed(now = new Date()) {
   const daysAgo = (days, hour = 9) => {
     const date = new Date(now)

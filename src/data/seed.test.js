@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { ROLES } from '../nav.js'
 import { EQUIPMENT } from './equipment.js'
-import { createSeed, upgradeData } from './seed.js'
+import { newId } from '../lib/records.js'
+import { createSeed, isSample, upgradeData } from './seed.js'
 
 const now = new Date('2026-11-30T12:00:00Z')
 const data = createSeed(now)
@@ -29,6 +30,15 @@ describe('seed data', () => {
       expect(data.assets.some((asset) => asset.id === log.assetId)).toBe(true)
       expect(log.mistakes).toBeLessThanOrEqual(log.stepsTotal)
       expect(new Date(log.createdAt).getTime()).toBeLessThan(now.getTime())
+    }
+  })
+
+  it('tells the demo history apart from records made in the app', () => {
+    for (const record of [...data.jobLogs, ...data.benchRuns, ...data.trainingAttempts]) {
+      expect(isSample(record), record.id).toBe(true)
+    }
+    for (const prefix of ['log', 'bench', 'vr']) {
+      expect(isSample({ id: newId(prefix) })).toBe(false)
     }
   })
 

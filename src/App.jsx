@@ -4,6 +4,7 @@ import RequireRole from './components/RequireRole.jsx'
 import RequireUser from './components/RequireUser.jsx'
 import Loader from './components/ui/Loader.jsx'
 import { NAV_ITEMS } from './nav.js'
+import About from './pages/About.jsx'
 import ArGuide from './pages/ArGuide.jsx'
 import Assets from './pages/Assets.jsx'
 import Dashboard from './pages/Dashboard.jsx'
@@ -27,6 +28,7 @@ const PAGES = {
   '/dashboard': Dashboard,
   '/assets': Assets,
   '/reports': Reports,
+  '/about': About,
 }
 
 export default function App() {

@@ -7,7 +7,7 @@ import Logo from '../components/ui/Logo.jsx'
 import ThemeToggle from '../components/ui/ThemeToggle.jsx'
 import { DEMO_PASSWORD } from '../data/seed.js'
 import { signIn, signInAs, useUser } from '../lib/auth.js'
-import { canAccess } from '../nav.js'
+import { destinationFor } from '../nav.js'
 
 const DEMO_ROLES = [
   { role: 'technician', label: 'Technician', text: 'Guides, calls and job logs', icon: 'ar' },
@@ -27,7 +27,7 @@ export default function Login() {
   const [error, setError] = useState('')
 
   if (user) {
-    return <Navigate to={canAccess(user.role, from) ? from : '/'} replace />
+    return <Navigate to={destinationFor(user.role, from)} replace />
   }
 
   const handleSubmit = (event) => {

@@ -19,12 +19,26 @@ export const NAV_ITEMS = [
   { path: '/dashboard', label: 'Dashboard', icon: 'chart', roles: OVERSIGHT },
   { path: '/assets', label: 'Assets', icon: 'box', roles: ['admin'] },
   { path: '/reports', label: 'Reports', icon: 'report', roles: OVERSIGHT },
+  // Opened from the header, to keep the side menu to the working pages
+  { path: '/about', label: 'About', icon: 'info', roles: EVERYONE, inMenu: false },
 ]
+
+/** The page each role starts on after signing in. */
+const LANDING = { technician: '/', supervisor: '/dashboard', admin: '/assets' }
 
 export function canAccess(role, path) {
   return NAV_ITEMS.some((item) => item.path === path && item.roles.includes(role))
 }
 
 export function navFor(role) {
-  return NAV_ITEMS.filter((item) => item.roles.includes(role))
+  return NAV_ITEMS.filter((item) => item.inMenu !== false && item.roles.includes(role))
+}
+
+/**
+ * Where to go after signing in: the page that was asked for if the role may open it,
+ * otherwise the role's own start page. Everyone arrives at "/", so it is not a request.
+ */
+export function destinationFor(role, requested) {
+  if (requested !== '/' && canAccess(role, requested)) return requested
+  return LANDING[role] ?? '/'
 }

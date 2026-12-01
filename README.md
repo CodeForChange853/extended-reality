@@ -19,8 +19,13 @@ The prototype is frontend only. Data stays in the browser.
 | Reports | Filters, CSV export, printing, repair scores, usage counts | no | yes | yes |
 | Assets | Equipment and manual editing, backup and restore | no | no | yes |
 
+After signing in, a technician starts on Home, a supervisor on the Dashboard and an
+administrator on Assets. The information button in the header opens **About**, which lists
+what is simulated. Dashboard and Reports are marked while they include the made-up demo
+history, and the CSV export flags those rows.
+
 The app also keeps working on weak Wi-Fi: after the first visit, the built version is
-cached for offline use.
+cached for offline use. It can be installed to a phone's home screen.
 
 The sun or moon button, in the header and on the sign-in page, switches between the dark
 theme (the default) and a light one. The browser remembers the choice.

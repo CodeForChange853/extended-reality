@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import BarList from '../components/BarList.jsx'
 import JobTable from '../components/JobTable.jsx'
+import SampleNote from '../components/SampleNote.jsx'
 import StatTile from '../components/StatTile.jsx'
 import Card from '../components/ui/Card.jsx'
 import { formatDuration, formatPercent } from '../lib/format.js'
@@ -44,6 +45,8 @@ export default function Dashboard() {
 
   return (
     <div className="flex flex-col gap-3">
+      <SampleNote jobs={jobLogs} />
+
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <StatTile label="Task accuracy" icon="check" value={formatPercent(overall.accuracy)} detail="Steps done without a mistake" />
         <StatTile label="Avg. completion time" icon="reset" value={formatDuration(overall.avgDurationSec)} detail="From timer start to submit" />

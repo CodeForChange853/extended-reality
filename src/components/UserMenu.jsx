@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { NavLink, useNavigate } from 'react-router-dom'
 import { signOut } from '../lib/auth.js'
 import { resetData } from '../lib/store.js'
 import { ROLES } from '../nav.js'
@@ -51,6 +51,16 @@ export default function UserMenu({ user }) {
         </button>
       )}
       <ThemeToggle />
+      <NavLink
+        to="/about"
+        title="About this prototype"
+        className={({ isActive }) =>
+          `${ICON_BUTTON} ${isActive ? 'border-accent/50 bg-accent-soft text-accent-deep' : 'border-line text-strong-2 hover:border-line-strong'}`
+        }
+      >
+        <Icon name="info" className="size-5" />
+        <span className="sr-only">About this prototype</span>
+      </NavLink>
       <button
         type="button"
         onClick={handleSignOut}

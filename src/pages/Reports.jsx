@@ -1,11 +1,13 @@
 import { useState } from 'react'
 import BenchTable from '../components/BenchTable.jsx'
 import JobTable from '../components/JobTable.jsx'
+import SampleNote from '../components/SampleNote.jsx'
 import StatTile from '../components/StatTile.jsx'
 import Button from '../components/ui/Button.jsx'
 import Card from '../components/ui/Card.jsx'
 import Field, { INPUT } from '../components/ui/Field.jsx'
 import { BENCH_JOBS } from '../data/bench.js'
+import { isSample } from '../data/seed.js'
 import { toCsv } from '../lib/csv.js'
 import { downloadFile } from '../lib/download.js'
 import { dayKey, formatDate, formatDuration, formatPercent } from '../lib/format.js'
@@ -25,6 +27,7 @@ function csvColumns({ assets, users }) {
     ['Accuracy (%)', (log) => Math.round(accuracy([log]) * 100)],
     ['Fixed on first visit', (log) => (log.firstVisitFix ? 'Yes' : 'No')],
     ['Notes', (log) => log.notes],
+    ['Sample data', (log) => (isSample(log) ? 'Yes' : 'No')],
   ]
 }
 
@@ -92,6 +95,9 @@ export default function Reports() {
           </Button>
         </div>
       </Card>
+
+      {/* The usage totals below also count VR attempts */}
+      <SampleNote jobs={logs} others={[...benchRuns, ...data.trainingAttempts]} />
 
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4 print:grid-cols-4">
         <StatTile label="Jobs" value={figures.count} detail="Matching the filters" />
