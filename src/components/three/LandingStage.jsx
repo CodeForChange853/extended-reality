@@ -40,11 +40,18 @@ function usePointerSide(enabled, onMove) {
   return side
 }
 
+// Milliseconds: the wait after the gate starts to open, then the time to assemble
+const ASSEMBLE_DELAY = 300
+const ASSEMBLE_TIME = 1800
+
 /** Reads the scroll position each frame and poses the camera, board, lights and marker. */
-function Director({ progress, still, activeId, open, level, scene, look, apiRef }) {
+function Director({ progress, still, gate, activeId, open, level, scene, look, apiRef }) {
   const invalidate = useThree((state) => state.invalidate)
   const shown = useRef(null)
   const lean = useRef(0)
+  // Behind the closed gate the board waits in pieces, and comes together as it opens
+  const apart = useRef(gate === 'closed' || gate === 'opening' ? 1 : 0)
+  const assemblingSince = useRef(null)
   const point = useMemo(() => new Vector3(), [])
   // Only the assembled board at the top leans, so mouse moves elsewhere draw nothing
   const onMouse = useCallback(() => {
@@ -53,7 +60,7 @@ function Director({ progress, still, activeId, open, level, scene, look, apiRef 
   const side = usePointerSide(!still, onMouse)
 
   useImperativeHandle(apiRef, () => ({ wake: () => invalidate() }), [invalidate])
-  useEffect(() => invalidate(), [activeId, still, look, invalidate])
+  useEffect(() => invalidate(), [activeId, still, gate, look, invalidate])
 
   // Before the parts move (priority 0), so they follow in the same frame
   useFrame(({ camera, size }, delta) => {
@@ -70,15 +77,26 @@ function Director({ progress, still, activeId, open, level, scene, look, apiRef 
     if (Math.abs(leanGoal - lean.current) < 0.002) lean.current = leanGoal
     else invalidate()
 
+    if (gate === 'closed') {
+      apart.current = 1
+      assemblingSince.current = null
+    } else if (apart.current > 0) {
+      assemblingSince.current ??= performance.now()
+      const t = clamp((performance.now() - assemblingSince.current - ASSEMBLE_DELAY) / ASSEMBLE_TIME)
+      apart.current = 1 - t * t * (3 - 2 * t)
+      if (t < 1) invalidate()
+    }
+    const intro = still ? 0 : apart.current
+
     const pose = poseAt(shown.current)
     const glow = still ? 1 : glowFor(activeId, shown.current)
-    open.current = pose.open
+    open.current = Math.max(pose.open, intro)
     level.current = glow * 0.9
 
     point.fromArray(pose.look)
     camera.position
       .setFromSphericalCoords(
-        fitDistance(size.width, size.height, radius, camera.fov) * pose.zoom,
+        fitDistance(size.width, size.height, radius, camera.fov) * pose.zoom * (1 + intro * 0.35),
         MathUtils.degToRad(90 - pose.elevation),
         MathUtils.degToRad(pose.azimuth + lean.current * LEAN),
       )
@@ -148,7 +166,7 @@ function Floor({ look, pulse }) {
  * `progress` is a ref holding the scroll position; call apiRef.current.wake() when it
  * changes. `still` shows one open pose instead, with `activeId` lit.
  */
-export default function LandingStage({ progress, still = false, activeId, apiRef }) {
+export default function LandingStage({ progress, still = false, gate, activeId, apiRef }) {
   const look = LOOKS[useTheme()]
   const open = useRef(0)
   const level = useRef(0)
@@ -186,6 +204,7 @@ export default function LandingStage({ progress, still = false, activeId, apiRef
         <Director
           progress={progress}
           still={still}
+          gate={gate}
           activeId={activeId}
           open={open}
           level={level}

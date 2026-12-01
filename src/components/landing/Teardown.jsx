@@ -16,7 +16,7 @@ const PARTS = {
   resetPin: ['Reset pins', 'A small front panel header that is easy to miss.'],
 }
 
-const MODEL_LABEL = 'Simplified 3D motherboard that comes apart into its parts'
+const MODEL_LABEL = '3D motherboard that comes apart into its parts'
 
 const HEADLINE = 'See inside before you open it'.split(' ')
 
@@ -34,8 +34,8 @@ function Hero({ onEnter, children }) {
         ))}
       </h1>
       <p className="lp-lead lp-hero-lead lp-after">
-        XR FieldAssist is a browser prototype for facilities and ICT field work, with 3D repair
-        guides, hands-on practice and job records.
+        XR FieldAssist guides facilities and ICT teams through repairs with augmented reality,
+        remote expert help and virtual reality training.
       </p>
       <div className="lp-after flex flex-col items-start gap-4 lg:gap-5">
         <RoleButtons onEnter={onEnter} />
@@ -57,14 +57,14 @@ function Caption({ title, children }) {
 function Finale({ onEnter }) {
   return (
     <Caption title="Back together">
-      <p>Now do it yourself. Drag tools and parts until a dead PC boots.</p>
+      <p>Your turn. Take a dead computer from fault to first start.</p>
       <Button
         className="mt-5 min-h-12 px-6 text-lg"
         onClick={(event) => onEnter('technician', '/repair-bench', event)}
       >
-        Play the Repair Bench
+        Start the repair
       </Button>
-      <p className="mt-3 text-sm text-muted">Signs you in as the demo technician.</p>
+      <p className="mt-3 text-sm text-muted">Opens as a field technician.</p>
     </Caption>
   )
 }
@@ -80,7 +80,7 @@ function Stage(props) {
 }
 
 /** The board comes apart as the page scrolls, one caption at a time. */
-function Pinned({ onEnter }) {
+function Pinned({ onEnter, gate }) {
   const section = useRef(null)
   const stage = useRef(null)
   const progress = useRef(0)
@@ -115,7 +115,7 @@ function Pinned({ onEnter }) {
     <section ref={section} className="lp-teardown">
       <div className="lp-pin">
         <div className="lp-stage" role="img" aria-label={MODEL_LABEL}>
-          <Stage progress={progress} activeId={part} apiRef={stage} />
+          <Stage progress={progress} activeId={part} apiRef={stage} gate={gate} />
         </div>
 
         <div className="lp-copy">
@@ -123,9 +123,9 @@ function Pinned({ onEnter }) {
             'hero',
             <Hero onEnter={onEnter}>
               <p className="flex flex-wrap items-center gap-x-5 gap-y-1 text-sm">
-                <span className="font-semibold text-strong">Scroll to take it apart</span>
+                <span className="font-semibold text-strong">Scroll to look inside</span>
                 <button type="button" onClick={skip} className="py-1 text-muted underline underline-offset-4">
-                  Skip the teardown
+                  Skip the tour
                 </button>
               </p>
             </Hero>,
@@ -150,14 +150,14 @@ function Pinned({ onEnter }) {
           {slot(
             'wide',
             <Caption title="Every part in its place">
-              <p>In the app, you can pick a part on the model while you follow the steps.</p>
+              <p>On site, the guide highlights the part that each step works on.</p>
             </Caption>,
           )}
           {slot('finale', <Finale onEnter={onEnter} />, true)}
         </div>
 
         <span aria-hidden="true" className="lp-progress" />
-        <p className="lp-footnote">Simplified 3D model, not an exact product.</p>
+        <p className="lp-footnote">Illustrative model</p>
       </div>
     </section>
   )
@@ -212,7 +212,7 @@ function Unpinned({ onEnter, show3d }) {
             <Stage still activeId={part} />
           </div>
         ) : (
-          <p className="text-muted">The 3D board is switched off or not supported in this browser.</p>
+          <p className="text-muted">The 3D view is not available in this browser.</p>
         )}
       </div>
 
@@ -223,12 +223,12 @@ function Unpinned({ onEnter, show3d }) {
   )
 }
 
-export default function Teardown({ onEnter }) {
+export default function Teardown({ onEnter, gate }) {
   const reduced = useReducedMotion()
   const [show3d] = useState(
     () => !new URLSearchParams(window.location.search).has('no3d') && hasWebGL(),
   )
 
   if (reduced || !show3d) return <Unpinned onEnter={onEnter} show3d={show3d} />
-  return <Pinned onEnter={onEnter} />
+  return <Pinned onEnter={onEnter} gate={gate} />
 }

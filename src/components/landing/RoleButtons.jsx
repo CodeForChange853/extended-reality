@@ -7,7 +7,7 @@ export function RoleButtons({ onEnter }) {
   return (
     <div role="group" aria-labelledby="lp-open-as">
       <p id="lp-open-as" className="font-semibold text-strong">
-        Open the demo as
+        Sign in as
       </p>
       <div className="mt-2 flex flex-wrap gap-2">
         {DEMO_ROLES.map((demo, i) => (

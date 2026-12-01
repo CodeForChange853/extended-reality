@@ -22,9 +22,9 @@ function record(change) {
 }
 
 function SourceStatus({ source, camera }) {
-  if (source === 'sample') return 'Sample equipment view'
+  if (source === 'sample') return '3D equipment view'
   if (camera.status === 'live') return 'Live camera'
-  if (camera.status === 'error') return 'Camera unavailable · showing sample'
+  if (camera.status === 'error') return 'Camera unavailable · showing 3D view'
   return 'Starting camera · allow access'
 }
 

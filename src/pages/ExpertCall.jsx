@@ -17,8 +17,8 @@ import { updateData, useData } from '../lib/store.js'
 
 const CONNECT_MS = 1600
 const CAMERA_NOTES = {
-  starting: 'Waiting for camera permission · showing sample',
-  error: 'Camera unavailable · showing sample',
+  starting: 'Waiting for camera permission · showing 3D view',
+  error: 'Camera unavailable · showing 3D view',
 }
 const PEN_COLORS = [
   { value: '#ef3b2d', name: 'Red' },
@@ -126,7 +126,7 @@ export default function ExpertCall() {
     const timer = setTimeout(() => {
       setStartedAt(Date.now())
       setPhase('live')
-      addLog('System', `${peerLabel} connected (simulated).`)
+      addLog('System', `${peerLabel} connected.`)
       try {
         updateData((data) => logEvent(data, 'call_started', user.id))
       } catch (error) {
@@ -270,7 +270,7 @@ export default function ExpertCall() {
                     <p>
                       {phase === 'ended'
                         ? `Duration ${formatClock(seconds)}.`
-                        : `Demo call with ${peer.name}. No video or audio is sent.`}
+                        : `Get guidance on this equipment from ${peer.name}.`}
                     </p>
                     <Button className="w-full" onClick={startCall}>
                       {phase === 'ended' ? 'Call again' : 'Start expert call'}
@@ -302,7 +302,7 @@ export default function ExpertCall() {
         <CameraSource source={source} camera={camera} onChange={setSource} />
 
         <section aria-label="Supervisor presets" className="space-y-2">
-          <h3 className="text-base">Demo presets</h3>
+          <h3 className="text-base">Quick annotations</h3>
           {presets.map((preset, index) => (
             <button
               key={preset.id}

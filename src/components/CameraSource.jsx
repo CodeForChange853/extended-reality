@@ -2,7 +2,7 @@ import Button from './ui/Button.jsx'
 
 const SOURCES = [
   { id: 'camera', label: 'Live camera' },
-  { id: 'sample', label: 'Sample equipment view' },
+  { id: 'sample', label: '3D equipment view' },
 ]
 
 /** Switch between the camera and the 3D sample, with camera errors and retry. */

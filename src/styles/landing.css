@@ -183,6 +183,157 @@
     }
   }
 
+  /* The opening screen: two doors with the words over them */
+  .lp-gate {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    overflow: hidden;
+  }
+
+  .lp-door {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 50.5%;
+    background: var(--color-bg);
+  }
+
+  .lp-door-left {
+    left: 0;
+    border-right: 2px solid transparent;
+  }
+
+  .lp-door-right {
+    right: 0;
+    border-left: 2px solid transparent;
+  }
+
+  .lp-gate-copy {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    background: radial-gradient(
+      70% 60% at 85% 100%,
+      color-mix(in srgb, var(--color-accent) 24%, transparent),
+      transparent
+    );
+  }
+
+  .lp-gate[data-opening] {
+    pointer-events: none;
+  }
+
+  .lp-gate[data-opening] .lp-gate-copy {
+    opacity: 0;
+  }
+
+  .lp-gate[data-opening] .lp-door {
+    border-color: var(--color-accent);
+    box-shadow: 0 0 60px color-mix(in srgb, var(--color-accent) 70%, transparent);
+  }
+
+  .lp-gate[data-opening] .lp-door-left {
+    translate: -115% 0;
+  }
+
+  .lp-gate[data-opening] .lp-door-right {
+    translate: 115% 0;
+  }
+
+  .lp-problem {
+    font-family: var(--font-cond);
+    font-size: clamp(1.6rem, min(4.2vw, 6.5svh), 3.25rem);
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--color-strong);
+  }
+
+  .lp-answer {
+    max-width: 13em;
+    margin-top: 1.5rem;
+    font-family: var(--font-cond);
+    font-size: clamp(2.75rem, min(7vw, 12svh), 6.5rem);
+    font-weight: 900;
+    line-height: 0.95;
+    color: var(--color-accent);
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+
+  /* The system map: four stations joined by a line that carries a light along it */
+  .lp-map {
+    position: relative;
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  .lp-map::before {
+    content: '';
+    position: absolute;
+    top: 1rem;
+    bottom: 1rem;
+    left: calc(2rem - 1px);
+    width: 2px;
+    background: linear-gradient(var(--color-accent), var(--color-accent)) no-repeat,
+      var(--color-line);
+    background-size: 100% 18%;
+    background-position: 0 50%;
+  }
+
+  .lp-node {
+    position: relative;
+    display: grid;
+    grid-template-columns: 4rem 1fr;
+    gap: 1.25rem;
+    align-items: start;
+  }
+
+  .lp-node-icon {
+    position: relative;
+    display: grid;
+    width: 4rem;
+    height: 4rem;
+    place-items: center;
+    border: 2px solid var(--color-accent);
+    border-radius: 50%;
+    background: var(--color-bg);
+    color: var(--color-accent-deep);
+  }
+
+  @media (min-width: 900px) {
+    .lp-map {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 2rem;
+    }
+
+    .lp-map::before {
+      top: calc(2rem - 1px);
+      right: 12%;
+      bottom: auto;
+      left: 2rem;
+      width: auto;
+      height: 2px;
+      background-size: 18% 100%;
+      background-position: 50% 0;
+    }
+
+    .lp-node {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .lp-gain {
+    font-family: var(--font-cond);
+    font-size: clamp(1.75rem, 4vw, 3.25rem);
+    font-weight: 700;
+    line-height: 1.05;
+    color: var(--color-strong);
+    text-transform: uppercase;
+  }
+
   .lp-heading {
     font-size: clamp(2.25rem, 5vw, 4.5rem);
     font-weight: 900;
@@ -262,7 +413,8 @@
 /* Movement. Declared only for visitors who have not asked for less of it, so no delay
    can leave something hidden. `data-ready` appears once the loader lifts. */
 @media (prefers-reduced-motion: no-preference) {
-  :root:not([data-ready]) :is(.lp-word, .lp-after, .lp-stage) {
+  :root:not([data-ready]) :is(.lp-word, .lp-after, .lp-stage, .lp-problem, .lp-answer, .lp-enter),
+  [data-gate='closed'] :is(.lp-word, .lp-after, .lp-stage) {
     opacity: 0;
   }
 
@@ -270,16 +422,52 @@
     display: inline-block;
   }
 
-  :root[data-ready] .lp-word {
-    animation: lp-rise 0.75s cubic-bezier(0.2, 0.75, 0.2, 1) calc(var(--i) * 75ms) both;
+  /* The page behind the opening waits for the doors, then arrives */
+  :root[data-ready] [data-gate]:not([data-gate='closed']) .lp-word {
+    animation: lp-rise 0.75s cubic-bezier(0.2, 0.75, 0.2, 1) calc(0.35s + var(--i) * 75ms) both;
   }
 
-  :root[data-ready] .lp-after {
-    animation: lp-fade 0.7s ease-out 0.6s both;
+  :root[data-ready] [data-gate]:not([data-gate='closed']) .lp-after {
+    animation: lp-fade 0.7s ease-out 0.95s both;
   }
 
-  :root[data-ready] .lp-stage {
-    animation: lp-light 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) 0.15s both;
+  :root[data-ready] [data-gate]:not([data-gate='closed']) .lp-stage {
+    animation: lp-light 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s both;
+  }
+
+  :root[data-ready] .lp-problem {
+    animation:
+      lp-rise 0.7s cubic-bezier(0.2, 0.75, 0.2, 1) var(--at) both,
+      lp-dim 0.6s ease-out var(--dim) forwards;
+  }
+
+  :root[data-ready] .lp-answer {
+    animation: lp-rise 0.9s cubic-bezier(0.2, 0.75, 0.2, 1) var(--at) both;
+  }
+
+  :root[data-ready] .lp-enter {
+    animation: lp-fade 0.6s ease-out var(--at) both;
+  }
+
+  .lp-gate-copy {
+    transition: opacity 0.25s;
+  }
+
+  .lp-door {
+    transition:
+      translate 0.95s cubic-bezier(0.7, 0, 0.25, 1) 0.25s,
+      border-color 0.2s,
+      box-shadow 0.3s;
+  }
+
+  .lp-map::before {
+    animation: lp-travel-down 3.5s linear infinite;
+  }
+
+  @media (min-width: 900px) {
+    .lp-map::before {
+      animation-name: lp-travel-across;
+    }
   }
 
   .lp-panel {
@@ -315,6 +503,32 @@
   to {
     clip-path: inset(-0.15em -0.1em -0.15em -0.1em);
     translate: 0 0;
+  }
+}
+
+@keyframes lp-dim {
+  to {
+    color: var(--color-faint);
+  }
+}
+
+@keyframes lp-travel-across {
+  from {
+    background-position: -25% 0;
+  }
+
+  to {
+    background-position: 125% 0;
+  }
+}
+
+@keyframes lp-travel-down {
+  from {
+    background-position: 0 -25%;
+  }
+
+  to {
+    background-position: 0 125%;
   }
 }
 

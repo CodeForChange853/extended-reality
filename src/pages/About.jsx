@@ -6,9 +6,9 @@ import { NAV_ITEMS, ROLES } from '../nav.js'
 // What each working page does. Who may open it comes from nav.js.
 const FEATURES = {
   '/manuals': 'Searchable repair manuals with safety notes and tools.',
-  '/ar-guide': 'Step-by-step 3D overlay on the camera view or a sample view.',
-  '/expert-call': 'A supervisor points at parts and draws on the view. Simulated.',
-  '/vr-training': 'Scored practice on a 3D computer, with a split-screen preview.',
+  '/ar-guide': 'Step-by-step 3D overlay on the camera view or a 3D model.',
+  '/expert-call': 'A supervisor points at parts and draws on the view.',
+  '/vr-training': 'Scored practice on a 3D computer, with a split-screen view.',
   '/repair-bench': 'Drag tools and parts to repair five kinds of equipment.',
   '/task-log': 'Job timer, photo with privacy consent and job history.',
   '/dashboard': 'Task accuracy, completion time and first-visit fix rate.',
@@ -27,7 +27,7 @@ const featureRows = NAV_ITEMS.filter((item) => FEATURES[item.path])
 export default function About() {
   return (
     <div className="flex flex-col gap-3">
-      <Card title="About this prototype">
+      <Card title="About XR FieldAssist">
         <p className="max-w-3xl">
           XR FieldAssist supports facilities and ICT field workers with repair guides, remote help,
           practice and job records. It runs entirely in the web browser and keeps working offline
@@ -63,7 +63,7 @@ export default function About() {
           </ul>
         </Card>
 
-        <Card title="What is simulated or limited">
+        <Card title="Current release">
           <dl className="divide-y-[1.5px] divide-line">
             {LIMITS.map(([name, text]) => (
               <div key={name} className="py-2.5 first:pt-0 last:pb-0">

@@ -32,7 +32,7 @@ export default function Login() {
 
   const handleDemo = (role) => {
     if (!signInAs(role)) {
-      setError('That demo account is missing. Clear this site’s data and reload.')
+      setError('That account is missing. Clear this site’s data and reload.')
       navigate('/login', { replace: true })
     }
   }
@@ -57,7 +57,7 @@ export default function Login() {
       <div className="panel w-full max-w-3xl p-2">
         <div className="surface grid gap-6 p-5 md:grid-cols-2 md:p-7">
           <section>
-            <h2 className="text-lg">One-click demo</h2>
+            <h2 className="text-lg">Quick access</h2>
             <div className="mt-3 space-y-3">
               {DEMO_ROLES.map((demo) => (
                 <button
@@ -91,7 +91,7 @@ export default function Login() {
                 autoComplete="username"
                 value={email}
                 onChange={(event) => setEmail(event.target.value)}
-                placeholder="technician@fieldassist.demo"
+                placeholder="Work email"
                 className={FIELD}
               />
             </label>
@@ -113,8 +113,8 @@ export default function Login() {
               Sign in
             </Button>
             <p className="mt-3 text-[13px] text-muted">
-              Demo password: <span className="font-mono text-strong">{DEMO_PASSWORD}</span>. Prototype
-              sign-in runs in this browser only.
+              Password for quick-access accounts:{' '}
+              <span className="font-mono text-strong">{DEMO_PASSWORD}</span>
             </p>
           </form>
         </div>

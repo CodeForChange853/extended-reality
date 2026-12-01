@@ -10,7 +10,7 @@ const SCHEMA_VERSION = 1
 
 export class StorageFullError extends Error {
   constructor() {
-    super('Browser storage is full or blocked. Remove old photos or reset the demo data.')
+    super('Browser storage is full or blocked. Remove old photos or reset the data.')
     this.name = 'StorageFullError'
   }
 }

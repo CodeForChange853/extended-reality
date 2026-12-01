@@ -39,7 +39,7 @@ export default function UserMenu({ user }) {
           type="button"
           onClick={handleReset}
           onBlur={() => setConfirming(false)}
-          title="Reset demo data"
+          title="Reset data"
           className={`${ICON_BUTTON} ${
             confirming
               ? '!w-auto border-danger bg-danger px-3 font-cond text-sm font-semibold text-bg uppercase'
@@ -47,19 +47,19 @@ export default function UserMenu({ user }) {
           }`}
         >
           {confirming ? 'Confirm reset' : <Icon name="reset" className="size-5" />}
-          {!confirming && <span className="sr-only">Reset demo data</span>}
+          {!confirming && <span className="sr-only">Reset data</span>}
         </button>
       )}
       <ThemeToggle />
       <NavLink
         to="/about"
-        title="About this prototype"
+        title="About"
         className={({ isActive }) =>
           `${ICON_BUTTON} ${isActive ? 'border-accent/50 bg-accent-soft text-accent-deep' : 'border-line text-strong-2 hover:border-line-strong'}`
         }
       >
         <Icon name="info" className="size-5" />
-        <span className="sr-only">About this prototype</span>
+        <span className="sr-only">About</span>
       </NavLink>
       <button
         type="button"

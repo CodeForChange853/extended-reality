@@ -1,11 +1,11 @@
 import { cacheSupported, setSimulatedOffline, useConnection } from '../lib/offline.js'
 
-function describe({ offline, simulated, cacheReady }) {
+function describe({ offline, cacheReady }) {
   if (offline && cacheReady) {
     return {
       tone: 'bg-accent-soft text-accent-ink',
       dot: 'bg-accent',
-      title: simulated ? 'Offline (simulated)' : 'Offline',
+      title: 'Offline',
       text: 'Guides are running from the cache.',
     }
   }
@@ -13,7 +13,7 @@ function describe({ offline, simulated, cacheReady }) {
     return {
       tone: 'bg-danger-soft text-danger-ink',
       dot: 'bg-danger',
-      title: simulated ? 'Offline (simulated)' : 'Offline',
+      title: 'Offline',
       text: 'The offline cache is not ready. Do not reload.',
     }
   }
@@ -53,7 +53,7 @@ export default function OfflineBadge() {
           onChange={(event) => setSimulatedOffline(event.target.checked)}
           className="size-4 accent-accent"
         />
-        Simulate offline mode
+        Work offline
       </label>
     </div>
   )

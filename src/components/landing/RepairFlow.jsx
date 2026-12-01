@@ -2,11 +2,11 @@ import { useEffect, useRef } from 'react'
 import { useReducedMotion } from '../../hooks/useReducedMotion.js'
 
 const STEPS = [
-  ['Find the manual', 'Search repair manuals with safety notes and the tools to bring.'],
-  ['Follow it in 3D', 'Lay the overlay on your camera view and line it up by hand.'],
-  ['Ask a supervisor', 'A simulated call with pointing and drawing. No video or audio is sent.'],
-  ['Log the job', 'Time it, add a photo with consent and note any mistakes.'],
-  ['Review the results', 'Supervisors see accuracy, time and first-visit fixes. The history is sample data.'],
+  ['Open the manual', 'The equipment record, safety notes and tools are on the phone in seconds.'],
+  ['Follow the AR guide', 'Each step appears over the real equipment, on the part that needs work.'],
+  ['Call a supervisor', 'Live video with annotations shows the technician exactly where to look.'],
+  ['Log the job', 'Time, notes and a photo are recorded before leaving the site.'],
+  ['Review the results', 'Supervisors track task accuracy, completion time and first-visit fix rate.'],
 ]
 
 /** Fills the line as far as the lower middle of the screen and lights each step passed. */

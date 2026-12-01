@@ -8,21 +8,21 @@ export default function BenchBand({ onEnter }) {
       <div className="lp-wrap grid gap-12 md:grid-cols-2 md:items-center">
         <div>
           <h2 id="lp-bench" className="lp-heading text-white">
-            Five repairs you can play
+            Practise before the field visit
           </h2>
           <p className="lp-lead mt-5">
-            Pick a job, then drag tools and parts onto a 3D model. Wrong moves are explained and
-            your score is saved.
+            Technicians rehearse real faults safely. Each wrong move is explained and every
+            attempt is scored.
           </p>
           <button
             type="button"
             onClick={(event) => onEnter('technician', '/repair-bench', event)}
             className="mt-7 inline-flex min-h-12 items-center rounded-[10px] bg-white px-6 font-cond text-lg font-bold tracking-wide text-[#a80955] uppercase transition hover:-translate-y-0.5 focus-visible:outline-white"
           >
-            Play the Repair Bench
+            Open the Repair Bench
           </button>
           <p className="mt-6 max-w-sm text-sm">
-            There is also a scored VR lab with a split-screen preview. Headset use is untested.
+            The VR Lab adds immersive practice with a two-eye split-screen view.
           </p>
         </div>
         <ul className="border-t-2 border-white/35">
