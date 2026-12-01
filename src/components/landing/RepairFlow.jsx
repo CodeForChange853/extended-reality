@@ -10,7 +10,7 @@ const STEPS = [
 export default function RepairFlow() {
   return (
     <section aria-labelledby="lp-flow" className="lp-wrap grid gap-10 py-24 md:grid-cols-[2fr_3fr] md:py-36">
-      <h2 id="lp-flow" className="lp-heading self-start md:sticky md:top-28">
+      <h2 id="lp-flow" tabIndex={-1} className="lp-heading self-start outline-none md:sticky md:top-28">
         One repair, start to finish
       </h2>
       <ol className="relative">

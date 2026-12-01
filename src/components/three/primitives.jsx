@@ -17,16 +17,25 @@ export function Glow({ color = null, children }) {
   return <Highlight.Provider value={color}>{children}</Highlight.Provider>
 }
 
-/** How far a model is pulled apart: a ref from 0 (together) to 1, or null. */
+/**
+ * How far a model is pulled apart: a ref from 0 (together) to 1, or null. Give it a
+ * `share(id, offset)` method as well to let each piece travel at its own pace.
+ */
 export const Explode = createContext(null)
 
+/**
+ * { color, level }: lights the active part in one colour at the strength in the `level`
+ * ref, in place of the part's own colour and pulse. For views that only draw on change.
+ */
+export const Spotlight = createContext(null)
+
 /** A piece that moves by `offset` model units when the model is pulled apart. */
-export function Layer({ offset, children }) {
+export function Layer({ id, offset, children }) {
   const progress = useContext(Explode)
   const group = useRef(null)
 
   useFrame(() => {
-    const share = progress?.current ?? 0
+    const share = progress?.share?.(id, offset) ?? progress?.current ?? 0
     group.current.position.set(offset[0] * share, offset[1] * share, offset[2] * share)
   })
 
@@ -41,7 +50,7 @@ export function Part({ id, color, activeId, onSelect, explode = TOGETHER, childr
 
   return (
     <Highlight.Provider value={id === activeId ? color : null}>
-      <Layer offset={explode}>
+      <Layer id={id} offset={explode}>
         <group
           onClick={(event) => {
             // A drag that rotates the camera should not also select a part
@@ -65,13 +74,14 @@ export function Part({ id, color, activeId, onSelect, explode = TOGETHER, childr
 function Surface({ color, metalness = 0.05, roughness = 0.75 }) {
   const highlight = useContext(Highlight)
   const ghost = useContext(Ghost)
+  const spotlight = useContext(Spotlight)
   const material = useRef(null)
   const seeThrough = ghost != null
 
   useFrame(() => {
     if (!material.current) return
-    const pulse = 0.45 + 0.3 * Math.sin(performance.now() / 220)
-    material.current.emissiveIntensity = highlight ? pulse : 0
+    const strength = spotlight ? spotlight.level.current : 0.45 + 0.3 * Math.sin(performance.now() / 220)
+    material.current.emissiveIntensity = highlight ? strength : 0
   })
 
   return (
@@ -86,7 +96,7 @@ function Surface({ color, metalness = 0.05, roughness = 0.75 }) {
       color={color}
       metalness={metalness}
       roughness={roughness}
-      emissive={highlight ?? '#000000'}
+      emissive={highlight ? (spotlight?.color ?? highlight) : '#000000'}
       emissiveIntensity={0}
     />
   )

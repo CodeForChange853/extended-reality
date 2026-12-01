@@ -2,7 +2,8 @@ import { useEffect, useRef } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import BenchBand from '../components/landing/BenchBand.jsx'
 import RepairFlow from '../components/landing/RepairFlow.jsx'
-import { RoleButtons, RoleRows } from '../components/landing/RoleButtons.jsx'
+import { RoleRows } from '../components/landing/RoleButtons.jsx'
+import Teardown from '../components/landing/Teardown.jsx'
 import Logo from '../components/ui/Logo.jsx'
 import ThemeToggle from '../components/ui/ThemeToggle.jsx'
 import { LIMITS } from '../data/limits.js'
@@ -72,20 +73,7 @@ export default function Landing() {
       </header>
 
       <main>
-        <section
-          aria-labelledby="lp-title"
-          className="lp-wrap flex min-h-svh flex-col justify-center gap-6 pt-20 pb-10"
-        >
-          <h1 id="lp-title" className="lp-title max-w-[9em]">
-            See inside before you open it
-          </h1>
-          <p className="lp-lead">
-            XR FieldAssist is a browser prototype for facilities and ICT field work, with 3D repair
-            guides, hands-on practice and job records.
-          </p>
-          <RoleButtons onEnter={enter} />
-        </section>
-
+        <Teardown onEnter={enter} />
         <RepairFlow />
         <BenchBand onEnter={enter} />
 
