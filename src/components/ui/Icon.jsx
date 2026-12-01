@@ -31,6 +31,9 @@ const PATHS = {
   blower: 'M9 13h9v15H9zM11 13V8h5v5M16 8h5M24 6l3-2M24 9h4M24 12l3 2',
   cloth: 'M5 8c4-3 7 2 11 0s7-3 11 0v17c-4-3-7-2-11 0s-7 3-11 0zM11 14l4 4M17 13l5 5',
   brush: 'M28 4 18 14M15 12l5 5-3 3-5-5zM12 15l-7 6M14.500 17.500l-6 7M17 20l-5 8',
+  sound: 'M5 12h5l7-6v20l-7-6H5zM21 11.500a7 7 0 0 1 0 9M24.500 7.500a12.500 12.500 0 0 1 0 17',
+  mute: 'M5 12h5l7-6v20l-7-6H5zM22 12.500l7 7M29 12.500l-7 7',
+  explode: 'M16 11.500l5.500 3v7L16 24.500l-5.500-3v-7zM16 3v5M5 6.500l4.500 4M27 6.500l-4.500 4M5 28l4.500-3.500M27 28l-4.500-3.500',
 }
 
 export default function Icon({ name, className = 'size-6', strokeWidth = 2.2 }) {

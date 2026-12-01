@@ -34,13 +34,16 @@ export default function CameraRig({
   labelColumns,
   autoRotate,
   apiRef,
+  spread = 1,
 }) {
   const camera = useThree((state) => state.camera)
   const size = useThree((state) => state.size)
   const controls = useRef(null)
   const goal = useRef(null)
   const { radius, view, parts } = EQUIPMENT[visual]
-  const distance = fitDistance(size, radius, camera.fov, labelColumns)
+  const fit = fitDistance(size, radius, camera.fov, labelColumns)
+  // `spread` backs the camera away, for a model that has been pulled apart
+  const distance = fit * spread
 
   const target = () => controls.current?.target ?? new Vector3()
   const current = () => new Spherical().setFromVector3(camera.position.clone().sub(target()))
@@ -66,11 +69,21 @@ export default function CameraRig({
     next.radius = distance
     if (goal.current) goal.current.radius = distance
     place(next)
-  }, [distance])
+  }, [fit])
 
   useEffect(() => {
     if (follow) goal.current = spherical(parts[focusId]?.view ?? view, distance)
   }, [visual, focusId, follow])
+
+  // Glide out or back in. The first render is already at the right distance.
+  const spreadBefore = useRef(spread)
+  useEffect(() => {
+    if (spreadBefore.current === spread) return
+    spreadBefore.current = spread
+    const next = goal.current ?? current()
+    next.radius = distance
+    goal.current = next
+  }, [spread])
 
   useImperativeHandle(apiRef, () => ({
     rotate(degrees) {

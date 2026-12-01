@@ -2,7 +2,7 @@
 import { useFrame } from '@react-three/fiber'
 import { useRef } from 'react'
 import { CatmullRomCurve3, TubeGeometry, Vector3 } from 'three'
-import { Block, Glow, Label } from '../primitives.jsx'
+import { Block, Cylinder, Glow, Label } from '../primitives.jsx'
 import Mover from './Mover.jsx'
 
 const DANGER = '#ff3b1f'
@@ -161,6 +161,65 @@ export function Grime({ smudges, clean }) {
           <meshBasicMaterial color="#241407" transparent opacity={0.45} depthWrite={false} />
         </mesh>
       ))}
+    </group>
+  )
+}
+
+const FACE_FRONT = [Math.PI / 2, 0, 0]
+const LIE_FLAT = [-Math.PI / 2, 0, 0]
+
+/** Unscrews to the dish, or flies back and screws in. Screws follow one another. */
+function Screw({ spot, index, out, dish, up }) {
+  const group = useRef(null)
+  const turner = useRef(null)
+  const motion = useRef({ out, wait: 0, p: out ? 1 : 0 })
+
+  useFrame((_, delta) => {
+    const m = motion.current
+    if (m.out !== out) {
+      m.out = out
+      m.wait = index * 0.3
+    }
+    if (m.wait > 0) m.wait -= delta
+    else m.p = Math.min(1, Math.max(0, m.p + (out ? delta : -delta) / 0.8))
+
+    const turn = Math.min(1, m.p * 2)
+    const flight = Math.max(0, m.p * 2 - 1)
+    // First it rises out of its hole, then it flies to its place in the dish
+    const raised = [spot[0], spot[1] + (up ? turn * 0.55 : 0), spot[2] + (up ? 0 : turn * 0.55)]
+    const rest = [dish[0] + (index % 2) * 0.3 - 0.15, dish[1], dish[2] + Math.floor(index / 2) * 0.3 - 0.15]
+    group.current.position.set(
+      raised[0] + (rest[0] - raised[0]) * flight,
+      raised[1] + (rest[1] - raised[1]) * flight + Math.sin(Math.PI * flight) * 0.8,
+      raised[2] + (rest[2] - raised[2]) * flight,
+    )
+    turner.current.rotation.z = turn * 22
+  })
+
+  return (
+    <group ref={group} position={spot}>
+      <group rotation={up ? LIE_FLAT : [0, 0, 0]}>
+        <group ref={turner}>
+          <Cylinder radius={0.13} height={0.09} rotation={FACE_FRONT} color="#e8edf2" metalness={0.8} roughness={0.3} />
+          <Block size={[0.17, 0.035, 0.02]} position={[0, 0, 0.055]} color="#26313d" />
+          <Block size={[0.035, 0.17, 0.02]} position={[0, 0, 0.055]} color="#26313d" />
+          <Cylinder radius={0.045} height={0.25} position={[0, 0, -0.15]} rotation={FACE_FRONT} color="#9aa5ae" metalness={0.7} />
+        </group>
+      </group>
+    </group>
+  )
+}
+
+/** Screws and the dish they go to. `up` means they point upwards, not forwards. */
+export function Screws({ spots, out, dish, up = false, glow }) {
+  return (
+    <group>
+      <Cylinder radius={0.48} height={0.1} position={[dish[0], 0.05, dish[2]]} color="#26313d" metalness={0.4} />
+      <Glow color={glow('screws')}>
+        {spots.map((spot, index) => (
+          <Screw key={index} spot={spot} index={index} out={out} dish={dish} up={up} />
+        ))}
+      </Glow>
     </group>
   )
 }

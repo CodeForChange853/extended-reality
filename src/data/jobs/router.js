@@ -1,0 +1,151 @@
+import { plugInStep, plugPart, trayZone, unplugStep } from './shared.js'
+
+const SOCKET = [-2.38, 0.55, 0.3]
+const WAN = [0.1, 0.62, 1.62]
+const LID = { position: [0, 1.42, 0] }
+export const ROUTER_SCREWS = [
+  [-1.9, 1.55, -1.1],
+  [1.9, 1.55, -1.1],
+  [-1.9, 1.55, 1.1],
+  [1.9, 1.55, 1.1],
+]
+
+const lidOff = (at) => at.lid === 'tray'
+
+export const router = {
+  id: 'router',
+  title: 'Router has no network',
+  equipment: 'Router',
+  assetId: 'a-router',
+  brief: 'A hot, dusty router with a damaged uplink cable has taken the room offline.',
+  finale: 'The network is back!',
+  sound: 'online',
+  tools: ['screwdriver', 'strap', 'blower', 'cloth'],
+  parts: {
+    plug: plugPart(SOCKET),
+    lid: {
+      name: 'Top lid',
+      start: 'case',
+      heldScale: 0.5,
+      poses: { case: LID, tray: { position: [-4.4, 0.16, -0.65], scale: 0.68 } },
+    },
+    oldcable: {
+      name: 'Damaged cable',
+      start: 'wan',
+      heldScale: 1.3,
+      poses: { wan: { position: WAN }, tray: { position: [-5.15, 0.55, 1.2] } },
+    },
+    newcable: {
+      name: 'New cable',
+      start: 'tray',
+      heldScale: 1.3,
+      poses: { wan: { position: WAN }, tray: { position: [-3.95, 0.55, 0.75] } },
+    },
+  },
+  zones: {
+    socket: { name: 'Power socket', radius: 55, spots: [SOCKET] },
+    chassis: { name: 'Metal chassis', radius: 55, spots: [[2.25, 0.7, 0.2]] },
+    screws: {
+      name: 'Lid screws',
+      radius: 40,
+      spots: ROUTER_SCREWS,
+      on: 'lid',
+      up: true,
+      when: (at) => !lidOff(at),
+    },
+    case: {
+      name: (at) => (lidOff(at) ? 'Open case' : 'Top lid'),
+      radius: 75,
+      spots: (at) => (lidOff(at) ? [[0.85, 0.85, -0.15]] : [[0, 1.55, 0]]),
+    },
+    fan: { name: 'Cooling fan', radius: 55, spots: [[-0.9, 0.85, -0.2]], when: lidOff },
+    wan: { name: 'WAN port', radius: 45, spots: [WAN] },
+    button: { name: 'Power button', radius: 45, spots: [[1.75, 0.58, 1.58]], press: true },
+    tray: trayZone,
+  },
+  steps: [
+    unplugStep('router'),
+    {
+      id: 'ground',
+      item: 'strap',
+      target: 'chassis',
+      title: 'Protect against static',
+      instruction: 'Ground yourself to the case before opening it.',
+      hint: 'Drag the wrist strap onto the metal chassis.',
+      done: 'You are grounded.',
+    },
+    {
+      id: 'loosen',
+      item: 'screwdriver',
+      target: 'screws',
+      title: 'Free the lid',
+      instruction: 'Take out what is holding the top lid on.',
+      hint: 'Drag the screwdriver onto the lid screws.',
+      done: 'The screws are out.',
+    },
+    {
+      id: 'open',
+      item: 'lid',
+      target: 'tray',
+      title: 'Open the router',
+      instruction: 'Set the top lid aside.',
+      hint: 'Drag the top lid into the parts tray.',
+      done: 'The router is open.',
+    },
+    {
+      id: 'dust',
+      item: 'blower',
+      target: 'fan',
+      title: 'Cool it down',
+      instruction: 'Dust is making the router overheat. Clean the fan without touching it.',
+      hint: 'Drag the air blower onto the cooling fan.',
+      done: 'Air can flow again.',
+    },
+    {
+      id: 'close',
+      item: 'lid',
+      target: 'case',
+      title: 'Close the router',
+      instruction: 'Put the top lid back on.',
+      hint: 'Drag the top lid from the tray onto the open case.',
+      done: 'The lid is on.',
+    },
+    {
+      id: 'secure',
+      item: 'screwdriver',
+      target: 'screws',
+      title: 'Secure the lid',
+      instruction: 'Make sure the lid cannot come loose.',
+      hint: 'Drag the screwdriver onto the lid screws.',
+      done: 'The lid is secure.',
+    },
+    {
+      id: 'pull',
+      item: 'oldcable',
+      target: 'tray',
+      title: 'Remove the bad cable',
+      instruction: 'The uplink cable has a broken clip. Take it out.',
+      hint: 'Drag the damaged cable into the parts tray.',
+      done: 'Damaged cable removed.',
+    },
+    {
+      id: 'patch',
+      item: 'newcable',
+      target: 'wan',
+      title: 'Connect a new cable',
+      instruction: 'Plug the replacement into the uplink port.',
+      hint: 'Drag the new cable from the tray onto the WAN port.',
+      done: 'Click! The uplink is connected.',
+    },
+    plugInStep,
+    {
+      id: 'start',
+      item: 'hand',
+      target: 'button',
+      title: 'Bring it online',
+      instruction: 'Start the router and watch the status lights.',
+      hint: 'Click the power button on the front.',
+      done: 'The network is back!',
+    },
+  ],
+}

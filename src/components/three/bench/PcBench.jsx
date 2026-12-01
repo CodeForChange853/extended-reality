@@ -14,6 +14,7 @@ import {
   PopIn,
   range,
   scatter,
+  Screws,
   Sparkles,
   Table,
   Tray,
@@ -21,7 +22,6 @@ import {
 import { StrapBand, ToolAction } from './tools.jsx'
 
 const SUCCESS = '#2fc59f'
-const FACE_FRONT = [Math.PI / 2, 0, 0]
 const DISH = [3.05, 0.16, 2.05]
 const OUTLET = [-2.75, 0.2, -1.55]
 // Most of the dust chokes the cooler, the rest lies on the power supply
@@ -115,44 +115,6 @@ function PanelModel({ clean }) {
   )
 }
 
-/** Unscrews to the dish, or flies back and screws in. Screws follow one another. */
-function Screw({ spot, index, out }) {
-  const group = useRef(null)
-  const motion = useRef({ out, wait: 0, p: out ? 1 : 0 })
-
-  useFrame((_, delta) => {
-    const m = motion.current
-    if (m.out !== out) {
-      m.out = out
-      m.wait = index * 0.3
-    }
-    if (m.wait > 0) m.wait -= delta
-    else m.p = Math.min(1, Math.max(0, m.p + (out ? delta : -delta) / 0.8))
-
-    const [x, y, z] = spot
-    const turn = Math.min(1, m.p * 2)
-    const flight = Math.max(0, m.p * 2 - 1)
-    const raised = z + turn * 0.55
-    const dishX = DISH[0] + (index % 2) * 0.3 - 0.15
-    const dishZ = DISH[2] + Math.floor(index / 2) * 0.3 - 0.15
-    group.current.position.set(
-      x + (dishX - x) * flight,
-      y + (DISH[1] - y) * flight + Math.sin(Math.PI * flight) * 0.8,
-      raised + (dishZ - raised) * flight,
-    )
-    group.current.rotation.z = turn * 22
-  })
-
-  return (
-    <group ref={group} position={spot}>
-      <Cylinder radius={0.13} height={0.09} rotation={FACE_FRONT} color="#e8edf2" metalness={0.8} roughness={0.3} />
-      <Block size={[0.17, 0.035, 0.02]} position={[0, 0, 0.055]} color="#26313d" />
-      <Block size={[0.035, 0.17, 0.02]} position={[0, 0, 0.055]} color="#26313d" />
-      <Cylinder radius={0.045} height={0.25} position={[0, 0, -0.15]} rotation={FACE_FRONT} color="#9aa5ae" metalness={0.7} />
-    </group>
-  )
-}
-
 function Monitor({ running }) {
   return (
     <group position={[4.35, 0, -0.55]} rotation={[0, -0.28, 0]}>
@@ -207,13 +169,7 @@ export default function PcBench({ done, at, held, pointer, flash, action }) {
       <Block size={[0.75, 0.4, 0.6]} position={OUTLET} color="#fff2f8" radius={0.08} />
       <LiveCable from={OUTLET} plug={plug} />
 
-      {/* screw dish */}
-      <Cylinder radius={0.48} height={0.1} position={[DISH[0], 0.05, DISH[2]]} color="#26313d" metalness={0.4} />
-      <Glow color={glow('screws')}>
-        {PC_SCREWS.map((spot, index) => (
-          <Screw key={index} spot={spot} index={index} out={screwsOut} />
-        ))}
-      </Glow>
+      <Screws spots={PC_SCREWS} out={screwsOut} dish={DISH} glow={glow} />
 
       {/* power button and light, on top of the case */}
       <Glow color={glow('button')}>
@@ -246,7 +202,7 @@ export default function PcBench({ done, at, held, pointer, flash, action }) {
         </group>
       )}
 
-      {action && <ToolAction key={action.key} tool={action.item} spots={action.spots} sweep={action.sweep} />}
+      {action && <ToolAction key={action.id} {...action} />}
     </group>
   )
 }

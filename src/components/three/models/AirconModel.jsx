@@ -4,12 +4,20 @@ import { Block, Cable, Cylinder, Label, Part } from '../primitives.jsx'
 const range = (count) => Array.from({ length: count }, (_, i) => i)
 
 export default function AirconModel({ activeId, onSelect }) {
-  const part = (id) => ({ id, activeId, onSelect, color: EQUIPMENT.aircon.parts[id].color })
+  const part = (id) => {
+    const { color, explode } = EQUIPMENT.aircon.parts[id]
+    return { id, activeId, onSelect, color, explode }
+  }
 
   return (
     <group>
       <Block size={[8.6, 2.8, 2.2]} position={[0, 0.1, 0]} color="#f2edf4" radius={0.45} />
       <Block size={[8.64, 0.08, 2.24]} position={[0, -0.62, 0]} color="#ff3d9a" radius={0.03} />
+
+      {/* cooling fins, uncovered when the front cover comes away */}
+      {range(40).map((i) => (
+        <Block key={i} size={[0.07, 1.4, 0.02]} position={[-3.7 + i * 0.19, 0.4, 1.105]} color="#9fc3dc" metalness={0.6} />
+      ))}
 
       <Part {...part('filter')}>
         <Block size={[7.4, 0.1, 1.5]} position={[0, 1.5, 0]} color="#c9c1cf" radius={0.04} />

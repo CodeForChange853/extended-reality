@@ -4,6 +4,7 @@
  * anchor: the part's position in model units
  * normal: the direction the part faces, used to dim its label when it turns away
  * view:   [azimuth, elevation] in degrees that shows the part best
+ * explode: how far the part moves when the model is pulled apart
  * side:   which column its label sits in; order within a side is top to bottom
  */
 const COLORS = {
@@ -37,6 +38,7 @@ export const EQUIPMENT = {
         anchor: [-3.37, 0.85, -1.63],
         normal: [-0.5, 1, 0],
         view: [-45, 48],
+        explode: [-1.6, 0.7, 0],
       },
       cmos: {
         title: 'CMOS battery',
@@ -47,6 +49,7 @@ export const EQUIPMENT = {
         anchor: [-0.2, 0.32, 1.4],
         normal: UP,
         view: [-8, 60],
+        explode: [0, 1.4, 0.7],
       },
       ram: {
         title: 'Memory slots',
@@ -57,6 +60,7 @@ export const EQUIPMENT = {
         anchor: [1.49, 1, -1.46],
         normal: UP,
         view: [22, 48],
+        explode: [0.5, 2.3, -0.6],
       },
       atxPower: {
         title: '24-pin power',
@@ -67,6 +71,7 @@ export const EQUIPMENT = {
         anchor: [2.87, 0.7, -1.23],
         normal: UP,
         view: [42, 46],
+        explode: [1.8, 1.1, 0],
       },
       resetPin: {
         title: 'Reset pins',
@@ -77,6 +82,7 @@ export const EQUIPMENT = {
         anchor: [2.3, 0.45, 2.61],
         normal: UP,
         view: [25, 55],
+        explode: [0.8, 0.9, 1.2],
       },
     },
   },
@@ -95,6 +101,7 @@ export const EQUIPMENT = {
         anchor: [-3.57, -0.2, 2.35],
         normal: FRONT,
         view: [-26, 16],
+        explode: [-0.9, 0, 1.8],
       },
       console: {
         title: 'Console port',
@@ -105,6 +112,7 @@ export const EQUIPMENT = {
         anchor: [-0.79, -0.2, 2.35],
         normal: FRONT,
         view: [-12, 16],
+        explode: [-0.35, 0, 1.7],
       },
       reset: {
         title: 'Reset button',
@@ -115,6 +123,7 @@ export const EQUIPMENT = {
         anchor: [-1.86, -0.5, 2.3],
         normal: FRONT,
         view: [-20, 10],
+        explode: [-0.5, -0.1, 2.9],
       },
       leds: {
         title: 'Status lights',
@@ -125,6 +134,7 @@ export const EQUIPMENT = {
         anchor: [2.74, 0.8, 2.3],
         normal: FRONT,
         view: [18, 24],
+        explode: [0.8, 0.8, 1.6],
       },
       wan: {
         title: 'WAN port',
@@ -135,6 +145,7 @@ export const EQUIPMENT = {
         anchor: [0.43, -0.2, 2.35],
         normal: FRONT,
         view: [6, 16],
+        explode: [0.2, 0.05, 2.4],
       },
       lan: {
         title: 'LAN ports',
@@ -145,6 +156,7 @@ export const EQUIPMENT = {
         anchor: [2.59, -0.2, 2.35],
         normal: FRONT,
         view: [26, 16],
+        explode: [1.3, 0, 1.7],
       },
     },
   },
@@ -163,6 +175,7 @@ export const EQUIPMENT = {
         anchor: [-2.4, 1.4, 1.2],
         normal: UP,
         view: [-18, 46],
+        explode: [-0.8, 1.9, 0.4],
       },
       lens: {
         title: 'Lens',
@@ -173,6 +186,7 @@ export const EQUIPMENT = {
         anchor: [-1.9, -0.1, 3.4],
         normal: FRONT,
         view: [-22, 14],
+        explode: [-0.4, 0, 2.2],
       },
       ports: {
         title: 'Input ports',
@@ -183,6 +197,7 @@ export const EQUIPMENT = {
         anchor: [0.6, -0.2, -2.85],
         normal: BACK,
         view: [160, 18],
+        explode: [0, 0, -2],
       },
       lamp: {
         title: 'Lamp cover',
@@ -193,6 +208,7 @@ export const EQUIPMENT = {
         anchor: [1.9, 1.36, -0.6],
         normal: UP,
         view: [28, 50],
+        explode: [0.6, 2.2, -0.3],
       },
       filter: {
         title: 'Air filter',
@@ -203,6 +219,7 @@ export const EQUIPMENT = {
         anchor: [4.15, 0, 0.6],
         normal: RIGHT,
         view: [68, 18],
+        explode: [1.9, 0, 0.3],
       },
     },
   },
@@ -221,6 +238,7 @@ export const EQUIPMENT = {
         anchor: [-2.65, 0.75, 2.62],
         normal: FRONT,
         view: [-24, 18],
+        explode: [-1.3, 0.3, 1.2],
       },
       ports: {
         title: 'USB and network',
@@ -231,6 +249,7 @@ export const EQUIPMENT = {
         anchor: [-1.7, -0.35, -2.55],
         normal: BACK,
         view: [200, 18],
+        explode: [-0.5, 0, -1.9],
       },
       cover: {
         title: 'Top cover',
@@ -241,6 +260,7 @@ export const EQUIPMENT = {
         anchor: [-0.6, 1.95, -0.5],
         normal: UP,
         view: [18, 52],
+        explode: [0, 2, -0.2],
       },
       toner: {
         title: 'Toner cartridge',
@@ -251,6 +271,7 @@ export const EQUIPMENT = {
         anchor: [1.3, 0.42, 2.75],
         normal: FRONT,
         view: [20, 20],
+        explode: [0.2, 0.3, 2.5],
       },
       tray: {
         title: 'Paper tray',
@@ -261,6 +282,7 @@ export const EQUIPMENT = {
         anchor: [1.7, -0.85, 2.95],
         normal: FRONT,
         view: [26, 14],
+        explode: [0, -0.25, 2.3],
       },
     },
   },
@@ -279,6 +301,7 @@ export const EQUIPMENT = {
         anchor: [-1.6, 1.56, 0],
         normal: UP,
         view: [-16, 46],
+        explode: [0, 1.8, 0],
       },
       coil: {
         title: 'Cooling coil',
@@ -289,6 +312,7 @@ export const EQUIPMENT = {
         anchor: [-4.4, 0.35, 0.2],
         normal: LEFT,
         view: [-62, 14],
+        explode: [-1.8, 0.2, 0],
       },
       drain: {
         title: 'Drain hose',
@@ -299,6 +323,7 @@ export const EQUIPMENT = {
         anchor: [-3.55, -1.95, 0.9],
         normal: FRONT,
         view: [-28, 8],
+        explode: [-0.9, -0.05, 0.7],
       },
       panel: {
         title: 'Front cover',
@@ -309,6 +334,7 @@ export const EQUIPMENT = {
         anchor: [1.3, 0.5, 1.22],
         normal: FRONT,
         view: [18, 14],
+        explode: [0, 0.5, 2.4],
       },
       louver: {
         title: 'Air louver',
@@ -319,6 +345,7 @@ export const EQUIPMENT = {
         anchor: [1.8, -0.98, 1.3],
         normal: FRONT,
         view: [22, 2],
+        explode: [0, -0.45, 1.5],
       },
       power: {
         title: 'Power cable',
@@ -329,6 +356,7 @@ export const EQUIPMENT = {
         anchor: [4.35, -0.5, 0.2],
         normal: RIGHT,
         view: [60, 12],
+        explode: [1.7, 0, 0],
       },
     },
   },

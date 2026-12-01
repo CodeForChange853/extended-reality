@@ -86,19 +86,20 @@ function Timed({ seconds, update, children }) {
   return over ? null : <group ref={group}>{children}</group>
 }
 
-function DriveScrews({ spots }) {
+function DriveScrews({ spots, up }) {
   const step = 0.3
   return (
     <Timed
       seconds={step * spots.length + 0.25}
       update={(t, group) => {
         const [x, y, z] = spots[Math.min(spots.length - 1, Math.floor(t / step))]
-        group.position.set(x, y, z + 0.2 + 0.18 * Math.abs(Math.sin((t * Math.PI) / step)))
+        const lift = 0.2 + 0.18 * Math.abs(Math.sin((t * Math.PI) / step))
+        group.position.set(x, y + (up ? lift : 0), z + (up ? 0 : lift))
         group.children[0].rotation.y = t * 26
       }}
     >
-      {/* turned so the tip points into the screen */}
-      <group rotation={FACE_FRONT}>
+      {/* the tip points down at a screw on top, or into the screen at one facing front */}
+      <group rotation={up ? [0, 0, 0] : FACE_FRONT}>
         <Screwdriver />
       </group>
     </Timed>
@@ -191,11 +192,11 @@ function Scrub({ spot: [x, y, z], sweep: [width] }) {
 }
 
 /** Plays the animation for a tool that has just been used on the right place. */
-export function ToolAction({ tool, spots, sweep = [0.9, 0.5] }) {
-  if (tool === 'screwdriver') return <DriveScrews spots={spots} />
-  if (tool === 'blower') return <Puffs spot={spots[0]} />
-  if (tool === 'cloth') return <Wipe spot={spots[0]} sweep={sweep} />
-  if (tool === 'brush') return <Scrub spot={spots[0]} sweep={sweep} />
+export function ToolAction({ item, spots, sweep = [0.9, 0.5], up }) {
+  if (item === 'screwdriver') return <DriveScrews spots={spots} up={up} />
+  if (item === 'blower') return <Puffs spot={spots[0]} />
+  if (item === 'cloth') return <Wipe spot={spots[0]} sweep={sweep} />
+  if (item === 'brush') return <Scrub spot={spots[0]} sweep={sweep} />
   // The wrist strap animates itself as it clips on
   return null
 }

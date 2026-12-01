@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { signOut } from '../lib/auth.js'
 import { resetData } from '../lib/store.js'
 import { ROLES } from '../nav.js'
+import SoundToggle from './SoundToggle.jsx'
 import Icon from './ui/Icon.jsx'
 
 const ICON_BUTTON =
@@ -31,6 +32,7 @@ export default function UserMenu({ user }) {
         </p>
         <p className="text-[13px] leading-tight text-accent-deep">{ROLES[user.role]}</p>
       </div>
+      <SoundToggle />
       {user.role === 'admin' && (
         <button
           type="button"

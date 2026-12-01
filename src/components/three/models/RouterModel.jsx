@@ -1,5 +1,5 @@
 import { EQUIPMENT } from '../../../data/equipment.js'
-import { Block, Cylinder, Label, Part } from '../primitives.jsx'
+import { Block, Cylinder, Label, Layer, Part } from '../primitives.jsx'
 
 // Ports sit on the +z panel. x() maps the panel's plan coordinates to model units.
 const x = (value) => (value - 400) / 70
@@ -18,15 +18,20 @@ function Socket({ position, size, color, hole = [size[0] * 0.62, size[1] * 0.55]
 }
 
 export default function RouterModel({ activeId, onSelect }) {
-  const part = (id) => ({ id, activeId, onSelect, color: EQUIPMENT.router.parts[id].color })
+  const part = (id) => {
+    const { color, explode } = EQUIPMENT.router.parts[id]
+    return { id, activeId, onSelect, color, explode }
+  }
 
   return (
     <group>
       <Block size={[8.86, 2.5, 4.4]} color="#2b4058" radius={0.18} />
-      <Block size={[8.4, 0.08, 3.9]} position={[0, 1.27, 0]} color="#4c6079" radius={0.03} />
-      {range(7).map((i) => (
-        <Block key={i} size={[6.4, 0.03, 0.1]} position={[0, 1.32, -1.35 + i * 0.45]} color="#1b2c44" />
-      ))}
+      <Layer offset={[0, 2, 0]}>
+        <Block size={[8.4, 0.08, 3.9]} position={[0, 1.27, 0]} color="#4c6079" radius={0.03} />
+        {range(7).map((i) => (
+          <Block key={i} size={[6.4, 0.03, 0.1]} position={[0, 1.32, -1.35 + i * 0.45]} color="#1b2c44" />
+        ))}
+      </Layer>
       {[-3.7, 3.7].flatMap((px) =>
         [-1.6, 1.6].map((pz) => (
           <Cylinder key={`${px}-${pz}`} radius={0.28} height={0.22} position={[px, -1.36, pz]} color="#1b2c44" />
@@ -35,10 +40,12 @@ export default function RouterModel({ activeId, onSelect }) {
 
       {/* antennas */}
       {[-3.5, 3.5].map((px) => (
-        <group key={px} position={[px, 0.7, -2.35]} rotation={[0, 0, px < 0 ? 0.18 : -0.18]}>
-          <Cylinder radius={0.22} height={0.3} rotation={ON_X_AXIS} color="#1b2c44" />
-          <Cylinder radius={0.12} height={2.6} position={[0, 1.4, -0.12]} color="#111c2b" />
-        </group>
+        <Layer key={px} offset={[px < 0 ? -1 : 1, 1.1, -0.6]}>
+          <group position={[px, 0.7, -2.35]} rotation={[0, 0, px < 0 ? 0.18 : -0.18]}>
+            <Cylinder radius={0.22} height={0.3} rotation={ON_X_AXIS} color="#1b2c44" />
+            <Cylinder radius={0.12} height={2.6} position={[0, 1.4, -0.12]} color="#111c2b" />
+          </group>
+        </Layer>
       ))}
 
       <Label text="NETWORK ROUTER" width={2.8} color="#bcd6cd" position={[-2.7, 0.85, FACE + 0.02]} />

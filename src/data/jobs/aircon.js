@@ -15,6 +15,7 @@ export const aircon = {
   assetId: 'a-aircon',
   brief: 'A clogged filter and a dusty cooling coil leave the room warm.',
   finale: 'Cool air is back!',
+  sound: 'breeze',
   tools: ['screwdriver', 'brush', 'blower', 'cloth'],
   parts: {
     // the socket is on the wall, so the plug faces backwards into it

@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { calloutsFor, EQUIPMENT } from '../data/equipment.js'
+import { playSound } from '../lib/sound.js'
 import Reticle from './Reticle.jsx'
 import CalloutLayer from './ui/CalloutLayer.jsx'
 import Toolbar from './ui/Toolbar.jsx'
@@ -54,6 +55,7 @@ export default function EquipmentStage({
   const [autoRotate, setAutoRotate] = useState(false)
   const [moveMode, setMoveMode] = useState(false)
   const [ghost, setGhost] = useState(defaultGhost)
+  const [exploded, setExploded] = useState(false)
   const camera = useRef(null)
   const callouts = useRef(null)
   const target = useRef(null)
@@ -87,7 +89,25 @@ export default function EquipmentStage({
       pressed: labels,
       onClick: () => setLabels((value) => !value),
     },
-    { id: 'reset', label: 'Reset view', icon: 'reset', onClick: () => camera.current?.reset() },
+    {
+      id: 'explode',
+      label: 'Exploded view: pull the parts apart',
+      icon: 'explode',
+      pressed: exploded,
+      onClick: () => {
+        playSound(exploded ? 'collapse' : 'explode')
+        setExploded(!exploded)
+      },
+    },
+    {
+      id: 'reset',
+      label: 'Reset view',
+      icon: 'reset',
+      onClick: () => {
+        setExploded(false)
+        camera.current?.reset()
+      },
+    },
   ]
 
   const project = (points, size, toScreen) => {
@@ -115,6 +135,7 @@ export default function EquipmentStage({
                   autoRotate={!live && autoRotate}
                   apiRef={camera}
                   pickRef={pickRef}
+                  exploded={exploded}
                 />
               </Suspense>
             </ViewerBoundary>

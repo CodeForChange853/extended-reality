@@ -13,6 +13,7 @@ import { useStatus } from '../hooks/useStatus.js'
 import { isComplete, doneSteps, locations, newRun, partsFor, starsFor, tryMove, zonesFor } from '../lib/bench.js'
 import { formatDate, formatDuration } from '../lib/format.js'
 import { saveBenchRun } from '../lib/records.js'
+import { playSound } from '../lib/sound.js'
 import { updateData, useData } from '../lib/store.js'
 
 const BenchViewer = lazy(() => import('../components/three/BenchViewer.jsx'))
@@ -108,10 +109,15 @@ export default function RepairBench() {
     if (next.feedback.ok) {
       setFlash(null)
       if (isTool) {
-        const { spots, sweep } = zonesFor(previous).find((zone) => zone.id === target)
-        setAction({ key: next.step, item, spots, sweep })
+        const { spots, sweep, up } = zonesFor(previous).find((zone) => zone.id === target)
+        setAction({ id: next.step, item, spots, sweep, up })
       }
+      let sound = 'place'
+      if (isTool) sound = item
+      else if (item === 'hand') sound = 'click'
+      playSound(sound)
     } else {
+      playSound('wrong')
       setFlash({ item, target, at: Date.now() })
       const slot = isTool && rack.current.querySelector(`[data-tool="${item}"]`)?.getBoundingClientRect()
       if (slot && point) {
@@ -120,6 +126,10 @@ export default function RepairBench() {
     }
 
     if (!isComplete(next)) return
+    // The equipment comes to life, then the fanfare, then one note per star as it appears
+    playSound(BENCH_JOBS[next.jobId].sound, 0.15)
+    playSound('success', 0.65)
+    for (let star = 1; star <= starsFor(next.wrong); star++) playSound(`star${star}`, 1.38 + star * 0.28)
     try {
       updateData((data) =>
         saveBenchRun(data, user.id, {
@@ -153,8 +163,11 @@ export default function RepairBench() {
 
     const onMove = (e) => {
       if (e.pointerId !== pointerId) return
-      if (!dragging && Math.hypot(e.clientX - startX, e.clientY - startY) < DRAG_PIXELS) return
-      dragging = true
+      if (!dragging) {
+        if (Math.hypot(e.clientX - startX, e.clientY - startY) < DRAG_PIXELS) return
+        dragging = true
+        playSound('pick')
+      }
       pointer.current = { x: e.clientX, y: e.clientY }
       if (chip.current) chip.current.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`
       const over = zoneAt(e.clientX, e.clientY)
@@ -185,7 +198,9 @@ export default function RepairBench() {
 
   // Without dragging: click a tool or part, then click where it goes
   const toggle = (item) => {
-    if (!skipClick.current) setSelected((current) => (current === item ? null : item))
+    if (skipClick.current) return
+    if (selected !== item) playSound('pick')
+    setSelected(selected === item ? null : item)
   }
   const placeOn = (zone) => {
     if (skipClick.current) return
@@ -309,9 +324,15 @@ export default function RepairBench() {
       <Card title={job.title} bodyClassName="space-y-4 overflow-auto">
         <p className="text-sm">{job.brief}</p>
         {Object.keys(BENCH_JOBS).length > 1 && (
-          <div role="group" aria-label="Repair jobs" className="flex flex-wrap gap-2">
+          <div role="group" aria-label="Repair jobs" className="grid grid-cols-3 gap-2">
             {Object.values(BENCH_JOBS).map((item) => (
-              <Button key={item.id} variant={item.id === jobId ? 'primary' : 'ghost'} aria-pressed={item.id === jobId} onClick={() => restart(item.id)}>
+              <Button
+                key={item.id}
+                variant={item.id === jobId ? 'primary' : 'ghost'}
+                className="!px-1 !text-sm"
+                aria-pressed={item.id === jobId}
+                onClick={() => restart(item.id)}
+              >
                 {item.equipment}
               </Button>
             ))}

@@ -198,7 +198,7 @@ export default function AirconBench({ done, at, held, pointer, flash, action }) 
         </group>
       )}
 
-      {action && <ToolAction key={action.key} tool={action.item} spots={action.spots} sweep={action.sweep} />}
+      {action && <ToolAction key={action.id} {...action} />}
     </group>
   )
 }

@@ -42,6 +42,7 @@ export function zonesFor(run) {
       spots: resolve(zone.spots, at),
       radius: zone.radius,
       sweep: zone.sweep,
+      up: zone.up,
       press: Boolean(zone.press),
       icon: zone.icon ?? 'power',
     }))

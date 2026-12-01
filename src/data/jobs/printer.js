@@ -15,6 +15,7 @@ export const printer = {
   assetId: 'a-printer',
   brief: 'Paper is stuck inside, toner has spilled and the cartridge is empty.',
   finale: 'The printer works!',
+  sound: 'print',
   tools: ['screwdriver', 'blower', 'cloth', 'brush'],
   parts: {
     plug: plugPart(SOCKET),

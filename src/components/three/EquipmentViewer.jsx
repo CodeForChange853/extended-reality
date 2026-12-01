@@ -9,7 +9,7 @@ import MotherboardModel from './models/MotherboardModel.jsx'
 import PrinterModel from './models/PrinterModel.jsx'
 import ProjectorModel from './models/ProjectorModel.jsx'
 import RouterModel from './models/RouterModel.jsx'
-import { Ghost } from './primitives.jsx'
+import { Explode, Ghost } from './primitives.jsx'
 
 const MODELS = {
   motherboard: MotherboardModel,
@@ -23,11 +23,21 @@ const point = new Vector3()
 const toCamera = new Vector3()
 const normal = new Vector3()
 
+/** Eases the model apart or back together. */
+function Exploder({ exploded, progress }) {
+  useFrame((_, delta) => {
+    const goal = exploded ? 1 : 0
+    const next = progress.current + (goal - progress.current) * (1 - Math.exp(-delta * 6))
+    progress.current = Math.abs(goal - next) < 0.001 ? goal : next
+  })
+  return null
+}
+
 /**
  * Report where each part's anchor lands on screen, every frame. Also passes the
  * pixels per model unit at each anchor, and a toScreen() for any model position.
  */
-function AnchorReporter({ parts, onProject }) {
+function AnchorReporter({ parts, progress, onProject }) {
   useFrame(({ camera, size }) => {
     camera.updateMatrixWorld()
     const toScreen = ([x, y, z]) => {
@@ -37,10 +47,12 @@ function AnchorReporter({ parts, onProject }) {
     const unitAtOne = size.height / (2 * Math.tan(MathUtils.degToRad(camera.fov) / 2))
     const points = {}
     for (const [id, part] of Object.entries(parts)) {
-      point.fromArray(part.anchor)
+      // The anchor travels with its part when the model is pulled apart
+      const anchor = part.anchor.map((value, i) => value + part.explode[i] * progress.current)
+      point.fromArray(anchor)
       const facing = toCamera.copy(camera.position).sub(point).dot(normal.fromArray(part.normal)) > 0
       const scale = unitAtOne / camera.position.distanceTo(point)
-      points[id] = { ...toScreen(part.anchor), facing, scale }
+      points[id] = { ...toScreen(anchor), facing, scale }
     }
     onProject(points, size, toScreen)
   })
@@ -120,8 +132,10 @@ export default function EquipmentViewer({
   autoRotate = false,
   apiRef,
   pickRef,
+  exploded = false,
 }) {
   const model = useRef(null)
+  const progress = useRef(0)
   const Model = MODELS[visual] ?? MotherboardModel
   const equipment = EQUIPMENT[visual] ?? EQUIPMENT.motherboard
   const overCamera = ghost != null
@@ -138,11 +152,14 @@ export default function EquipmentViewer({
       <directionalLight position={[6, 10, 7]} intensity={1.5} />
       <directionalLight position={[-8, 4, -6]} intensity={0.6} color="#ffb3d6" />
 
+      <Exploder exploded={exploded} progress={progress} />
       <group ref={model}>
-        <Ghost.Provider value={ghost}>
-          {/* Sibling keys must differ, or React leaves old models in the scene */}
-          <Model key={`model-${visual}`} activeId={activeId} onSelect={onSelect} />
-        </Ghost.Provider>
+        <Explode.Provider value={progress}>
+          <Ghost.Provider value={ghost}>
+            {/* Sibling keys must differ, or React leaves old models in the scene */}
+            <Model key={`model-${visual}`} activeId={activeId} onSelect={onSelect} />
+          </Ghost.Provider>
+        </Explode.Provider>
       </group>
 
       {!overCamera && <Floor visual={visual} height={equipment.floor} />}
@@ -155,8 +172,10 @@ export default function EquipmentViewer({
         labelColumns={labelColumns}
         autoRotate={autoRotate}
         apiRef={apiRef}
+        // Room for the pieces that move outwards
+        spread={exploded ? 1.3 : 1}
       />
-      <AnchorReporter parts={equipment.parts} onProject={onProject} />
+      <AnchorReporter parts={equipment.parts} progress={progress} onProject={onProject} />
       <Picker pickRef={pickRef} model={model} />
     </Canvas>
   )

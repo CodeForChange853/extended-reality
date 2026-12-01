@@ -6,15 +6,24 @@ import AirconBench from './bench/AirconBench.jsx'
 import Mover from './bench/Mover.jsx'
 import PcBench from './bench/PcBench.jsx'
 import PrinterBench from './bench/PrinterBench.jsx'
+import ProjectorBench from './bench/ProjectorBench.jsx'
+import RouterBench from './bench/RouterBench.jsx'
 import { ToolModel } from './bench/tools.jsx'
 
-const SCENES = { pc: PcBench, printer: PrinterBench, aircon: AirconBench }
-const VIEW_DIRECTION = new Vector3(0.08, 0.34, 1).normalize()
-// The area that must stay in view: its centre height and half sizes
+const SCENES = { pc: PcBench, router: RouterBench, projector: ProjectorBench, printer: PrinterBench, aircon: AirconBench }
+// The area that must stay in view: its centre height and half height. `tilt` is how
+// high the camera looks from.
 const HALF_WIDTH = 6.5
-const TALL = { centre: 1.95, halfHeight: 3.65 }
-// The printer is low, so the camera can come closer
-const FRAMES = { pc: TALL, printer: { centre: 1.65, halfHeight: 3.15 }, aircon: TALL }
+const TALL = { centre: 1.95, halfHeight: 3.65, tilt: 0.34 }
+const FRAMES = {
+  pc: TALL,
+  // Looked at from higher up, to see inside the open case
+  router: { centre: 1.35, halfHeight: 3.15, tilt: 0.62 },
+  projector: { ...TALL, tilt: 0.42 },
+  // The printer is low, so the camera can come closer
+  printer: { centre: 1.65, halfHeight: 3.15, tilt: 0.34 },
+  aircon: TALL,
+}
 
 function BenchCamera({ frame }) {
   const camera = useThree((state) => state.camera)
@@ -25,7 +34,7 @@ function BenchCamera({ frame }) {
     const halfTan = Math.tan(MathUtils.degToRad(camera.fov) / 2)
     const distance = Math.max(frame.halfHeight / halfTan, HALF_WIDTH / (halfTan * (size.width / size.height)))
     const centre = new Vector3(...target)
-    camera.position.copy(VIEW_DIRECTION).multiplyScalar(distance).add(centre)
+    camera.position.set(0.08, frame.tilt, 1).normalize().multiplyScalar(distance).add(centre)
     camera.lookAt(centre)
   }, [camera, frame, size.width, size.height])
 

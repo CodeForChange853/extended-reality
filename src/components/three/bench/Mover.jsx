@@ -3,8 +3,11 @@ import { useLayoutEffect, useRef, useState } from 'react'
 import { Euler, Plane, Quaternion, Raycaster, Vector2, Vector3 } from 'three'
 
 const SECONDS = 0.75
-// A dragged object slides on an upright plane in front of the equipment
+// A dragged object slides on an upright plane in front of the equipment, and on a level
+// one when that would take it below the table
 const DRAG_PLANE = new Plane(new Vector3(0, 0, 1), -2.3)
+const LOWEST = 0.65
+const FLOOR_PLANE = new Plane(new Vector3(0, 1, 0), -LOWEST)
 const UPRIGHT = new Quaternion()
 const NO_ROTATION = [0, 0, 0]
 
@@ -48,7 +51,9 @@ export default function Mover({ pose, held = false, heldScale = 1, pointer, obje
         1 - ((pointer.current.y - box.top) / box.height) * 2,
       )
       tools.ray.setFromCamera(tools.ndc, camera)
-      if (tools.ray.ray.intersectPlane(DRAG_PLANE, tools.point)) {
+      let hit = tools.ray.ray.intersectPlane(DRAG_PLANE, tools.point)
+      if (!hit || hit.y < LOWEST) hit = tools.ray.ray.intersectPlane(FLOOR_PLANE, tools.point) ?? hit
+      if (hit) {
         const follow = 1 - Math.exp(-delta * 24)
         object.position.lerp(tools.point, follow)
         object.quaternion.slerp(UPRIGHT, follow)

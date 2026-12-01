@@ -12,6 +12,8 @@
 import { aircon } from './jobs/aircon.js'
 import { pc } from './jobs/pc.js'
 import { printer } from './jobs/printer.js'
+import { projector } from './jobs/projector.js'
+import { router } from './jobs/router.js'
 
 export const BENCH_TOOLS = {
   screwdriver: { name: 'Screwdriver', icon: 'screwdriver' },
@@ -21,4 +23,4 @@ export const BENCH_TOOLS = {
   brush: { name: 'Soft brush', icon: 'brush' },
 }
 
-export const BENCH_JOBS = { pc, printer, aircon }
+export const BENCH_JOBS = { pc, router, projector, printer, aircon }

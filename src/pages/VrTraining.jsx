@@ -10,6 +10,7 @@ import { useStatus } from '../hooks/useStatus.js'
 import { useVrSupport } from '../hooks/useVrSupport.js'
 import { formatDate, formatDuration, formatPercent } from '../lib/format.js'
 import { saveTrainingAttempt } from '../lib/records.js'
+import { playSound } from '../lib/sound.js'
 import { updateData, useData } from '../lib/store.js'
 import { isComplete, newRun, pickPart, runAccuracy } from '../lib/training.js'
 
@@ -62,7 +63,9 @@ export default function VrTraining() {
     latest.current = next
     setRun(next)
     setFlash(next.feedback.ok ? null : { partId, at: Date.now() })
+    playSound(next.feedback.ok ? 'place' : 'wrong')
     if (!isComplete(next)) return
+    playSound('success', 0.35)
     try {
       updateData((data) =>
         saveTrainingAttempt(data, user.id, {

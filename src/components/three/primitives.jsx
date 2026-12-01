@@ -17,27 +17,47 @@ export function Glow({ color = null, children }) {
   return <Highlight.Provider value={color}>{children}</Highlight.Provider>
 }
 
+/** How far a model is pulled apart: a ref from 0 (together) to 1, or null. */
+export const Explode = createContext(null)
+
+/** A piece that moves by `offset` model units when the model is pulled apart. */
+export function Layer({ offset, children }) {
+  const progress = useContext(Explode)
+  const group = useRef(null)
+
+  useFrame(() => {
+    const share = progress?.current ?? 0
+    group.current.position.set(offset[0] * share, offset[1] * share, offset[2] * share)
+  })
+
+  return <group ref={group}>{children}</group>
+}
+
+const TOGETHER = [0, 0, 0]
+
 /** A selectable piece of a model. Its meshes glow while it is the active part. */
-export function Part({ id, color, activeId, onSelect, children }) {
+export function Part({ id, color, activeId, onSelect, explode = TOGETHER, children }) {
   useEffect(() => () => setCursor(''), [])
 
   return (
     <Highlight.Provider value={id === activeId ? color : null}>
-      <group
-        onClick={(event) => {
-          // A drag that rotates the camera should not also select a part
-          if (event.delta > 6) return
-          event.stopPropagation()
-          onSelect?.(id)
-        }}
-        onPointerOver={(event) => {
-          event.stopPropagation()
-          setCursor('pointer')
-        }}
-        onPointerOut={() => setCursor('')}
-      >
-        {children}
-      </group>
+      <Layer offset={explode}>
+        <group
+          onClick={(event) => {
+            // A drag that rotates the camera should not also select a part
+            if (event.delta > 6) return
+            event.stopPropagation()
+            onSelect?.(id)
+          }}
+          onPointerOver={(event) => {
+            event.stopPropagation()
+            setCursor('pointer')
+          }}
+          onPointerOut={() => setCursor('')}
+        >
+          {children}
+        </group>
+      </Layer>
     </Highlight.Provider>
   )
 }

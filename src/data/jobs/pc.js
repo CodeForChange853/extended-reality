@@ -22,6 +22,7 @@ export const pc = {
   assetId: 'a-pc',
   brief: 'A dusty computer with a scorched memory module will not start.',
   finale: 'The computer boots!',
+  sound: 'boot',
   tools: ['screwdriver', 'strap', 'blower', 'cloth'],
   parts: {
     plug: plugPart(SOCKET),

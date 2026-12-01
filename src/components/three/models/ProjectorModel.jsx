@@ -1,5 +1,5 @@
 import { EQUIPMENT } from '../../../data/equipment.js'
-import { Block, Cylinder, Label, Part } from '../primitives.jsx'
+import { Block, Cylinder, Label, Layer, Part } from '../primitives.jsx'
 
 const ON_Z_AXIS = [Math.PI / 2, 0, 0]
 const FACING_BACK = [0, Math.PI, 0]
@@ -7,12 +7,17 @@ const FACING_BACK = [0, Math.PI, 0]
 const range = (count) => Array.from({ length: count }, (_, i) => i)
 
 export default function ProjectorModel({ activeId, onSelect }) {
-  const part = (id) => ({ id, activeId, onSelect, color: EQUIPMENT.projector.parts[id].color })
+  const part = (id) => {
+    const { color, explode } = EQUIPMENT.projector.parts[id]
+    return { id, activeId, onSelect, color, explode }
+  }
 
   return (
     <group>
       <Block size={[8, 2.4, 5.4]} color="#fffbf6" radius={0.35} />
-      <Block size={[7.4, 0.06, 4.8]} position={[0, 1.2, 0]} color="#f2e8da" radius={0.02} />
+      <Layer offset={[0, 1.1, 0]}>
+        <Block size={[7.4, 0.06, 4.8]} position={[0, 1.2, 0]} color="#f2e8da" radius={0.02} />
+      </Layer>
       {[-3, 3].flatMap((px) =>
         [-1.9, 1.9].map((pz) => (
           <Cylinder key={`${px}-${pz}`} radius={0.3} height={0.3} position={[px, -1.32, pz]} color="#1b2c44" />
@@ -21,9 +26,11 @@ export default function ProjectorModel({ activeId, onSelect }) {
 
       <Label text="PROJECTOR" width={2.4} color="#8a8174" position={[1.5, 0.35, 2.72]} />
       {/* front exhaust */}
-      {range(4).map((i) => (
-        <Block key={i} size={[1.8, 0.08, 0.06]} position={[2.3, -0.25 - i * 0.2, 2.7]} color="#d6c6af" />
-      ))}
+      <Layer offset={[0.5, 0, 1.3]}>
+        {range(4).map((i) => (
+          <Block key={i} size={[1.8, 0.08, 0.06]} position={[2.3, -0.25 - i * 0.2, 2.7]} color="#d6c6af" />
+        ))}
+      </Layer>
 
       <Part {...part('power')}>
         <Cylinder radius={0.36} height={0.14} position={[-2.4, 1.26, 1.2]} color="#ff3d9a" />
